@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saad Zafar Khan · Software engineer, LLM systems that refuse rather than guess</title>
+<meta name="description" content="Software engineer building LLM features for high-stakes work: legal filings, client data, business numbers. In production at a conveyancing SaaS; first author at ICSE-SEET 2026. MSc CS, University of Calgary (2027).">
+<link rel="canonical" href="https://saadz-khan.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://saadz-khan.github.io/">
+<meta property="og:title" content="Saad Zafar Khan · LLM systems that refuse rather than guess">
+<meta property="og:description" content="Production LLM features for legal-tech, a first-author ICSE-SEET 2026 paper, and every claim labelled with its evidence.">
+<meta property="og:image" content="https://saadz-khan.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Saad Zafar Khan",
+  "url": "https://saadz-khan.github.io/",
+  "jobTitle": "Software Engineer",
+  "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Calgary"},
+  "alumniOf": [{"@type": "CollegeOrUniversity", "name": "National University of Sciences and Technology (NUST)"}],
+  "knowsAbout": ["LLM evaluation", "Applied AI", "Backend engineering", "Document extraction", "Laravel", "Python"],
+  "sameAs": ["https://github.com/saadz-khan", "https://www.linkedin.com/in/saadkhan-mldev/"]
+}
+</script>
+<style>
+/* ---------- tokens ----------
+   type: 13 / 16 / 20 / 39 px (1.25 scale, 16 base) · space: 4px grid
+   contrast (WCAG, computed 2026-12-05): light text 16.7, muted 6.5, accent 6.0, chips 6.5–7.1;
+   dark text 15.7, muted 7.3, accent 9.2, chips 7.9–9.0. Hairlines are decorative (<3:1 by design). */
+:root {
+  --bg: #FBFAF8; --surface: #FFFFFF; --text: #1A1A17; --muted: #5C5B55;
+  --hairline: #E4E2DC; --accent: #0B6E4F; --accent-strong: #095A41; --on-accent: #FFFFFF;
+  --prod-bg: #E3F2EA; --prod-fg: #0B5D3F;
+  --pub-bg: #E4ECFA;  --pub-fg: #1F4E9C;
+  --pilot-bg: #FBEFD9; --pilot-fg: #7A4B00;
+  --review-bg: #EEEAF6; --review-fg: #5A3E8C;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px; --s12: 48px; --s16: 64px; --s24: 96px;
+  --radius: 10px; --gutter: 9rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121211; --surface: #1A1A18; --text: #ECEBE6; --muted: #A3A29B;
+    --hairline: #2C2B28; --accent: #5CC99A; --accent-strong: #7DD8AF; --on-accent: #0D1F17;
+    --prod-bg: #13301F; --prod-fg: #7FD8A8;
+    --pub-bg: #182640;  --pub-fg: #9DBDF5;
+    --pilot-bg: #33260C; --pilot-fg: #F0C36E;
+    --review-bg: #261E36; --review-fg: #C3AEF0;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 16px/1.6 var(--sans); font-feature-settings: "kern";
+  text-rendering: optimizeLegibility;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 var(--s6); }
+
+/* ---------- links + focus (every interactive state) ---------- */
+a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; color: var(--accent-strong); }
+a:active { color: var(--text); }
+a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; top: var(--s2); }
+.skip:focus { left: var(--s2); background: var(--surface); padding: var(--s2) var(--s3); }
+
+/* ---------- header ---------- */
+header { padding: var(--s24) 0 var(--s12); }
+.eyebrow, .label, h2, .meta, .chip, dt, .when { font-family: var(--mono); font-size: 13px; line-height: 1.5; }
+.eyebrow { color: var(--muted); margin: 0 0 var(--s3); }
+h1 { font-size: 39px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 650; margin: 0 0 var(--s6); }
+.lede { font-size: 20px; line-height: 1.5; margin: 0 0 var(--s8); max-width: 38em; }
+.lede strong { font-weight: 600; }
+dl.facts { display: grid; grid-template-columns: var(--gutter) 1fr; gap: var(--s2) var(--s6); margin: 0 0 var(--s8); }
+dt { color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s6); }
+.btn {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4);
+  background: var(--accent); color: var(--on-accent); border-radius: 8px;
+  font-weight: 600; text-decoration: none;
+}
+.btn:hover { background: var(--accent-strong); color: var(--on-accent); }
+.btn:active { transform: translateY(1px); }
+.actions a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* ---------- sections ---------- */
+section { padding: var(--s12) 0 0; }
+h2 { color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 var(--s2); }
+.intro { color: var(--muted); margin: 0 0 var(--s4); max-width: 40em; }
+
+/* evidence legend */
+.legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s6); margin: var(--s4) 0 0; padding: 0; list-style: none; }
+.legend li { display: flex; gap: var(--s3); align-items: baseline; color: var(--muted); }
+.legend .chip { flex: none; }
+
+/* chips: text + colour, never colour alone */
+.chip { display: inline-block; padding: 1px var(--s2); border-radius: 999px; white-space: nowrap; font-weight: 500; }
+.prod { background: var(--prod-bg); color: var(--prod-fg); }
+.pub { background: var(--pub-bg); color: var(--pub-fg); }
+.pilot { background: var(--pilot-bg); color: var(--pilot-fg); }
+.review { background: var(--review-bg); color: var(--review-fg); }
+
+/* entries: label gutter + body */
+.entry { display: grid; grid-template-columns: var(--gutter) minmax(0, 1fr); gap: var(--s2) var(--s6); padding: var(--s6) 0; border-top: 1px solid var(--hairline); }
+.entry:first-of-type { border-top: 0; }
+.side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2); }
+.when { color: var(--muted); }
+h3 { font-size: 20px; line-height: 1.3; font-weight: 600; margin: 0 0 var(--s2); letter-spacing: -0.005em; }
+.entry p { margin: 0 0 var(--s3); }
+.meta { color: var(--muted); margin: 0; }
+.meta span + span::before { content: " · "; }
+
+figure { margin: var(--s2) 0 0; border: 1px solid var(--hairline); border-radius: 12px; overflow-x: auto; background: var(--surface); }
+/* breaks out of the 46rem column so diagram text renders at its designed 13px on desktop */
+figure.wide { grid-column: 1 / -1; width: min(920px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); }
+figure img { display: block; width: 100%; min-width: 680px; height: auto; }
+figcaption { position: sticky; left: 0; font-family: var(--mono); font-size: 13px; color: var(--muted); padding: var(--s2) var(--s4) var(--s3); border-top: 1px solid var(--hairline); }
+.scroll-hint { display: none; }
+
+/* experience */
+.xp .entry { padding: var(--s4) 0; }
+.xp h3 { font-size: 16px; margin: 0; }
+.xp p { margin: var(--s1) 0 0; color: var(--muted); }
+
+footer { margin: var(--s16) 0 0; padding: var(--s8) 0 var(--s16); border-top: 1px solid var(--hairline); color: var(--muted); }
+footer p { margin: 0 0 var(--s2); }
+
+/* ---------- small screens ---------- */
+@media (max-width: 640px) {
+  .wrap { padding: 0 var(--s4); }
+  figure.wide { width: calc(100vw - 32px); }
+  .scroll-hint { display: inline; }
+  header { padding: var(--s12) 0 var(--s8); }
+  h1 { font-size: 31px; }
+  .lede { font-size: 18px; }
+  dl.facts, .entry { grid-template-columns: minmax(0, 1fr); }
+  dl.facts dt { padding-top: var(--s2); }
+  dl.facts dd { margin-top: calc(-1 * var(--s2)); }
+  .side { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .legend { grid-template-columns: 1fr; }
+}
+@media print {
+  :root { --bg: #fff; --text: #000; --muted: #333; --accent: #000; }
+  header { padding-top: 0; }
+  .btn { background: none; color: #000; padding: 0; text-decoration: underline; }
+  figure { break-inside: avoid; }
+  .entry { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to selected work</a>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">software engineer · applied AI · Calgary, Canada</p>
+  <h1>Saad Zafar Khan</h1>
+  <p class="lede">I build LLM features for work where a wrong answer is expensive: legal filings, client data, numbers a sales team acts on. I design them to <strong>refuse rather than guess</strong>, and I test them on data they haven't seen.</p>
+  <dl class="facts">
+    <dt>now</dt>
+    <dd>Software &amp; AI Engineer at Innobridge, a conveyancing SaaS for law firms</dd>
+    <dt>studying</dt>
+    <dd>MSc Computer Science, University of Calgary, graduating April 2027</dd>
+    <dt>published</dt>
+    <dd><a href="https://doi.org/10.1145/3786580.3786972">ICSE-SEET 2026</a> (first author) · <a href="https://doi.org/10.3389/fphy.2024.1439180">Frontiers in Physics 2024</a> (first author)</dd>
+    <dt>looking for</dt>
+    <dd>Software Engineer, Applied AI and Forward Deployed Engineer roles in Canada, from spring 2027</dd>
+  </dl>
+  <div class="actions">
+    <a class="btn" href="mailto:szkhan.bee19@gmail.com">Email me</a>
+    <a href="https://www.linkedin.com/in/saadkhan-mldev/">LinkedIn</a>
+    <a href="https://github.com/saadz-khan">GitHub</a>
+  </div>
+</header>
+
+<main>
+<section aria-labelledby="h-labels">
+  <h2 id="h-labels">How to read this page</h2>
+  <p class="intro">Every piece of work below carries one of four labels. Where the evidence is public, it's linked. Where it isn't (employer code), I've said so.</p>
+  <ul class="legend">
+    <li><span class="chip prod">in production</span><span>running for real users</span></li>
+    <li><span class="chip pub">published</span><span>peer-reviewed and online</span></li>
+    <li><span class="chip pilot">pilot</span><span>built and tested, not merged</span></li>
+    <li><span class="chip review">under review</span><span>manuscript submitted</span></li>
+  </ul>
+</section>
+
+<section id="work" aria-labelledby="h-work">
+  <h2 id="h-work">Selected work</h2>
+  <p class="intro">Built at Innobridge since August 2025. The code is private; I'm glad to walk through any of it in an interview.</p>
+
+  <article class="entry">
+    <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
+    <div>
+      <h3>Mortgage-form extraction that refuses to guess</h3>
+      <p>Conveyancers were re-keying about 20 mortgage fields from two or more lender PDFs on every deal. I designed and shipped a containerized Python service that pre-fills BC land-title mortgage forms from lender PDF packages for 8 Canadian banks, behind a Laravel API and a React review screen that shows where each value came from.</p>
+      <p>Each field is graded against the documents (grounded, similar, weak or absent), and a value no document supports is refused, not filled. I chose deterministic parsing over an LLM so client data never leaves the host.</p>
+      <p class="meta"><span>Python</span><span>Docker</span><span>Laravel</span><span>React</span><span>50 regression tests</span></p>
+    </div>
+  </article>
+
+  <article class="entry">
+    <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
+    <div>
+      <h3>Analytics where the LLM never writes SQL</h3>
+      <p>Sales and operations staff ask a question in plain English and get a chart with a plain-language reading. The model sees the question and a schema manifest, never a row, and returns a JSON plan. An allowlist validator and a compiler with bound parameters turn that plan into SQL, so hostile model output stays inert.</p>
+      <p>An atomic daily call budget in MySQL caps spend without adding Redis. A versioned SHA-256 plan cache skips the model for repeat questions, and saved reports take over when the model is down.</p>
+      <p class="meta"><span>Laravel</span><span>MySQL</span><span>Gemini Flash-Lite</span><span>React</span><span>21 tests, incl. hostile model output</span></p>
+    </div>
+    <figure class="wide">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/llm-pipeline-dark.svg">
+        <img src="assets/llm-pipeline-light.svg" width="920" height="372" alt="Pipeline: an LLM planner sees only the question and schema and returns a JSON plan; an allowlist validator refuses anything unknown; a compiler produces SQL with every value bound; the database runs it; the app draws a chart with a plain-language reading. A daily budget and plan cache sit in front of the model, and refused plans or outages fall back to saved reports.">
+      </picture>
+      <figcaption>The model plans; deterministic code executes. Generic view, no schema details.<span class="scroll-hint"> Scroll sideways →</span></figcaption>
+    </figure>
+  </article>
+
+  <article class="entry">
+    <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
+    <div>
+      <h3>An exact repair of corrupted production data</h3>
+      <p>A user reported more than 230 sales calls logged on a single day. I traced it to MySQL 5.7's implicit <code>ON UPDATE CURRENT_TIMESTAMP</code> behaviour combined with a 6–7 hour timezone write bug, then shipped a migration that restored every affected row and made business-day logic correct across daylight-saving changes.</p>
+      <p class="meta"><span>MySQL</span><span>Laravel migrations</span><span>213 / 213 rows restored</span><span>0 / 9,140 DST mismatches</span></p>
+    </div>
+  </article>
+
+  <article class="entry">
+    <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
+    <div>
+      <h3>Client intake links, and a sales CRM taken to production</h3>
+      <p>Law-firm clients now submit their case details through self-serve links built on SHA-256-hashed, expiring, rotatable tokens, with encrypted autosaved drafts. Separately, I took a teammate's sales-CRM prototype to production: about 13 REST endpoints, a call-calendar API and an idempotent import of the legacy spreadsheets.</p>
+      <p class="meta"><span>Laravel</span><span>Next.js</span><span>TanStack Query</span><span>intake: 24 feature tests</span><span>CRM tests 19 → 41 backend, 6 → 69 frontend</span></p>
+    </div>
+  </article>
+
+  <article class="entry">
+    <div class="side"><span class="chip pilot">pilot</span><span class="when">Innobridge</span></div>
+    <div>
+      <h3>Template induction, and the 91 / 98 score I threw out</h3>
+      <p>For a new-province launch, an LLM learns legal-letter templates from a few anonymized examples, then deterministic calibration and a short list of questions for the lawyer fill the gaps. On 98 held-out letters it matched 82.7% exactly, against 73.5% without a reference template.</p>
+      <p>The best-scoring configuration reached 91 / 98. I rejected it after tracing the gain to answer-key leakage. The final evaluation runs an automated prompt-leak audit: 0 leaks across 8 letter types.</p>
+      <p class="meta"><span>Python</span><span>Anthropic API and local models</span><span>211 pytest · 43 PHP · 89 Jest tests</span><span>not merged</span></p>
+    </div>
+  </article>
+</section>
+
+<section aria-labelledby="h-research">
+  <h2 id="h-research">Research</h2>
+
+  <article class="entry">
+    <div class="side"><span class="chip pub">published</span><span class="when">ICSE-SEET 2026</span></div>
+    <div>
+      <h3>Beyond Answer Engines: LLMs as Reasoning Partners in Data Structures and Algorithms Education</h3>
+      <p>First author. GPT-4o, Claude 3.7 Sonnet, Llama 3.2 and DeepSeek R1 solve at least 97.5% of well-known interview problems, but only 34–70% of 100 novel contest problems. High benchmark scores overstate how well these models reason about problems they haven't seen.</p>
+      <p class="meta"><span><a href="https://doi.org/10.1145/3786580.3786972">paper</a></span><span><a href="https://doi.org/10.5281/zenodo.17229516">replication package</a></span><span><a href="https://github.com/saadz-khan/llms-dsa-edu">code</a></span></p>
+    </div>
+  </article>
+
+  <article class="entry">
+    <div class="side"><span class="chip review">under review</span><span class="when">MSc thesis</span></div>
+    <div>
+      <h3>Object-aware 3D scenes from RGB-D video</h3>
+      <p>Turns a scanned room into objects you can move independently. A median 2.35 s per scan on 8 CPU cores: 2.8× faster than the GPU-assisted state of the art with 4.9× less memory, and more accurate in 4 of 5 dataset settings. Title withheld while under double-blind review.</p>
+      <p class="meta"><span>Python</span><span>SAM / Grounded-SAM</span><span><a href="https://github.com/saadz-khan/gdsam-open3dis-recorder">public tooling: multi-machine mask recorder</a></span></p>
+    </div>
+  </article>
+
+  <article class="entry">
+    <div class="side"><span class="chip pub">published</span><span class="when">Frontiers in Physics 2024</span></div>
+    <div>
+      <h3>Quantum LSTM vs. classical LSTM for solar-power forecasting</h3>
+      <p>First author. A comparative study of quantum and classical LSTMs for forecasting solar-power generation.</p>
+      <p class="meta"><span><a href="https://doi.org/10.3389/fphy.2024.1439180">paper</a></span></p>
+    </div>
+  </article>
+</section>
+
+<section class="xp" aria-labelledby="h-xp">
+  <h2 id="h-xp">Experience</h2>
+  <div class="entry">
+    <span class="when">Aug 2025 – now</span>
+    <div><h3>Innobridge · Software &amp; AI Engineer</h3><p>Mitacs Business Strategy Internship. Laravel, Next.js / React, Python, MySQL, Docker. I also work directly with the law firms using the product: demos, onboarding and training, requirements, support.</p></div>
+  </div>
+  <div class="entry">
+    <span class="when">Sep 2024 – now</span>
+    <div><h3>University of Calgary · Graduate researcher, teaching assistant</h3><p>MSc thesis on 3D scene decomposition; TA for 100+ students.</p></div>
+  </div>
+  <div class="entry">
+    <span class="when">Aug – Nov 2024</span>
+    <div><h3>Excel With Grant · Quantum eMotion · Contract software engineer</h3><p>A FastAPI service that generates Excel practice files with OpenAI: JWT auth, per-IP rate limits, Celery and Redis jobs, S3 delivery.</p></div>
+  </div>
+  <div class="entry">
+    <span class="when">Jul 2023 – Aug 2024</span>
+    <div><h3>POIETO · AI Engineer, generative media (contract)</h3><p>Generative image and video pipelines for client-facing synthetic-media prototypes.</p></div>
+  </div>
+  <div class="entry">
+    <span class="when">Sep 2021 – Jun 2023</span>
+    <div><h3>Upwork · Independent contractor</h3><p>Vision, NLP, forecasting and automation projects for 30+ clients; Top Rated Plus.</p></div>
+  </div>
+  <div class="entry">
+    <span class="when">Jun – Sep 2022</span>
+    <div><h3>York University · Mitacs Globalink research intern</h3><p>Federated averaging from scratch; CKKS-encrypted CNN inference at 97.5% accuracy vs 97.8% in plaintext.</p></div>
+  </div>
+  <div class="entry">
+    <span class="when">education</span>
+    <div><h3>MSc Computer Science, University of Calgary (2027) · BEng Electrical Engineering, NUST (2023)</h3><p>GPA 4.0 / 4.0 (MSc) · Alberta Graduate Excellence Scholarship.</p></div>
+  </div>
+  <div class="entry">
+    <span class="when">volunteer</span>
+    <div><h3>UCeed Haskayne Student Fund</h3><p>Volunteer on the review team, rubric-scoring early-stage startups.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Résumé on request: <a href="mailto:szkhan.bee19@gmail.com">szkhan.bee19@gmail.com</a></p>
+  <p>One hand-written HTML file. No framework, no cookies, no tracking. Updated December 2026.</p>
+</footer>
+
+</div>
+</body>
+</html>
