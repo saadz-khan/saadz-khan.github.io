@@ -232,8 +232,8 @@ footer p { margin: 0 0 var(--s2); }
     <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
     <div>
       <h3>An exact repair of corrupted production data</h3>
-      <p>A user reported more than 230 sales calls logged on a single day. I traced it to MySQL 5.7's implicit <code>ON UPDATE CURRENT_TIMESTAMP</code> behaviour combined with a 6–7 hour timezone write bug, then shipped a migration that restored every affected row and made business-day logic correct across daylight-saving changes.</p>
-      <p class="meta"><span>MySQL</span><span>Laravel migrations</span><span>213 / 213 rows restored</span><span>0 / 9,140 DST mismatches</span></p>
+      <p>A user reported more than 230 sales calls logged on a single day. I traced it to MySQL 5.7's implicit <code>ON UPDATE CURRENT_TIMESTAMP</code> behaviour combined with a 6–7 hour timezone write bug, then shipped a migration that restored every affected row.</p>
+      <p class="meta"><span>MySQL</span><span>Laravel migrations</span><span>213 / 213 rows restored</span></p>
     </div>
   </article>
 
