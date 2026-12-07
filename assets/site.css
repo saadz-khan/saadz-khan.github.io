@@ -279,7 +279,7 @@ h3 { font-size: var(--t-md); line-height: 1.3; font-weight: 600; margin: 0 0 var
 .slope g.s.cur .sl { stroke: var(--accent); stroke-width: 2.4; }
 .slope g.s.cur .dot { stroke: var(--accent); }
 .slope g.s { transition: opacity .2s; }
-details.data { padding: 0 var(--s4) var(--s3); font: 13px/1.5 var(--mono); color: var(--muted); }
+details.data { padding: 0 var(--s4) var(--s3); font: 13px/1.5 var(--mono); color: var(--muted); overflow-x: auto; } /* wide tables scroll, never clip */
 details.data summary { cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
 details.data table { border-collapse: collapse; margin: 0 0 var(--s2); }
 details.data th, details.data td { padding: 4px 12px 4px 0; text-align: left; }
@@ -371,13 +371,54 @@ footer p { margin: 0 0 var(--s2); }
    Article pages: case studies and notes. Same tokens; a 34 rem prose column,
    figures that may break out to 52 rem, and a scannable "at a glance" block.
    ====================================================================== */
-.top { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); flex-wrap: wrap;
-  max-width: calc(var(--prose) + 2 * var(--s6)); margin: 0 auto; padding: var(--s4) var(--s6) 0; font: var(--t-sm)/1.5 var(--mono); }
+/* ---------- site bar: one per page, written by tools/nav.py ----------
+   Sticky; translucent over the page; a hairline appears once the page scrolls (nav.js adds .stuck).
+   Work and Writing are links to their index pages; the chevron beside each opens a menu of the pages
+   themselves. Menus open on hover where a fine pointer can hover, and on click everywhere; Escape and
+   click-away close them. Without JavaScript the two links still reach every page through the indexes. */
+html { scroll-padding-top: 72px; }
+.top { position: sticky; top: 0; z-index: 30; font: var(--t-sm)/1.5 var(--mono);
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: 1px solid transparent; transition: border-color .2s var(--ease-out); }
+.top.stuck { border-bottom-color: var(--hairline); }
+.top-in { position: relative; display: flex; justify-content: space-between; align-items: center; gap: var(--s4);
+  max-width: calc(var(--prose) + 2 * var(--s6)); margin: 0 auto; padding: var(--s1) var(--s6); }
+.top.wide .top-in { max-width: 46rem; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; }
-.top .home { color: var(--text); text-decoration: none; font-weight: 600; }
+.top .home { color: var(--text); text-decoration: none; font-weight: 600; white-space: nowrap; }
 .top .home:hover { color: var(--accent); }
-.top nav { display: flex; gap: var(--s4); }
-.top nav a[aria-current] { color: var(--text); text-decoration: none; }
+.menu { position: relative; display: flex; align-items: center; gap: var(--s4); list-style: none; margin: 0; padding: 0; }
+.menu > li { display: flex; align-items: center; }
+.menu > li > a { color: var(--text); text-decoration: none; white-space: nowrap; }
+.menu > li > a:hover { color: var(--accent); }
+.menu > li > a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .5em; text-decoration-color: var(--accent); }
+.dd-btn { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 44px; margin: 0 0 0 1px; padding: 0;
+  border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; transition: color .16s var(--ease-out); }
+.dd-btn:hover, .dd.open .dd-btn { color: var(--text); }
+.dd-btn svg { transition: transform .2s var(--ease-out); }
+.dd.open .dd-btn svg { transform: rotate(180deg); }
+.dd-panel { position: absolute; right: 0; top: calc(100% + 6px); z-index: 31; width: min(22rem, calc(100vw - 32px));
+  display: grid; gap: 2px; padding: var(--s2); background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: var(--shadow);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .16s var(--ease-out), transform .16s var(--ease-out), visibility 0s linear .16s; }
+.dd-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; } /* hover bridge */
+.dd.open .dd-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+@media (hover: hover) and (pointer: fine) {
+  .dd:not(.shut):hover .dd-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .dd:not(.shut):hover .dd-btn svg { transform: rotate(180deg); }
+}
+.top .dd-panel a { display: grid; gap: 2px; align-content: center; min-height: 52px; padding: var(--s2) var(--s3); border-radius: 8px;
+  color: var(--text); text-decoration: none; transition: background-color .12s var(--ease-out); }
+.top .dd-panel a:hover { background: var(--bg); }
+.top .dd-panel a:focus-visible { outline-offset: -2px; }
+.dd-panel b { font: 600 15px/1.35 var(--serif); letter-spacing: -0.004em; }
+.dd-panel span { font: 12px/1.45 var(--mono); color: var(--muted); }
+.dd-panel a[aria-current] b { color: var(--accent); }
+.top .dd-panel a.all { display: flex; min-height: 44px; margin-top: var(--s1); border-top: 1px solid var(--hairline); border-radius: 0 0 8px 8px;
+  font: 500 var(--t-sm)/1.5 var(--mono); color: var(--accent); }
+.top .dd-panel a.all::after { content: "→"; margin-left: .4em; transition: transform .16s var(--ease-out); }
+.top .dd-panel a.all:hover::after { transform: translateX(3px); }
 
 .article { max-width: calc(var(--prose) + 2 * var(--s6)); margin: 0 auto; padding: 0 var(--s6); }
 .article > header { padding: var(--s12) 0 var(--s6); }
@@ -456,7 +497,9 @@ svg.diagram .title { font-family: var(--serif); font-size: 14px; font-weight: 60
 .article footer { margin-top: var(--s12); }
 
 @media (max-width: 640px) {
-  .top { padding: var(--s2) var(--s4) 0; }
+  .top-in { padding: 0 var(--s4); gap: var(--s2); }
+  .menu { position: static; gap: var(--s3); }
+  .dd-panel { right: var(--s4); }
   .article { padding: 0 var(--s4); }
   .article > header { padding-top: var(--s8); }
   .article h1 { font-size: 28px; }
@@ -468,6 +511,7 @@ svg.diagram .title { font-family: var(--serif); font-size: 14px; font-weight: 60
   .photos { grid-template-columns: 1fr; }
 }
 @media print {
+  .top { position: static; backdrop-filter: none; }
   .top nav, .next { display: none; }
   .glance, .short, .callout, figure, pre, .table-wrap { break-inside: avoid; }
 }
@@ -487,3 +531,28 @@ svg.diagram .title { font-family: var(--serif); font-size: 14px; font-weight: 60
 /* code blocks get a wider measure than prose so 80-column lines don't scroll */
 .prose pre { width: min(44rem, calc(100vw - 48px)); position: relative; left: 50%; translate: -50% 0; }
 @media (max-width: 640px) { .prose pre { width: calc(100vw - 32px); } }
+
+/* narrow phones (360 px and below): a smaller bar keeps one line; below ~330 px it wraps rather than overflows */
+@media (max-width: 400px) {
+  .top { font-size: 12px; }
+  .top-in { flex-wrap: wrap; column-gap: var(--s2); }
+  .menu { gap: var(--s2); }
+}
+
+/* ---------- live-site screenshot (2026-12-07) ---------- */
+.shot-link { display: block; text-decoration: none; }
+.shot .chrome { display: flex; align-items: center; gap: 6px; padding: 9px var(--s4); border-bottom: 1px solid var(--hairline); background: var(--bg); }
+.shot .chrome i { width: 9px; height: 9px; border-radius: 50%; background: var(--hairline); }
+.shot .chrome span { margin-left: var(--s3); padding: 2px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--hairline);
+  font: 12px/1.4 var(--mono); color: var(--muted); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left;
+  transition: opacity .2s var(--ease-out); }
+.shot-link:hover img { opacity: .92; }
+.shot-link:focus-visible { outline-offset: -3px; }
+.shot figcaption .more { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3) 0 0; white-space: nowrap; }
+
+/* ---------- contact ---------- */
+.contact-line { font-size: var(--t-md); line-height: 1.45; margin: var(--s2) 0 var(--s6); }
+.contact dl.facts { margin-bottom: 0; }
+@media (max-width: 640px) { .contact-line { font-size: 19px; } }
+
