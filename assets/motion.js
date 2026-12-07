@@ -8,6 +8,7 @@
 
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg';
+  const MONO = getComputedStyle(document.documentElement).getPropertyValue('--mono').trim() || 'ui-monospace, Menlo, monospace';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const abortErr = () => new DOMException('aborted', 'AbortError');
@@ -402,6 +403,8 @@
     };
     readColors();
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColors(); draw(); });
+    /* labels use the page's mono face: redraw once the web font has arrived */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => draw());
 
     const C = { x: 2.0, y: 0.8, z: 1.5 }, PITCH = 0.42, D = 7.2;
     const MOVE = { x: -0.62, z: 0.42, lift: 0.16 };
@@ -496,7 +499,7 @@
       }
       /* labels */
       if (S.seg > 0) {
-        ctx.font = `500 ${W < 480 ? 11 : 12}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+        ctx.font = `500 ${W < 480 ? 11 : 12}px ${MONO}`;
         ctx.textBaseline = 'middle';
         labels.forEach(L => {
           let { x, y, z } = L;

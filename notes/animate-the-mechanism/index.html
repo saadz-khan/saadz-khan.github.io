@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animate the mechanism, not the page · Saad Zafar Khan</title>
+<meta name="description" content="How the figures on my homepage play the system each project describes: one small harness, cancellable sequences, a 4,068-point room on a 2D canvas, charts that are also data, and a reduced-motion path designed as carefully as the motion. 8 KB of plain JavaScript.">
+<link rel="canonical" href="https://saadz-khan.github.io/notes/animate-the-mechanism/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saadz-khan.github.io/notes/animate-the-mechanism/">
+<meta property="og:title" content="Animate the mechanism, not the page">
+<meta property="og:description" content="One harness, cancellable sequences, a point cloud on a 2D canvas, and a reduced-motion path that's designed, not an afterthought. 8 KB of plain JavaScript.">
+<meta property="og:image" content="https://saadz-khan.github.io/assets/og.png?v=20261207">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle",
+ "headline": "Animate the mechanism, not the page",
+ "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Saad Zafar Khan", "url": "https://saadz-khan.github.io/"}}
+</script>
+<link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="home" href="../../">Saad Zafar Khan</a><nav aria-label="Site"><a href="../../#work">Work</a><a href="../" aria-current="page">Writing</a><a href="mailto:szkhan.bee19@gmail.com">Email</a></nav></div>
+
+<div class="article">
+<header>
+  <p class="kicker">technical note · front end</p>
+  <h1>Animate the mechanism, not the page</h1>
+  <p class="dek">Each figure on my homepage plays the system its project describes, once, and then holds still. Here is how that works in 8 KB of plain JavaScript, and the rules that kept it honest.</p>
+  <p class="meta"><span>December 2026</span><span>8 min read</span><span><a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/assets/motion.js">source</a></span></p>
+</header>
+
+<main id="main" class="prose">
+<div class="short">
+  <p class="label">The short version</p>
+  <p>Decorative motion tells a reader nothing about the work. So every animation on the page acts out a claim: values travel from a document to a form with their sources, a plan is refused by a validator, a leaked score gets struck out, bars fill in real seconds. Five figures share one harness. They play once when scrolled into view, can be replayed, and show their final frame to anyone who prefers reduced motion or has JavaScript off.</p>
+</div>
+
+<h2>The rule: every frame makes a claim</h2>
+<p>I wanted the page to <em>show</em> what each project does rather than tell it. That gives a simple test for any animation: if you paused it at a random frame, would that frame say something true about the project? Parallax, particles and gradient blobs fail it. A thread drawn from line 6 of a mortgage document to the “interest rate” field passes, and so does a fifth field that searches the document, finds nothing and settles as “for review”.</p>
+<p>Three more rules followed from the first:</p>
+<ul>
+  <li><strong>Once, then still.</strong> A loop competes with the text. Each figure plays when 30% of it is on screen, then stops; a Replay button restarts it.</li>
+  <li><strong>The final frame is the content.</strong> With reduced motion, with JavaScript off, or for a screen reader, the figure is already in its end state, with a text description.</li>
+  <li><strong>Numbers come from the evidence.</strong> Bars and slopes use the published figures; anything illustrative is labelled as an illustration.</li>
+</ul>
+
+<h2>One harness for five figures</h2>
+<p>Every figure supplies three functions: <code>reset</code> puts it in its starting state, <code>final</code> jumps to the end, and <code>play</code> runs the sequence. The harness decides when each one runs:</p>
+<pre><code>function demo(el, d) {
+  if (!el) return;
+  const btn = $('.replay', el);
+  let ctrl = null, started = false;
+  const run = async () =&gt; {
+    if (ctrl) ctrl.abort();             // a replay cancels the run in flight
+    ctrl = new AbortController();
+    quietReset();
+    await frame();
+    try { await d.play(ctrl.signal); }
+    catch (e) { if (e.name !== 'AbortError') { console.error(e); d.final(); } }
+  };
+  if (RM.matches) { d.final(); if (btn) btn.hidden = true; return; }
+  el.classList.add('armed');
+  quietReset();
+  if (btn) btn.addEventListener('click', () =&gt; { started = true; run(); });
+  const io = new IntersectionObserver(es =&gt; {
+    if (!started &amp;&amp; es.some(e =&gt; e.isIntersecting)) {
+      started = true; io.disconnect(); run();
+    }
+  }, { threshold: 0.3 });
+  io.observe(el);
+}</code></pre>
+<p>Two details matter. Any error other than a cancellation falls back to <code>final()</code>, so a bug shows a finished figure instead of a broken one. And the starting state only exists once the script adds <code>armed</code>; the HTML itself is the final frame.</p>
+
+<h2>Sequences you can cancel</h2>
+<p>A figure’s <code>play</code> reads like a script: light this line, wait, draw that thread, type the value. Written with plain <code>setTimeout</code>, pressing Replay halfway through would leave two timelines fighting over the same elements. So every wait takes an <code>AbortSignal</code> and rejects when it fires:</p>
+<pre><code>const sleep = (ms, sig) =&gt; new Promise((res, rej) =&gt; {
+  if (sig &amp;&amp; sig.aborted) return rej(abortErr());
+  const t = setTimeout(res, ms);
+  if (sig) sig.addEventListener('abort', () =&gt; { clearTimeout(t); rej(abortErr()); }, { once: true });
+});</code></pre>
+<p><code>tween(ms, fn, sig, ease)</code> does the same for frame-by-frame work such as counters and the room’s camera. Aborting one controller unwinds every pending step of the old run in one go.</p>
+<p>Resetting has its own trap: if transitions are on, the reset itself animates backwards. The harness adds a class that switches transitions off, resets, forces a style flush, then removes the class:</p>
+<pre><code>el.classList.add('instant');   /* .instant * { transition: none !important } */
+d.reset();
+void el.offsetWidth;           // flush styles while transitions are off
+el.classList.remove('instant');</code></pre>
+
+<h2>Let CSS do the moving</h2>
+<p>Most of the motion is CSS transitions switched by classes; the script only decides <em>when</em>. The threads in the hero are SVG paths with <code>pathLength="1"</code>, so drawing one is a transition of <code>stroke-dashoffset</code> from 1 to 0, whatever its real length. Their endpoints come from <code>getBoundingClientRect</code> measured against the figure, and a <code>ResizeObserver</code> recomputes them, so the threads stay attached when the layout reflows on a phone.</p>
+<p>The same goes for timing on the page. The scan line’s sweep is one Web Animations call, and each document line lights up when the sweep reaches its measured position, so the order on screen always matches the geometry.</p>
+
+<h2>A room without WebGL</h2>
+<p>The thesis figure is a room drawn as 4,068 points on a 2D canvas: floor, two walls, a table, a chair and a cabinet. A seeded random generator places them, so every visitor sees the same room, and flat surfaces are sampled on a jittered grid, the way a depth sensor sees them, rather than as uniform noise. Projection is a few lines of arithmetic: rotate by the viewing angle, tilt by a fixed pitch, divide by depth.</p>
+<p>The camera is fitted, not hand-tuned. At the resting angle the script projects every point, plus where the chair will end up, takes the bounding box and scales it to the canvas with padding. The room fills the frame at any width, and the chair never leaves it. The canvas is sized in device pixels (capped at 2×), so points stay crisp on high-density screens, and colours are read from the page’s CSS variables, so the scene redraws itself when the system switches to dark mode.</p>
+<p>A full redraw took about 1 ms (median) in Chromium on my laptop, so dragging to turn the room redraws every point on every frame with no culling or caching.</p>
+
+<h2>Charts that are also data</h2>
+<p>The ICSE slope chart is rendered as SVG at the container’s real pixel width instead of being scaled, so its 12 px labels stay 12 px on a phone. Four lines end close together on the right, so their labels are nudged apart before drawing:</p>
+<pre><code>const order = data.map((d, i) =&gt; ({ i, y: y(d.b) })).sort((a, b) =&gt; a.y - b.y);
+const gap = fs + 6;   // label height plus breathing room
+for (let k = 1; k &lt; order.length; k++)
+  if (order[k].y - order[k - 1].y &lt; gap) order[k].y = order[k - 1].y + gap;</code></pre>
+<p>Under the chart sits a real table with the same numbers. It’s open in the HTML, so readers without JavaScript or with a screen reader get the data, and the script closes it once the chart has drawn.</p>
+
+<h2>What I measured</h2>
+<ul>
+  <li><strong>Weight:</strong> 563 lines, 8.0 KB gzipped, no dependencies.</li>
+  <li><strong>Layout stability:</strong> cumulative layout shift 0. Figures reserve their space, and the web fonts have metric-matched fallbacks.</li>
+  <li><strong>Accessibility:</strong> Replay buttons are 44 px targets with a visible focus ring. The lowest text contrast in any figure is 4.9:1 (amber on its tint, light mode), and every figure has a text equivalent.</li>
+  <li><strong>Failure modes:</strong> no console errors. If the script never runs, an inline two-line failsafe removes the gating class after 2.5 s, so the page shows the final frames.</li>
+</ul>
+
+<h2>What I’d still change</h2>
+<p>I checked the reduced-motion path by reading the code and forcing the final states, not with the operating-system setting on every browser; Safari and Firefox deserve that pass. And the hero measures layout on every resize. With more figures I’d batch those reads and writes into one frame instead of letting each figure measure on its own.</p>
+
+<nav class="next" aria-label="More">
+  <p class="label kicker">see it running</p>
+  <a class="title" href="../../#scene">The homepage figures</a>
+</nav>
+</main>
+
+<footer>
+  <p>Questions or corrections: <a href="mailto:szkhan.bee19@gmail.com">szkhan.bee19@gmail.com</a></p>
+  <p><a href="../../">Saad Zafar Khan</a> · software engineer, Calgary</p>
+</footer>
+</div>
+</body>
+</html>

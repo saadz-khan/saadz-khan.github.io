@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMs on coding problems they haven’t seen · case study · Saad Zafar Khan</title>
+<meta name="description" content="ICSE-SEET 2026, first author. Four LLMs solved at least 97.5% of well-known interview problems but 34–70% of 100 problems released after their training cutoffs. Method, results, limits and what it means for teaching.">
+<link rel="canonical" href="https://saadz-khan.github.io/work/beyond-answer-engines/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saadz-khan.github.io/work/beyond-answer-engines/">
+<meta property="og:title" content="LLMs look flawless on familiar coding problems. On new ones, they solve 34–70%.">
+<meta property="og:description" content="Case study of an ICSE-SEET 2026 paper: four LLMs, 180 LeetCode problems, novelty flags by release date, code-quality gates and graded explanations.">
+<meta property="og:image" content="https://saadz-khan.github.io/assets/og.png?v=20261207">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article",
+ "headline": "LLMs look flawless on familiar coding problems. On new ones, they solve 34–70%.",
+ "about": {"@type": "ScholarlyArticle", "name": "Beyond Answer Engines: LLMs as Reasoning Partners in Data Structures and Algorithms Education", "sameAs": "https://doi.org/10.1145/3786580.3786972"},
+ "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Saad Zafar Khan", "url": "https://saadz-khan.github.io/"}}
+</script>
+<script>
+  document.documentElement.classList.add('js');
+  setTimeout(function () { if (!window.__motion) document.documentElement.classList.remove('js'); }, 2500);
+</script>
+<link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=1">
+<script src="../../assets/motion.js?v=7" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="home" href="../../">Saad Zafar Khan</a><nav aria-label="Site"><a href="../../#work">Work</a><a href="../../#writing">Writing</a><a href="mailto:szkhan.bee19@gmail.com">Email</a></nav></div>
+
+<div class="article">
+<header>
+  <p class="kicker">case study · published research</p>
+  <h1>LLMs look flawless on familiar coding problems. On new ones, they solve 34–70%.</h1>
+  <p class="dek">We tested four LLMs on data-structures-and-algorithms problems released after their training cutoffs, measured the quality of their code and explanations, and turned the results into a playbook for instructors.</p>
+  <p class="meta"><span class="chip pub">ICSE-SEET 2026</span><span>first author</span><span>7 min read</span></p>
+  <dl class="glance">
+    <dt>Paper</dt><dd><a href="https://doi.org/10.1145/3786580.3786972">Beyond Answer Engines: LLMs as Reasoning Partners in Data Structures and Algorithms Education</a>, ICSE-SEET 2026, Rio de Janeiro</dd>
+    <dt>Role</dt><dd>First author, with Desiree Leal, Lucas Valença, Ahmad Abdellatif, Mea Wang, Diwakar Krishnamurthy and Ronnie de Souza Santos (University of Calgary)</dd>
+    <dt>Models</dt><dd>GPT-4o, Claude 3.7 Sonnet, Llama 3.2, DeepSeek R1</dd>
+    <dt>Data</dt><dd>80 LeetCode Top Interview 150 problems; 100 Weekly Contest problems from January 4 to May 31, 2025</dd>
+    <dt>Open</dt><dd><a href="https://doi.org/10.5281/zenodo.17229516">replication package</a> · <a href="https://github.com/saadz-khan/llms-dsa-edu">code and data on GitHub</a></dd>
+  </dl>
+</header>
+
+<main id="main" class="prose">
+<div class="short">
+  <p class="label">The short version</p>
+  <p>Benchmarks say LLMs are excellent at algorithm problems. Well-known problems are all over the internet, so we compared them with problems released after each model’s training cutoff. Average success fell from 99.1% to 50.3%, while the models’ explanations stayed just as fluent. That combination is what makes them risky as tutors, and useful as something else.</p>
+</div>
+
+<h2>Why this question</h2>
+<p>Students now learn data structures and algorithms with an LLM open in another tab. Published results suggest the models are close to perfect at it. But problems like LeetCode’s Top Interview 150 have been discussed online for years, so a model can recall a solution instead of working one out. For a learner the difference matters: a tutor that recalls fails exactly when the problem is new, and it fails without sounding any less sure.</p>
+
+<h2>How we tested it</h2>
+<p><strong>Two problem sets.</strong> 80 problems from Top Interview 150 stood in for the familiar case. For the unfamiliar case we took 100 Weekly Contest problems published between January 4 and May 31, 2025, recorded each one’s release date, and flagged it per model against that model’s stated training cutoff.</p>
+<p><strong>One protocol for every model.</strong> A few-shot, chain-of-thought prompt asked for a complete solution plus a structured rationale: the data structures, the strategy, and the time and space complexity. Each problem had a budget of five attempts. After a failure the model saw the smallest failing case, for example <code>passed 702/989; returns false on s = "gyye", k = 3</code>, and after a second failure LeetCode’s official hints. We recorded attempts to pass, partial correctness, runtime and memory.</p>
+<p><strong>Code quality.</strong> On a stratified sample of 45 contest problems (15 easy, 15 medium, 15 hard), we computed each solution’s maintainability index (MI) and maximum cyclomatic complexity, and applied a teaching-oriented gate of MI ≥ 70 and complexity ≤ 10. Model comparisons used paired Wilcoxon signed-rank tests, McNemar’s test for the gate, and Benjamini–Hochberg correction.</p>
+<p><strong>Explanations.</strong> Two graders independently scored all 180 explanations (45 per model) on six criteria, from clear examples to theoretical justification, each on a 1–5 scale. Agreement was substantial: weighted Cohen’s κ averaged 0.82.</p>
+
+<h2>What we found</h2>
+<figure class="demo wide" id="icse" aria-labelledby="icse-cap">
+  <div class="slope" aria-hidden="true" data-series='[{"m":"DeepSeek R1","a":100,"b":70},{"m":"Claude 3.7 Sonnet","a":98.8,"b":50},{"m":"GPT-4o","a":100,"b":47},{"m":"Llama 3.2","a":97.5,"b":34}]'></div>
+  <details class="data" open>
+    <summary>Data table</summary>
+    <table>
+      <thead><tr><th>Model</th><th>Well-known (80)</th><th>After cutoff (100)</th><th>95% CI</th></tr></thead>
+      <tbody>
+        <tr><td>DeepSeek R1</td><td>100%</td><td>70%</td><td>60.4–78.1</td></tr>
+        <tr><td>Claude 3.7 Sonnet</td><td>98.8%</td><td>50%</td><td>40.4–59.6</td></tr>
+        <tr><td>GPT-4o</td><td>100%</td><td>47%</td><td>37.5–56.7</td></tr>
+        <tr><td>Llama 3.2</td><td>97.5%</td><td>34%</td><td>25.5–43.7</td></tr>
+      </tbody>
+    </table>
+  </details>
+  <figcaption id="icse-cap"><span>Share of problems solved, per model. Intervals are 95% Wilson intervals on the post-cutoff set.</span><button class="replay" type="button">Replay</button></figcaption>
+</figure>
+<p><strong>Familiarity, not skill, explains most of the benchmark score.</strong> Averaged over the four models, success fell from 99.1% to 50.3%: (100 + 98.8 + 100 + 97.5) / 4 = 99.1, and (70 + 50 + 47 + 34) / 4 = 50.25, a drop of 48.8 percentage points. The ranking also changed. DeepSeek R1 held up best, and Llama 3.2 kept about a third of its score. Correctness fell furthest on dynamic programming and tree problems, where success was below 50%.</p>
+<p><strong>Harder problems produced harder-to-read code.</strong> From easy to hard, median MI fell from 80.63 to 67.52, median maximum complexity rose from 6 to 11, and the share of solutions passing both gates fell from 68.3% to 23.3%. On hard problems the models split along a trade-off:</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Hard problems</th><th class="num">Solved</th><th class="num">Median MI</th><th class="num">Max complexity</th></tr></thead>
+    <tbody>
+      <tr><td>DeepSeek R1</td><td class="num">40.0%</td><td class="num">56.7</td><td class="num">16</td></tr>
+      <tr><td>Claude 3.7 Sonnet</td><td class="num">13.3%</td><td class="num">75.7</td><td class="num">10</td></tr>
+    </tbody>
+    <caption>The model that solved the most wrote the least maintainable code, and the reverse.</caption>
+  </table>
+</div>
+<p><strong>Fluency isn’t evidence.</strong> Explanations attached to failed attempts were still well structured and confident. And when asked to debug, the models rarely fixed a failure in one pass, needing 1.4 to 1.7 prompts on average. GPT-4o, Claude and Llama tended to return a corrected program with little account of what was wrong; DeepSeek named the counterexample and the reasoning behind its change, which is the part a learner needs.</p>
+
+<h2>What it means for teaching</h2>
+<p>The paper turns the results into four practices, packaged with rubrics, templates and scripts as an Instructor’s Playbook in the replication package:</p>
+<ol>
+  <li><strong>Use novel tasks.</strong> Recent or freshly written problems measure reasoning; famous ones measure recall.</li>
+  <li><strong>Grade with quality gates.</strong> Maintainability and complexity thresholds next to correctness, so polished but fragile code isn’t rewarded.</li>
+  <li><strong>Ask for glass-box work.</strong> Notes that map code to concepts, edge-case checklists and debugging rationales keep the thinking with the student even when an LLM is in the loop.</li>
+  <li><strong>Make the LLM a reasoning partner, not an answer engine.</strong> Debug-and-improve assignments start from model output and ask students to find the fault and refactor.</li>
+</ol>
+
+<h2>Limits, stated plainly</h2>
+<ul>
+  <li>These are early-2025 models; newer ones will score differently. What transfers is the method: date-based novelty flags, a fixed attempt budget and quality gates.</li>
+  <li>“Released after the stated cutoff” is the best available proxy for “unseen”, and a vendor’s stated cutoff can be imprecise.</li>
+  <li>Chat interfaces hide sampling temperature. We repeated attempts where we could and released every prompt, turn and final program.</li>
+  <li>Maintainability index and cyclomatic complexity are proxies for readability. They don’t measure learning.</li>
+</ul>
+
+<h2>What I took into engineering</h2>
+<p>A score on data the system may already have seen is a claim, not a measurement. I now check where an evaluation’s data came from before I trust its number. That habit later caught a problem in my own work: a template-induction setup that scored 91 of 98 was reading the answer key, so I threw it out and reported the honest 81 of 98 (<a href="../../#template-induction">the score I threw out</a>).</p>
+
+<nav class="next" aria-label="Next case study">
+  <p class="label kicker">next case study</p>
+  <a class="title" href="../solar-forecasting/">Solar forecasting, from sensor nodes to a quantum-LSTM paper</a>
+</nav>
+</main>
+
+<footer>
+  <p>Questions about this work: <a href="mailto:szkhan.bee19@gmail.com">szkhan.bee19@gmail.com</a></p>
+  <p><a href="../../">Saad Zafar Khan</a> · software engineer, Calgary</p>
+</footer>
+</div>
+</body>
+</html>

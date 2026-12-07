@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar forecasting, from sensor nodes to a quantum-LSTM paper · case study · Saad Zafar Khan</title>
+<meta name="description" content="A three-person final-year project: sensor nodes on a 2 kW solar array, forecasting pipelines retrained weekly on GitHub Actions, a dashboard, and a first-author Frontiers in Physics paper comparing quantum and classical LSTMs.">
+<link rel="canonical" href="https://saadz-khan.github.io/work/solar-forecasting/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://saadz-khan.github.io/work/solar-forecasting/">
+<meta property="og:title" content="Solar forecasting, from sensor nodes to a quantum-LSTM paper">
+<meta property="og:description" content="Sensor nodes, a forecasting pipeline that GitHub Actions retrained every week, and a Frontiers in Physics paper: what it showed, and what it didn't.">
+<meta property="og:image" content="https://saadz-khan.github.io/assets/og.png?v=20261207">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article",
+ "headline": "Solar forecasting, from sensor nodes to a quantum-LSTM paper",
+ "about": {"@type": "ScholarlyArticle", "name": "Quantum long short-term memory (QLSTM) vs. classical LSTM in time series forecasting: a comparative study in solar power forecasting", "sameAs": "https://doi.org/10.3389/fphy.2024.1439180"},
+ "datePublished": "2026-12-07", "author": {"@type": "Person", "name": "Saad Zafar Khan", "url": "https://saadz-khan.github.io/"}}
+</script>
+<link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="top"><a class="home" href="../../">Saad Zafar Khan</a><nav aria-label="Site"><a href="../../#work">Work</a><a href="../../#writing">Writing</a><a href="mailto:szkhan.bee19@gmail.com">Email</a></nav></div>
+
+<div class="article">
+<header>
+  <p class="kicker">case study · final-year project and published research</p>
+  <h1>Solar forecasting, from sensor nodes to a quantum-LSTM paper</h1>
+  <p class="dek">Three of us measured a 2 kW solar array, forecast its output every week and put both on a dashboard. I wrote the software, and the forecasting work became my first-author paper in Frontiers in Physics.</p>
+  <p class="meta"><span class="chip pub">Frontiers in Physics 2024</span><span>2022–2024</span><span>6 min read</span></p>
+  <dl class="glance">
+    <dt>Team</dt><dd>Nazeefa Muzammil, Usama Qadoos and me, a final-year project at NUST’s School of Electrical Engineering and Computer Science</dd>
+    <dt>My part</dt><dd>The software: both forecasting pipelines and the dashboard (all 70 commits to the forecasting pipeline, all 25 to the consumption pipeline, 14 of 15 to the dashboard), and first author of the paper</dd>
+    <dt>Hardware</dt><dd>Arduino Uno and Nano, ESP8266, nRF24L01 radios; BH1750, DHT22, ACS712 and ZMPT101B sensors</dd>
+    <dt>Software</dt><dd>Python, TensorFlow/Keras, Firebase, GitHub Actions, React; PennyLane and PyTorch for the paper</dd>
+    <dt>Open</dt><dd><a href="https://github.com/saadz-khan/compea">code</a> · <a href="https://doi.org/10.3389/fphy.2024.1439180">paper</a></dd>
+  </dl>
+</header>
+
+<main id="main" class="prose">
+<div class="short">
+  <p class="label">The short version</p>
+  <p>Sensor nodes reported to a database, a GitHub Actions job retrained a forecasting model every Monday, and a dashboard showed the readings and forecasts and switched loads. The research that followed found that, in simulation, a quantum LSTM halved the error of a classical one and converged in one epoch instead of seven. This page also covers what that result doesn’t show.</p>
+</div>
+
+<h2>The system</h2>
+<p>Four kinds of node on perfboard, each with one job. The weather node measured irradiance, temperature and humidity. The generation node sat on the inverter and measured current and voltage. The load-shedding node tracked the published outage schedule. All three reported over nRF24L01 radios to a master node, an ESP8266 that pushed the readings to a Firebase Realtime Database over Wi-Fi.</p>
+<figure class="wide plain">
+  <div class="scrollx">
+  <svg class="diagram" viewBox="0 0 780 320" role="img" aria-labelledby="sys-t sys-d">
+    <title id="sys-t">System diagram</title>
+    <desc id="sys-d">Weather, generation and load-shedding nodes send readings by radio to an ESP8266 master node, which writes them to Firebase. Every Monday a GitHub Actions job fetches the data, trains an LSTM and writes the next-day forecast back to Firebase. A React dashboard reads live data and forecasts from Firebase and can switch loads.</desc>
+    <defs>
+      <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head" d="M0,0 L8,4 L0,8 z"/></marker>
+      <marker id="k" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="head key" d="M0,0 L8,4 L0,8 z"/></marker>
+    </defs>
+    <rect class="box" x="12" y="20" width="252" height="62" rx="8"/>
+    <text class="title" x="26" y="44">Weather node</text>
+    <text class="muted" x="26" y="66">sunlight, temperature, humidity</text>
+    <rect class="box" x="12" y="129" width="252" height="62" rx="8"/>
+    <text class="title" x="26" y="153">Generation node</text>
+    <text class="muted" x="26" y="175">inverter current and voltage</text>
+    <rect class="box" x="12" y="238" width="252" height="62" rx="8"/>
+    <text class="title" x="26" y="262">Load-shedding node</text>
+    <text class="muted" x="26" y="284">outage schedule (RTC)</text>
+    <path class="edge" d="M264,51 C290,51 278,152 298,155" marker-end="url(#a)"/>
+    <path class="edge" d="M264,160 L298,160" marker-end="url(#a)"/>
+    <path class="edge" d="M264,269 C290,269 278,168 298,165" marker-end="url(#a)"/>
+    <rect class="box" x="300" y="129" width="140" height="62" rx="8"/>
+    <text class="title" x="314" y="153">Master node</text>
+    <text class="muted" x="314" y="175">ESP8266, Wi-Fi</text>
+    <text class="muted" x="300" y="214">nRF24L01 radio in</text>
+    <path class="edge" d="M440,160 L476,160" marker-end="url(#a)"/>
+    <rect class="box key" x="478" y="129" width="140" height="62" rx="8"/>
+    <text class="title" x="492" y="153">Firebase</text>
+    <text class="muted" x="492" y="175">realtime database</text>
+    <rect class="box key" x="452" y="12" width="316" height="80" rx="8"/>
+    <text class="title" x="466" y="36">GitHub Actions · Mondays 00:00 UTC</text>
+    <text x="466" y="58">fetch → preprocess → train LSTM</text>
+    <text x="466" y="78">→ write the next-day forecast</text>
+    <path class="edge key" d="M528,129 L528,94" marker-end="url(#k)"/>
+    <path class="edge key" d="M572,94 L572,129" marker-end="url(#k)"/>
+    <text class="muted" x="488" y="116">data</text>
+    <text class="muted" x="580" y="116">forecast</text>
+    <rect class="box" x="452" y="230" width="316" height="78" rx="8"/>
+    <text class="title" x="466" y="254">React dashboard</text>
+    <text class="muted" x="466" y="276">live readings, forecasts,</text>
+    <text class="muted" x="466" y="294">switches four loads</text>
+    <path class="edge" d="M548,191 L548,228" marker-end="url(#a)"/>
+  </svg>
+  </div>
+  <figcaption>Readings flow left to right; the weekly training loop (green) runs without a server.</figcaption>
+</figure>
+<figure class="plain">
+  <div class="photos">
+    <img src="../../assets/img/master-node.jpg" width="760" height="570" loading="lazy" alt="The master node on perfboard: an ESP8266 board next to an nRF24L01 radio module with an antenna.">
+    <img src="../../assets/img/weather-node.jpg" width="760" height="570" loading="lazy" alt="The weather node: an Arduino Uno on perfboard with a light sensor, a radio module and an antenna.">
+  </div>
+  <figcaption>The master node (left) and the weather node (right), as built.</figcaption>
+</figure>
+<p>A React dashboard read the same database. It showed live readings, the forecast against what actually happened, and consumption, and it could switch four loads through a relay module, with a manual override.</p>
+
+<h2>Retraining every week without a server</h2>
+<p>Training ran on a schedule in GitHub Actions rather than on a machine someone had to keep alive. Every Monday at 00:00 UTC, and on demand, one workflow did the whole loop:</p>
+<pre><code>on:
+  schedule:
+    - cron: '0 0 * * 1'
+  workflow_dispatch:</code></pre>
+<p>It pulled the readings from Firebase, loaded four weeks of stored data, preprocessed it, trained a two-layer LSTM (50 units per layer, the previous 24 readings as input) and wrote the next-day forecast back to Firebase, where the dashboard picked it up. Database keys lived in the repository’s encrypted secrets, not in code. A second pipeline forecast consumption the same way.</p>
+<p>The trade-off: a scheduled job costs nothing, logs every run and has no server to babysit, but each run retrains from scratch and a failed run waits a week unless someone starts it by hand.</p>
+
+<h2>The research question it raised</h2>
+<p>Could an LSTM whose gates are quantum circuits learn solar time series faster, or better, than a classical LSTM of the same shape? In the quantum version (QLSTM), each of the four LSTM gates is a variational quantum circuit: Hadamard and rotation gates encode the input, CNOT gates entangle the qubits, and trainable rotations do the learning, with classical linear layers in and out. Everything else matched the classical model, so any difference comes from the gates.</p>
+<p>Both models were tuned with a grid search and then Optuna. The classical model’s best settings were a window of 8, batch size 32, learning rate 0.001 and 20 epochs, and the quantum model’s best settings closely matched them. The circuits ran on PennyLane’s simulators, not on quantum hardware, and the data were public photovoltaic datasets.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Test set</th><th class="num">QLSTM</th><th class="num">LSTM</th></tr></thead>
+    <tbody>
+      <tr><td>Mean absolute error</td><td class="num">0.0058</td><td class="num">0.0116</td></tr>
+      <tr><td>Mean squared error</td><td class="num">0.000037</td><td class="num">0.000147</td></tr>
+      <tr><td>Epochs to lowest test loss</td><td class="num">1</td><td class="num">7</td></tr>
+    </tbody>
+    <caption>Errors on power scaled to 0–1. Test-loss difference: t = −5.569, p = 0.000002, Cohen’s d = −1.761.</caption>
+  </table>
+</div>
+
+<h2>What the result shows, and what it doesn’t</h2>
+<p>It shows that on these datasets, in simulation, the QLSTM halved the mean absolute error (0.0058 / 0.0116 = 0.5) and reached its best test loss in the first epoch, against seven for the LSTM.</p>
+<p>It doesn’t show a quantum advantage on real hardware, where noise changes the picture, or that the gap holds across sites, seasons and stronger classical baselines. The paper names these as open work. If I ran the study again, I’d add repeated seeds with confidence intervals and tune more than one classical architecture before calling a winner.</p>
+
+<h2>What carried over</h2>
+<p>Two habits from this project are in my work now. Ship a model as a scheduled pipeline with a clear contract: data in, forecast out, every run logged. And state exactly what a result covers, so nobody has to find the limits for you.</p>
+
+<nav class="next" aria-label="Next case study">
+  <p class="label kicker">next case study</p>
+  <a class="title" href="../beyond-answer-engines/">LLMs look flawless on familiar coding problems. On new ones, they solve 34–70%.</a>
+</nav>
+</main>
+
+<footer>
+  <p>Questions about this work: <a href="mailto:szkhan.bee19@gmail.com">szkhan.bee19@gmail.com</a></p>
+  <p><a href="../../">Saad Zafar Khan</a> · software engineer, Calgary</p>
+</footer>
+</div>
+</body>
+</html>
