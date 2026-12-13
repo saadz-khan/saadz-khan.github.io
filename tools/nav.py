@@ -20,6 +20,7 @@ PAGES = {
     "work/beyond-answer-engines/index.html": ("../../", "research", "bae"),
     "work/solar-forecasting/index.html": ("../../", "research", "solar"),
     "notes/index.html": ("../", "writing", "notes"),
+    "notes/how-sure-is-47-out-of-100/index.html": ("../../", "writing", "sure"),
     "notes/animate-the-mechanism/index.html": ("../../", "writing", "atm"),
 }
 # pages laid out at the homepage's 46 rem width (entries with a label gutter) rather than the 34 rem prose column
@@ -29,9 +30,10 @@ WIDE = {"index.html", "engineering/index.html", "research/index.html", "resume/i
 # A menu item is (key of the page it opens or None, target, title, note).
 MENUS = [
     ("engineering", "Engineering", "engineering/", "engineering", [
-        (None, "engineering/#extraction", "Mortgage-document extraction", "in production · Python service, 8 banks"),
-        (None, "engineering/#analytics", "Analytics where the LLM never writes SQL", "in production · plan, validate, compile"),
-        (None, "engineering/#law-firms", "Working with the law firms", "demos, client intake, a sales CRM"),
+        (None, "engineering/#extraction", "Mortgage-document extraction", "in production · 8 banks"),
+        (None, "engineering/#analytics", "Analytics where the LLM never writes SQL", "in production · the model proposes, code decides"),
+        (None, "engineering/#intake", "Client intake and a sales CRM", "in production"),
+        (None, "engineering/#demos", "Four demos you can break", "public code and tests"),
         (None, "https://innobridge.ca/", "innobridge.ca", "the company website I built ↗"),
     ], "All engineering"),
     ("research", "Research", "research/", "research", [
@@ -40,6 +42,7 @@ MENUS = [
         (None, "research/#publications", "Publications and artifacts", "papers, code, replication package"),
     ], "All research"),
     ("writing", "Writing", "notes/", "notes", [
+        ("sure", "notes/how-sure-is-47-out-of-100/", "How sure is 47 out of 100?", "note · statistics · 4 min read"),
         ("atm", "notes/animate-the-mechanism/", "Animate the mechanism, not the page", "note · front end · 8 min read"),
     ], "All writing"),
 ]

@@ -561,4 +561,24 @@
       }
     });
   })();
+
+  /* ---------- 6. races at real speed: a wait is easier to feel than to read ---------- */
+  $$('.timerace').forEach(fig => {
+    const list = $('.race', fig), nums = $$('.n[data-s]', fig), endless = $('[data-epoch]', fig);
+    const last = nums.map(n => n.textContent), lastEndless = endless && endless.textContent;
+    const show = (n, t) => { n.textContent = `${t.toFixed(1)} s`; };
+    demo(fig, {
+      reset() { list.classList.remove('go', 'won'); nums.forEach(n => show(n, 0)); if (endless) endless.textContent = '0.00%'; },
+      final() { nums.forEach((n, i) => { n.textContent = last[i]; }); if (endless) endless.textContent = lastEndless; list.classList.add('go', 'won'); },
+      async play(sig) {
+        list.classList.add('go');
+        await Promise.all([
+          ...nums.map(n => tween(+n.dataset.s * 1000, (_, p) => show(n, n.dataset.s * p), sig, linear)),
+          /* the simulated quantum epoch takes 86 minutes: show how far it gets, then stop */
+          endless && tween(+endless.dataset.watch * 1000, (_, p) => { endless.textContent = `${(100 * p * endless.dataset.watch / endless.dataset.epoch).toFixed(2)}%`; }, sig, linear)
+        ]);
+        list.classList.add('won');
+      }
+    });
+  });
 })();

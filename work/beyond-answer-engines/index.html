@@ -30,7 +30,7 @@
 </script>
 <link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=4">
+<link rel="stylesheet" href="../../assets/site.css?v=13">
 <script src="../../assets/nav.js?v=2" defer></script>
 <script src="../../assets/motion.js?v=8" defer></script>
 </head>
@@ -42,9 +42,10 @@
   <nav aria-label="Site"><ul class="menu">
     <li class="dd"><a class="dd-link" href="../../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
-        <a href="../../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · Python service, 8 banks</span></a>
-        <a href="../../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · plan, validate, compile</span></a>
-        <a href="../../engineering/#law-firms"><b>Working with the law firms</b><span>demos, client intake, a sales CRM</span></a>
+        <a href="../../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
+        <a href="../../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
+        <a href="../../engineering/#intake"><b>Client intake and a sales CRM</b><span>in production</span></a>
+        <a href="../../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
         <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../../engineering/">All engineering</a>
       </div></li>
@@ -57,6 +58,7 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../../notes/">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
+        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
         <a href="../../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../../notes/">All writing</a>
       </div></li>
@@ -112,6 +114,7 @@
   </details>
   <figcaption id="icse-cap"><span>Share of problems solved, per model. Intervals are 95% Wilson intervals on the post-cutoff set.</span><button class="replay" type="button">Replay</button></figcaption>
 </figure>
+<p>How much can 100 problems tell you? <a href="../../notes/how-sure-is-47-out-of-100/">A short note with a slider</a> works through which of these gaps are clear and which are not.</p>
 <p><strong>Most of the benchmark score didn’t carry over to new problems.</strong> Averaged over the four models, success fell from 99.1% to 50.3%: (100 + 98.8 + 100 + 97.5) / 4 = 99.1, and (70 + 50 + 47 + 34) / 4 = 50.25, a drop of 48.8 percentage points. The ranking also changed. DeepSeek R1 held up best, and Llama 3.2 kept about a third of its score. Correctness fell furthest on dynamic programming and tree problems, where success was below 50%. Familiarity is the likeliest explanation, though the newer problems may also be harder; the limits below say why this design can’t fully separate the two.</p>
 <p><strong>Harder problems produced harder-to-read code.</strong> From easy to hard, median MI fell from 80.63 to 67.52, median maximum complexity rose from 6 to 11, and the share of solutions passing both gates fell from 68.3% to 23.3%. On hard problems the models split along a trade-off:</p>
 <div class="table-wrap">

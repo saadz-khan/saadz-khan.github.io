@@ -1,0 +1,7 @@
+{
+  "name": "saadz-khan.github.io",
+  "private": true,
+  "type": "module",
+  "description": "No dependencies and no build step: this file only lets Node run the labs' tests as ES modules.",
+  "scripts": { "test": "node --test labs/tests/*.test.js" }
+}

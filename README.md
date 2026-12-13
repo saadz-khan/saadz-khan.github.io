@@ -16,16 +16,28 @@ Source of [saadz-khan.github.io](https://saadz-khan.github.io/), the portfolio o
 - Hand-written HTML and one stylesheet (`assets/site.css`); no framework, no build step, no tracking, no third-party requests.
 - Type: Source Serif 4 and JetBrains Mono, both SIL OFL, self-hosted as Latin subsets.
 - Each project figure plays the mechanism it describes, once, with a Replay button (`assets/motion.js`, no dependencies). With reduced motion, or without JavaScript, it shows the final frame.
+- Figures marked *Try it* run small demos of general techniques on made-up data (`labs/`), written for this site. They are not any employer's code or designs.
 - Every claim on the site traces to evidence: what is in production, published, a pilot or under review is labelled as such.
+
+## The labs
+
+| File | What it shows | What its tests pin down |
+|---|---|---|
+| [`labs/extract.js`](labs/extract.js) | Read an invoice; cite, flag or refuse every field | 5,000 random edits never yield a value that isn't on the line it cites |
+| [`labs/plan.js`](labs/plan.js) | A model returns a JSON plan; code validates it and writes the SQL | 20,000 random plans never put a word of their own into the SQL |
+| [`labs/links.js`](labs/links.js) | A shared link as a key: hash, expiry, replacement, rate limits | Bad tokens all get the same answer, and write nothing |
+| [`labs/grade.js`](labs/grade.js) | Two ways to grade a drafted letter | One passes a draft that is printed wrongly |
+| [`labs/stats.js`](labs/stats.js) | Intervals for a score and for the gap between two | Matches the paper's table and Newcombe's worked example |
 
 ## Working on it
 
 ```bash
 python3 tools/nav.py          # writes the site bar into every page from one definition
 python3 tools/check_site.py   # metadata, links and anchors, image sizes, no third-party loads, sitemap, bar drift
+npm test                      # the labs' tests: Node 20 or later, no packages
 python3 tools/og_cards.py engineering research   # re-renders named share cards (needs Chrome and Pillow)
 ```
 
-`check_site.py` runs on every push (`.github/workflows/site-checks.yml`); external links are checked weekly.
+`check_site.py` and `npm test` run on every push (`.github/workflows/site-checks.yml`); external links are checked weekly.
 
 The PDFs in `resume/` are generated from a private source that also produces tailored versions. The public copies leave out the phone number and anything under double-blind review.

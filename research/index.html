@@ -49,9 +49,10 @@
 </script>
 <link rel="preload" href="../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=13">
 <script src="../assets/nav.js?v=2" defer></script>
 <script src="../assets/motion.js?v=8" defer></script>
+<script type="module" src="../labs/ui.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,9 +62,10 @@
   <nav aria-label="Site"><ul class="menu">
     <li class="dd"><a class="dd-link" href="../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
-        <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · Python service, 8 banks</span></a>
-        <a href="../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · plan, validate, compile</span></a>
-        <a href="../engineering/#law-firms"><b>Working with the law firms</b><span>demos, client intake, a sales CRM</span></a>
+        <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
+        <a href="../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
+        <a href="../engineering/#intake"><b>Client intake and a sales CRM</b><span>in production</span></a>
+        <a href="../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
         <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../engineering/">All engineering</a>
       </div></li>
@@ -76,6 +78,7 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../notes/">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
+        <a href="../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
         <a href="../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../notes/">All writing</a>
       </div></li>
@@ -111,21 +114,14 @@
       <p class="meta"><span><a href="https://doi.org/10.1145/3786580.3786972">paper</a></span><span><a href="https://doi.org/10.5281/zenodo.17229516">replication package</a></span><span><a href="https://github.com/saadz-khan/llms-dsa-edu">code and data</a></span></p>
       <p class="go"><a class="more" href="../work/beyond-answer-engines/">Case study: method, results, limits</a></p>
     </div>
-    <figure class="demo" id="icse" aria-labelledby="icse-cap">
-      <div class="slope" aria-hidden="true" data-series='[{"m":"DeepSeek R1","a":100,"b":70},{"m":"Claude 3.7 Sonnet","a":98.8,"b":50},{"m":"GPT-4o","a":100,"b":47},{"m":"Llama 3.2","a":97.5,"b":34}]'></div>
-      <details class="data" open>
-        <summary>Data table</summary>
-        <table>
-          <thead><tr><th>Model</th><th>Well-known (80)</th><th>After cutoff (100)</th></tr></thead>
-          <tbody>
-            <tr><td>DeepSeek R1</td><td>100%</td><td>70%</td></tr>
-            <tr><td>Claude 3.7 Sonnet</td><td>98.8%</td><td>50%</td></tr>
-            <tr><td>GPT-4o</td><td>100%</td><td>47%</td></tr>
-            <tr><td>Llama 3.2</td><td>97.5%</td><td>34%</td></tr>
-          </tbody>
+    <figure class="demo wide" data-lab="interval" id="try-interval" aria-labelledby="try-interval-cap">
+      <div class="lab-body">
+        <table class="tbl"><caption class="sr">Problems solved after each model’s training cutoff, out of 100, with 95% Wilson intervals</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col" class="num">Solved</th><th scope="col" class="num">95% interval</th></tr></thead>
+          <tbody><tr><td>DeepSeek R1</td><td class="num">70%</td><td class="num">60.4–78.1</td></tr><tr><td>Claude 3.7 Sonnet</td><td class="num">50%</td><td class="num">40.4–59.6</td></tr><tr><td>GPT-4o</td><td class="num">47%</td><td class="num">37.5–56.7</td></tr><tr><td>Llama 3.2</td><td class="num">34%</td><td class="num">25.5–43.7</td></tr></tbody>
         </table>
-      </details>
-      <figcaption id="icse-cap"><span>Share of problems solved, per model: well-known interview problems against problems released after each model’s training cutoff.</span><button class="replay" type="button">Replay</button></figcaption>
+      </div>
+      <figcaption id="try-interval-cap"><span><span class="try">Try it</span>The paper’s scores on problems newer than each model. How many problems would it take to tell two models apart? Treats the samples as independent. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/stats.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/others.test.js">tests</a></span></figcaption>
     </figure>
   </article>
 
@@ -133,7 +129,8 @@
     <div class="side"><span class="chip pilot">pilot</span><span class="when">Innobridge</span></div>
     <div>
       <h3>Catching an evaluation that read the answer key</h3>
-      <p>The same question in industry. In an LLM pilot that learns legal-letter templates, my best configuration reproduced 91 of 98 held-out letters. The answer key was leaking into its prompt, so I discarded it, reported 81 of 98, and made a leak audit part of every run.</p>
+      <p>The same question in industry. In a pilot where an LLM learns document templates, my best configuration reproduced 91 of 98 held-out documents. Part of its prompt had been written with the answers in view, so I discarded it, reported 81 of 98, and added an automated leak audit.</p>
+      <p>Later, a check passed 15 of 15 while none of 16 real documents was right, because it tested the values and not the page. Grading now looks at the finished document.</p>
       <p class="go"><a class="more" href="../engineering/#template-induction">The pilot, and the numbers</a></p>
     </div>
   </article>

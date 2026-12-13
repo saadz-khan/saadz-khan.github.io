@@ -20,8 +20,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=4">
+<link rel="stylesheet" href="../assets/site.css?v=13">
 <script src="../assets/nav.js?v=2" defer></script>
+<script type="module" src="../labs/ui.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,9 +32,10 @@
   <nav aria-label="Site"><ul class="menu">
     <li class="dd"><a class="dd-link" href="../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
-        <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · Python service, 8 banks</span></a>
-        <a href="../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · plan, validate, compile</span></a>
-        <a href="../engineering/#law-firms"><b>Working with the law firms</b><span>demos, client intake, a sales CRM</span></a>
+        <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
+        <a href="../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
+        <a href="../engineering/#intake"><b>Client intake and a sales CRM</b><span>in production</span></a>
+        <a href="../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
         <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../engineering/">All engineering</a>
       </div></li>
@@ -46,6 +48,7 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../notes/">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
+        <a href="../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
         <a href="../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../notes/">All writing</a>
       </div></li>
@@ -58,13 +61,24 @@
 <header>
   <p class="eyebrow">résumé</p>
   <h1>Résumé</h1>
-  <p class="lede">Software engineer, backend and applied AI. Graduating with an MSc in Computer Science in April 2027; open to full-time roles in Canada.</p>
+  <p class="lede">Software engineer, backend and applied ML. Graduating with an MSc in Computer Science in April 2027; open to full-time roles in Canada.</p>
   <div class="actions">
     <a class="btn" href="Saad_Zafar_Khan_Resume.pdf">Download résumé<span class="fmt">PDF · 1 page</span></a>
     <a class="btn ghost" href="Saad_Zafar_Khan_Research_CV.pdf">Research CV<span class="fmt">PDF · 2 pages</span></a>
   </div>
   <p class="email-row"><a href="mailto:szkhan.bee19@gmail.com">szkhan.bee19@gmail.com</a><button class="copy" type="button" data-copy="szkhan.bee19@gmail.com" hidden>Copy</button></p>
   <p class="updated">Updated December 2026 · based in Calgary; open to Vancouver, Toronto or remote in Canada</p>
+  <div class="lens" data-lens hidden>
+    <p id="lens-q">What are you hiring for? I’ll mark the lines that answer it.</p>
+    <div class="lab-tries" role="group" aria-labelledby="lens-q">
+      <button type="button" class="lab-btn" data-tag="" aria-pressed="true">Everything</button>
+      <button type="button" class="lab-btn" data-tag="backend" aria-pressed="false">Backend and APIs</button>
+      <button type="button" class="lab-btn" data-tag="ml" aria-pressed="false">Applied ML</button>
+      <button type="button" class="lab-btn" data-tag="reliability" aria-pressed="false">Reliability and speed</button>
+      <button type="button" class="lab-btn" data-tag="people" aria-pressed="false">Working with people</button>
+    </div>
+    <p role="status"></p>
+  </div>
 </header>
 
 <main id="main">
@@ -76,29 +90,33 @@
       <h3>Innobridge · Software &amp; AI Engineer</h3>
       <p>Mitacs Business Strategy Internship at a conveyancing-software company for real-estate law firms; features end to end on a team of about six.</p>
       <ul class="pts">
-        <li>Designed and built the production service that pre-fills land-title forms from the mortgage PDFs of 8 Canadian banks, citing a source for every value and leaving unsupported ones for review; 50 regression tests.</li>
-        <li>Built natural-language analytics where the LLM writes only a validated JSON plan and never sees a client record; 21 tests including hostile model output; daily cost cap, plan cache and saved-report fallback.</li>
-        <li>Shipped client-intake links that real clients use, and took a sales CRM from a teammate’s prototype to production.</li>
-        <li>Demos, training, requirements and support for the law firms; a production data repair traced to its root cause.</li>
+        <li data-tags="backend ml reliability">Designed and built the production service that pre-fills land-title forms from the mortgage PDFs of 8 Canadian banks, citing a source for every value and leaving unsupported ones for review; about 250 tests, 237 of them mine.</li>
+        <li data-tags="backend reliability">Made extraction 3.1× faster (95 s → 31 s on 17 real document packages) with 3.6× less memory per file, after profiling; output identical on every one. Next release.</li>
+        <li data-tags="backend ml reliability">Built a natural-language analytics API where the LLM never writes SQL or sees a client record; its output is checked as untrusted input, under a daily cost cap; 21 tests, including hostile model output.</li>
+        <li data-tags="backend reliability">Designed the client-intake API that law firms’ clients use without an account: expiring, replaceable links, abuse limits, and identity confirmed before anything is saved; 24 tests.</li>
+        <li data-tags="backend reliability">Extended a government filing integration so that a failed step never undoes a filed form. Next release.</li>
+        <li data-tags="backend reliability">Took a sales CRM from a teammate’s prototype to production; traced a data fault to its root cause and restored 213 of 213 records.</li>
+        <li data-tags="ml">Piloted an LLM that learns document templates: 82.7% exact on 98 held-out documents vs 73.5%; discarded a 91/98 whose prompt had seen the answers; replaced a check that hid 0/16 correct with grading on the finished page (16/16).</li>
+        <li data-tags="people">Demos, training, requirements and support for the law firms; all work through pull-request review on a team of about six, reviewing and merging teammates’ changes.</li>
       </ul>
-      <p class="go"><a class="more" href="../engineering/">How each one works</a></p>
+      <p class="go"><a class="more" href="../engineering/">The problems, what I owned and the evidence</a></p>
     </div>
   </article>
   <article class="entry" id="quantum-emotion">
     <div class="side"><span class="when">Aug – Nov 2024</span></div>
-    <div><h3>Quantum eMotion · Contract software engineer</h3><p>Integrated a quantum random-number API into AI applications, with statistical randomness tests.</p></div>
+    <div><h3>Quantum eMotion · Contract software engineer</h3><p data-tags="backend ml">Integrated a quantum random-number API into AI applications, with statistical randomness tests.</p></div>
   </article>
   <article class="entry" id="excel-with-grant">
     <div class="side"><span class="when">Aug – Oct 2024</span></div>
-    <div><h3>Excel With Grant · Contract software engineer</h3><p>A FastAPI service that generates Excel practice workbooks with OpenAI: token sign-in, per-IP rate limits, S3 delivery, 8 tests.</p></div>
+    <div><h3>Excel With Grant · Contract software engineer</h3><p data-tags="backend ml">A FastAPI service that generates Excel practice workbooks with OpenAI: token sign-in, per-IP rate limits, S3 delivery, 8 tests.</p></div>
   </article>
   <article class="entry" id="poieto">
     <div class="side"><span class="when">Jul 2023 – Aug 2024</span></div>
-    <div><h3>POIETO · AI engineer, generative media (contract)</h3><p>Generative image and video pipelines for a responsible-AI studio’s synthetic-media projects; under a non-disclosure clause.</p></div>
+    <div><h3>POIETO · AI engineer, generative media (contract)</h3><p data-tags="ml">Generative image and video pipelines for a responsible-AI studio’s synthetic-media projects; under a non-disclosure clause.</p></div>
   </article>
   <article class="entry" id="upwork">
     <div class="side"><span class="when">Sep 2021 – Jun 2023</span></div>
-    <div><h3>Upwork · Independent contractor</h3><p>Vision, NLP, forecasting and automation projects for 30+ clients; Top Rated Plus.</p></div>
+    <div><h3>Upwork · Independent contractor</h3><p data-tags="ml people">Vision, NLP, forecasting and automation projects for 30+ clients; Top Rated Plus.</p></div>
   </article>
 </section>
 
@@ -106,15 +124,15 @@
   <h2 id="h-rsx">Research experience</h2>
   <article class="entry">
     <div class="side"><span class="when">Sep 2024 – now</span></div>
-    <div><h3>University of Calgary · Graduate researcher</h3><p>First author, ICSE-SEET 2026: four LLMs solve ≥97.5% of well-known coding problems and 34–70% of problems released after their training. MSc thesis on object-aware 3D scenes, under double-blind review. <a href="../research/">Research</a></p></div>
+    <div><h3>University of Calgary · Graduate researcher</h3><p data-tags="ml">First author, ICSE-SEET 2026: four LLMs solve ≥97.5% of well-known coding problems and 34–70% of problems released after their training. MSc thesis on object-aware 3D scenes, under double-blind review. <a href="../research/">Research</a></p></div>
   </article>
   <article class="entry">
     <div class="side"><span class="when">Jun – Sep 2022</span></div>
-    <div><h3>York University · Mitacs Globalink research intern</h3><p>Federated learning and encrypted CNN inference with TenSEAL: 97.5% accuracy encrypted, 97.8% in plaintext.</p></div>
+    <div><h3>York University · Mitacs Globalink research intern</h3><p data-tags="ml">Federated learning and encrypted CNN inference with TenSEAL: 97.5% accuracy encrypted, 97.8% in plaintext.</p></div>
   </article>
   <article class="entry">
     <div class="side"><span class="when">Jul – Sep 2021</span></div>
-    <div><h3>Deep Learning Lab (TUKL-DLL), NUST · NLP research intern</h3><p>Generating news text from a list of facts, with XLNet and GPT-2.</p></div>
+    <div><h3>Deep Learning Lab (TUKL-DLL), NUST · NLP research intern</h3><p data-tags="ml">Generating news text from a list of facts, with XLNet and GPT-2.</p></div>
   </article>
 </section>
 
@@ -122,19 +140,19 @@
   <h2 id="h-lead">Leadership and teaching</h2>
   <article class="entry">
     <div class="side"><span class="when">Sep 2024 – now</span></div>
-    <div><h3>University of Calgary · Teaching assistant</h3><p>CPSC 231, 251 and 329; 100+ students per term.</p></div>
+    <div><h3>University of Calgary · Teaching assistant</h3><p data-tags="people">CPSC 231, 251 and 329; 100+ students per term.</p></div>
   </article>
   <article class="entry">
     <div class="side"><span class="when">Sep 2026 – now</span></div>
-    <div><h3>UCeed Haskayne Student Fund · Fund Manager, Health Stream</h3><p>Co-manage the health stream of a student-run fund that invests up to CAD 50,000 per startup; re-audited 15 startups against the fund’s 45-point rubric, with a cited source behind every score.</p></div>
+    <div><h3>UCeed Haskayne Student Fund · Fund Manager, Health Stream</h3><p data-tags="people">Co-manage the health stream of a student-run fund that invests up to CAD 50,000 per startup; re-audited 15 startups against the fund’s 45-point rubric, with a cited source behind every score.</p></div>
   </article>
   <article class="entry">
     <div class="side"><span class="when">Sep 2025 – Aug 2026</span></div>
-    <div><h3>UCeed Haskayne Student Fund · Fund Associate, Health Stream</h3><p>Screened early-stage health startups and wrote investment summaries and due-diligence notes for deal teams.</p></div>
+    <div><h3>UCeed Haskayne Student Fund · Fund Associate, Health Stream</h3><p data-tags="people">Screened early-stage health startups and wrote investment summaries and due-diligence notes for deal teams.</p></div>
   </article>
   <article class="entry">
     <div class="side"><span class="when">2025 – now</span></div>
-    <div><h3>University of Calgary Residence Services · Community Ambassador</h3><p>Programs for a hall of 500+ residents, monthly events of about 50–150 students; selected again for 2026–27.</p></div>
+    <div><h3>University of Calgary Residence Services · Community Ambassador</h3><p data-tags="people">Programs for a hall of 500+ residents, monthly events of about 50–150 students; selected again for 2026–27.</p></div>
   </article>
 </section>
 
@@ -150,10 +168,10 @@
   <h2 id="h-skills">Skills</h2>
   <dl class="facts">
     <dt>Languages</dt><dd>Python, PHP, TypeScript, JavaScript, SQL, Bash</dd>
-    <dt>Backend, data</dt><dd>Laravel, FastAPI, REST APIs, MySQL, Redis, SQLAlchemy / Eloquent, schema and data migrations</dd>
+    <dt>Backend, data</dt><dd>Laravel, FastAPI, REST API design, MySQL, SQLAlchemy / Eloquent, schema and data migrations, PDF processing (pdfplumber), profiling and memory tuning</dd>
     <dt>Frontend</dt><dd>Next.js, React, TanStack Query, Zod, Tailwind CSS</dd>
     <dt>Infra, testing</dt><dd>Docker Compose, nginx, Linux, GitHub Actions, AWS · PHPUnit, pytest, Jest, Testing Library</dd>
-    <dt>AI</dt><dd>LLM structured output and evaluation, held-out tests and leak audits; Anthropic, OpenAI and Gemini APIs; PyTorch, TensorFlow</dd>
+    <dt>Applied ML</dt><dd>LLM structured output and evaluation, held-out tests, leak audits and grading on real output; Anthropic, OpenAI and Gemini APIs; PyTorch, TensorFlow</dd>
   </dl>
 </section>
 
