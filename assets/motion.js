@@ -535,6 +535,7 @@
     if ('ResizeObserver' in window) new ResizeObserver(size).observe(cv); else size();
 
     const setRace = done => {
+      if (!race) return; /* the timing race is optional: hidden while the thesis is under double-blind review */
       race.classList.remove('go', 'won');
       rows.forEach(r => { const n = $('.n', r); n.textContent = done ? `${n.dataset.s} s` : '0.00 s'; });
       if (done) race.classList.add('go', 'won');
@@ -544,7 +545,7 @@
       reset() { S.scan = 0; S.seg = 0; S.move = 0; S.yaw = BASE_YAW; setRace(false); draw(); },
       final() { S.scan = 1; S.seg = 1; S.move = 1; S.yaw = BASE_YAW; setRace(true); draw(); },
       async play(sig) {
-        race.classList.add('go');
+        if (race) race.classList.add('go');
         const timers = rows.map(r => {
           const n = $('.n', r), s = +n.dataset.s;
           return tween(s * 1000, p => { n.textContent = `${(s * p).toFixed(2)} s`; }, sig, linear);
@@ -556,7 +557,7 @@
           await tween(1400, p => { S.move = p; draw(); }, sig, linear);
         })();
         await Promise.all([scene, ...timers]);
-        race.classList.add('won');
+        if (race) race.classList.add('won');
       }
     });
   })();

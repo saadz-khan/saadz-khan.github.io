@@ -26,6 +26,12 @@ CARDS = {
     "solar-forecasting": dict(kicker="case study · Frontiers in Physics 2024", size=64,
                               title="Solar forecasting, from sensor nodes to a quantum-LSTM paper",
                               stats=[("2 kW", "solar array, instrumented"), ("weekly", "retraining on GitHub Actions")]),
+    "engineering": dict(kicker="engineering · Saad Zafar Khan", size=68,
+                        title="Production systems: what each one does, what I owned, how I know it works",
+                        stats=[("8 banks", "of mortgage PDFs, read"), ("0 lines", "of SQL from the LLM")]),
+    "research": dict(kicker="research · Saad Zafar Khan", size=62,
+                     title="Does the score measure what it claims, and can the system run on the hardware people have?",
+                     stats=[("2", "first-author papers"), ("34–70%", "LLM success on post-cutoff problems")]),
     "animate-the-mechanism": dict(kicker="technical note · front end", size=76,
                                   title="Animate the mechanism, not the page",
                                   stats=[("8.0 KB", "gzipped, no dependencies"), ("4,068", "points on a 2D canvas")]),
@@ -81,5 +87,6 @@ def render(slug, card):
 
 
 if __name__ == "__main__":
-    for slug, card in CARDS.items():
-        render(slug, card)
+    import sys
+    for slug in sys.argv[1:] or CARDS:   # name slugs to render only those; existing cards keep their bytes
+        render(slug, CARDS[slug])
