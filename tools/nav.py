@@ -20,6 +20,9 @@ PAGES = {
     "work/beyond-answer-engines/index.html": ("../../", "research", "bae"),
     "work/solar-forecasting/index.html": ("../../", "research", "solar"),
     "notes/index.html": ("../", "writing", "notes"),
+    "notes/ai-burnout-is-a-queue/index.html": ("../../", "writing", "queue"),
+    "notes/ai-is-taking-the-practice-problems/index.html": ("../../", "writing", "practice"),
+    "notes/the-takeover-will-be-polite/index.html": ("../../", "writing", "polite"),
     "notes/how-sure-is-47-out-of-100/index.html": ("../../", "writing", "sure"),
     "notes/animate-the-mechanism/index.html": ("../../", "writing", "atm"),
 }
@@ -42,6 +45,9 @@ MENUS = [
         (None, "research/#publications", "Publications and artifacts", "papers, code, replication package"),
     ], "All research"),
     ("writing", "Writing", "notes/", "notes", [
+        ("queue", "notes/ai-burnout-is-a-queue/", "AI burnout is a queueing problem", "essay · work · 3 min read"),
+        ("practice", "notes/ai-is-taking-the-practice-problems/", "AI is taking the practice problems", "essay · learning · 3 min read"),
+        ("polite", "notes/the-takeover-will-be-polite/", "The takeover will be polite", "essay · judgement · 3 min read"),
         ("sure", "notes/how-sure-is-47-out-of-100/", "How sure is 47 out of 100?", "note · statistics · 4 min read"),
         ("atm", "notes/animate-the-mechanism/", "Animate the mechanism, not the page", "note · front end · 8 min read"),
     ], "All writing"),

@@ -9,7 +9,7 @@ Source of [saadz-khan.github.io](https://saadz-khan.github.io/), the portfolio o
 | [`/research/`](https://saadz-khan.github.io/research/) | Research questions, full citations, positions, teaching and open artifacts |
 | [`/resume/`](https://saadz-khan.github.io/resume/) | The full history, plus the résumé and research CV as PDFs |
 | `/work/…` | Two long-form case studies (ICSE-SEET 2026; solar forecasting and Frontiers in Physics 2024) |
-| `/notes/…` | Technical writing |
+| `/notes/…` | Essays (what I think) and technical notes (what I measured) |
 
 ## How it is built
 
@@ -28,6 +28,7 @@ Source of [saadz-khan.github.io](https://saadz-khan.github.io/), the portfolio o
 | [`labs/links.js`](labs/links.js) | A shared link as a key: hash, expiry, replacement, rate limits | Bad tokens all get the same answer, and write nothing |
 | [`labs/grade.js`](labs/grade.js) | Two ways to grade a drafted letter | One passes a draft that is printed wrongly |
 | [`labs/stats.js`](labs/stats.js) | Intervals for a score and for the gap between two | Matches the paper's table and Newcombe's worked example |
+| [`labs/queue.js`](labs/queue.js) | One reviewer as a queue, for the essay on burnout | The formula agrees with a simulation within 5% |
 
 ## Working on it
 

@@ -866,3 +866,17 @@ header > :nth-child(8) { animation-delay: .48s; }
   .lab-body p.lab-axis, .entry .lab-body p.lab-axis, .prose .lab-body p.lab-axis { margin-left: 0; }
 }
 @media print { .lens, .demo[data-lab] { display: none; } }
+
+/* the review-queue curve */
+.lab-curve { margin: 0 0 var(--s4); }
+.lab-curve svg { display: block; width: 100%; height: auto; }
+.lab-curve text { font: 12px var(--mono); fill: var(--muted); }
+.lab-curve .g { stroke: var(--hairline); }
+.lab-curve .c { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.lab-curve .over { fill: color-mix(in srgb, var(--hold) 12%, transparent); }
+.lab-curve .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.lab-curve .dot.no { fill: var(--hold); }
+.lab-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lab-three > div { grid-template-columns: minmax(0, 1fr); align-content: start; }
+.lab-three b { grid-row: auto; }
+@media (max-width: 640px) { .lab-three { grid-template-columns: minmax(0, 1fr); } .lab-curve text { font-size: 18px; } }

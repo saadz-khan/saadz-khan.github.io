@@ -6,6 +6,7 @@ import { validate, compile, run } from './plan.js';
 import { LinkService, LIMITS } from './links.js';
 import { draft, readBack, asPrinted, FORMAT } from './grade.js';
 import { wilson, separated, problemsNeeded } from './stats.js';
+import { busy, wait, weeklyGrowth } from './queue.js';
 
 const h = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -221,6 +222,41 @@ const labs = {
       h('div', { class: 'lab-tries', role: 'group', 'aria-label': 'Compare every model with' }, picks),
       h('label', { class: 'lab-slider', for: 'ci-n' }, h('span', {}, 'If the test had '), out), slider,
       rows, h('p', { class: 'lab-axis', 'aria-hidden': 'true' }, ['0', '25', '50', '75', '100%'].map(t => h('span', {}, t))), sum);
+    update();
+  },
+
+  /* ---------- how long a change waits as one reviewer fills up ---------- */
+  queue(body) {
+    const W = 600, H = 190, L = 44, B = 26, TOP = 16;   // hours shown on the axis: two working days
+    const ns = 'http://www.w3.org/2000/svg';
+    const v = (tag, props, text) => { const e = document.createElementNS(ns, tag); for (const [k, x] of Object.entries(props)) e.setAttribute(k, x); if (text) e.textContent = text; return e; };
+    const made = h('output', {}), can = h('output', {}), chart = h('div', { class: 'lab-curve' }), cells = h('div', { class: 'lab-scores lab-three' }), sum = h('p', { class: 'lab-sum', role: 'status' });
+    const range = (id, min, max, value) => h('input', { type: 'range', id, min, max, step: 1, value, oninput: () => update() });
+    const a = range('qu-made', 1, 24, 6), c = range('qu-can', 4, 20, 12);
+    const clock = t => (t === Infinity ? 'never' : t < 1 ? `${Math.round(60 * t)} min` : `${t.toFixed(1).replace('.0', '')} h`);
+    const cell = (big, name, small, ok) => h('div', { class: ok ? 'ok' : 'no' }, h('b', {}, big), h('span', {}, name), h('small', {}, small));
+    const update = () => {
+      const x = Number(a.value), cap = Number(c.value), t = wait(x, cap), u = busy(x, cap);
+      made.textContent = `${plural(x, 'change')} a day`; can.textContent = `${cap} a day`;
+      const px = n => L + (W - L - 12) * n / 24, py = hrs => (H - B) - (H - B - 12) * Math.min(hrs, TOP) / TOP;
+      const pts = []; for (let n = 0; n <= cap && wait(n, cap) <= TOP; n += 0.1) pts.push(`${px(n).toFixed(1)},${py(wait(n, cap)).toFixed(1)}`);
+      const svg = v('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
+      for (const hrs of [0, 8, 16]) svg.append(v('line', { class: 'g', x1: L, x2: W - 12, y1: py(hrs), y2: py(hrs) }), v('text', { x: L - 8, y: py(hrs) + 4, 'text-anchor': 'end' }, hrs ? `${hrs / 8} d` : '0'));
+      for (const n of [0, 6, 12, 18, 24]) svg.append(v('text', { x: px(n), y: H - 8, 'text-anchor': 'middle' }, String(n)));
+      svg.append(v('rect', { class: 'over', x: px(cap), y: py(TOP), width: W - 12 - px(cap), height: py(0) - py(TOP) }), v('polyline', { class: 'c', points: pts.join(' ') }),
+        v('circle', { class: t === Infinity ? 'dot no' : 'dot', cx: px(x), cy: py(t), r: 6 }));
+      chart.replaceChildren(svg);
+      cells.replaceChildren(
+        cell(`${Math.round(100 * u)}%`, 'of the day spent reviewing', u > 1 ? 'more than there is' : 'before anything else', u < 0.8),
+        cell(clock(t), 'from ready to reviewed', t === Infinity ? 'the queue never settles' : 'average, in working hours', t < 8),
+        cell(`+${weeklyGrowth(x, cap)}`, 'more waiting each week', weeklyGrowth(x, cap) ? 'and growing' : 'the queue is stable', !weeklyGrowth(x, cap)));
+      sum.textContent = u >= 1 ? 'The work no longer fits. Something gives: the queue, the evening, or the care taken over each one.'
+        : u >= 0.8 ? 'Nearly full. One more change a day now costs far more waiting than the last one did.' : 'Room to think. A surprise can arrive without wrecking the day.';
+    };
+    body.replaceChildren(
+      h('label', { class: 'lab-slider', for: 'qu-made' }, h('span', {}, 'You and your tools produce '), made), a,
+      h('label', { class: 'lab-slider', for: 'qu-can' }, h('span', {}, 'You can review properly '), can), c,
+      h('p', { class: 'lab-h' }, 'Average wait for a review, by changes a day'), chart, cells, sum);
     update();
   },
 };
