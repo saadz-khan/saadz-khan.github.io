@@ -42,3 +42,31 @@
   window.addEventListener('scroll', edge, { passive: true });
   edge();
 })();
+
+/* Copy buttons (button.copy[data-copy]): shown only when the Clipboard API is there; on failure the text is selected instead. */
+(() => {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll('button.copy[data-copy]').forEach(btn => {
+    const status = document.createElement('span');
+    status.className = 'sr';
+    status.setAttribute('role', 'status');
+    btn.after(status);
+    btn.setAttribute('aria-label', 'Copy email address');
+    btn.hidden = false;
+    let timer;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Copied';
+        btn.classList.add('done');
+        status.textContent = 'Email address copied';
+      } catch {
+        const link = btn.previousElementSibling;
+        if (link) window.getSelection().selectAllChildren(link);
+        status.textContent = 'Address selected; press Command or Control and C to copy';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); status.textContent = ''; }, 2000);
+    });
+  });
+})();
