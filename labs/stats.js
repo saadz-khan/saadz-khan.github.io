@@ -33,3 +33,16 @@ export function problemsNeeded(p1, p2, max = 1e6) {
   }
   return lo;
 }
+
+/* Two models on the same problems: only the problems where exactly one of them succeeded carry news.
+   Exact McNemar test: if neither is better, each such problem is a coin flip. Two-sided p-value. */
+export function paired(onlyA, onlyB) {
+  const n = onlyA + onlyB, k = Math.min(onlyA, onlyB);
+  let term = 2 ** -n, sum = term;                       // P(0 heads), then P(1), P(2)...
+  for (let i = 1; i <= k; i++) { term *= (n - i + 1) / i; sum += term; }
+  return Math.min(1, 2 * sum);
+}
+
+/* how many shared problems until a paired gap is clear at 95%, if the rates held (normal approximation) */
+export const pairedNeeded = (shareOnlyA, shareOnlyB, z = Z) =>
+  Math.ceil((z * z * (shareOnlyA + shareOnlyB)) / (shareOnlyA - shareOnlyB) ** 2);

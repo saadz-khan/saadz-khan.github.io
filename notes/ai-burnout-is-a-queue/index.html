@@ -25,7 +25,7 @@
 </script>
 <link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=16">
+<link rel="stylesheet" href="../../assets/site.css?v=17">
 <script src="../../assets/nav.js?v=2" defer></script>
 <script type="module" src="../../labs/ui.js?v=3"></script>
 </head>
@@ -38,12 +38,11 @@
     <li class="dd"><a class="dd-link" href="../../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
         <a href="../../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
-        <a href="../../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
-        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
+        <a href="../../engineering/#solar"><b>Solar forecasting, from sensors to a dashboard</b><span>team of three · open source</span></a>
+        <a href="../../engineering/#sql-attacks"><b>Six attacks on an AI’s database access</b><span>open source · code and tests</span></a>
+        <a href="../../engineering/#excel-with-grant"><b>Workbook generator API</b><span>contract · FastAPI, S3, Docker</span></a>
+        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · 62 of 74 unseen documents exact</span></a>
         <a href="../../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
-        <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../../research/">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -55,11 +54,12 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../../notes/" aria-current="true">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
-        <a href="../../notes/ai-burnout-is-a-queue/" aria-current="page"><b>AI burnout is a queueing problem</b><span>essay · work · 3 min read</span></a>
+        <a href="../../notes/read-only-is-not-a-safety-plan/"><b>Read-only is not a safety plan</b><span>guide · LLM security · 7 min read</span></a>
+        <a href="../../notes/before-you-trust-an-eval-score/"><b>Before you trust an eval score</b><span>guide · LLM evaluation · 6 min read</span></a>
+        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>guide · statistics · 6 min read</span></a>
+        <a href="../../notes/ai-burnout-is-a-queue/" aria-current="page"><b>AI burnout is a queueing problem</b><span>essay · code review · 4 min read</span></a>
+        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · agent permissions · 4 min read</span></a>
         <a href="../../notes/ai-is-taking-the-practice-problems/"><b>AI is taking the practice problems</b><span>essay · learning · 3 min read</span></a>
-        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · judgement · 3 min read</span></a>
-        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
-        <a href="../../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../../notes/">All writing</a>
       </div></li>
     <li><a class="cta" href="../../resume/">Résumé</a></li>
@@ -69,16 +69,18 @@
 
 <div class="article">
 <header>
-  <p class="kicker">essay · work</p>
+  <p class="kicker">essay · code review</p>
   <h1>AI burnout is a queueing problem</h1>
-  <p class="dek">AI made writing cheap. It did nothing to the price of deciding whether the writing is any good. That gap is where the tiredness comes from.</p>
-  <p class="meta"><span>December 2026</span><span>3 min read</span></p>
+  <p class="dek">AI made writing code cheap. It did nothing to the price of deciding whether the code is any good. That gap is where the tiredness comes from.</p>
+  <p class="meta"><span>Updated December 2026</span><span>4 min read</span></p>
 </header>
+
+<nav class="toc" aria-label="On this page"><p>on this page</p><ol><li><a href="#you-became-a-queue">You became a queue</a></li><li><a href="#what-teams-report">What teams report</a></li><li><a href="#why-nobody-sees-it">Why nobody sees it</a></li><li><a href="#the-tool-isnt-tiring-the-job-it-gives-you-can-be">The tool isn’t tiring. The job it gives you can be.</a></li><li><a href="#what-id-do-about-it">What I’d do about it</a></li><li><a href="#where-i-might-be-wrong">Where I might be wrong</a></li></ol></nav>
 
 <main id="main" class="prose">
 <p>I build with AI tools, and I wouldn’t give them back. But a day spent approving things can be more draining than a day spent making them, and I don’t think that’s a weakness in the person. I think it’s arithmetic.</p>
 
-<h2>You became a queue</h2>
+<h2 id="you-became-a-queue">You became a queue</h2>
 <p>Before, writing a change took hours and checking it took minutes, so the checking hid inside the work. Now the writing takes minutes. The checking takes as long as it always did, because it runs on the one part of the system that didn’t get an upgrade.</p>
 <p>So a person with three agents running isn’t a faster writer. They’re a reviewer with a line at the door. And we know how lines behave, because telephone engineers worked it out a century ago: the wait doesn’t grow in step with the load. It grows slowly, then all at once.</p>
 <p>Say you can properly review 12 changes in a day. At 6 a day, the average change waits 80 minutes. At 11, it waits a full working day. You produced less than twice as much, and everything takes six times as long to get through you.</p>
@@ -87,25 +89,32 @@
   <figcaption id="try-queue-cap"><span><span class="try">Try it</span>The textbook model of one reviewer, checked against a simulation. Real days are messier; the shape isn’t. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/queue.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/queue.test.js">tests</a></span></figcaption>
 </figure>
 
-<h2>Why nobody sees it</h2>
+<h2 id="what-teams-report">What teams report</h2>
+<p>This is no longer only a theory. In LeadDev’s <a href="https://leaddev.com/the-ai-code-review-report-2026/">2026 survey on AI code review</a>, 45% named review capacity as the biggest drag on delivery, and only 26% said they fully understand the AI code they review. A study of <a href="https://arxiv.org/abs/2603.15911">278,790 review conversations</a> in 300 open-source projects found that people go back and forth 11.8% more on code an AI wrote.</p>
+<p>So the line is longer, and each customer takes more time at the counter. Those two multiply.</p>
+
+<h2 id="why-nobody-sees-it">Why nobody sees it</h2>
 <p>If the line really grew forever, somebody would notice. It doesn’t, because people have a release valve that machines don’t: we look less carefully. The twelfth review of the day gets a scroll and a thumbs up. The queue stays short. The standard is what gives.</p>
 <p>That’s what worries me about overloaded reviewers. On every dashboard, it looks like productivity.</p>
 
-<h2>The tool isn’t tiring. The job it gives you can be.</h2>
+<h2 id="the-tool-isnt-tiring-the-job-it-gives-you-can-be">The tool isn’t tiring. The job it gives you can be.</h2>
 <p>A survey of 1,488 US workers, <a href="https://hbr.org/2026/03/when-using-ai-leads-to-brain-fry">published in Harvard Business Review</a> in March, gave this a name: “brain fry”. About 14% said they’d had it. The interesting part is the split, <a href="https://www.theregister.com/2026/03/09/ai_brain_fry_managing_agents">as The Register reported it</a>. People who had to watch over AI closely reported more mental fatigue. People who used it to get rid of dull, repetitive work reported feeling <em>less</em> burned out.</p>
 <p>Same technology, opposite effect. One group handed over their chores. The other group was handed a supervisor’s job on top of their own.</p>
 <p>A second study points the same way. Researchers from Berkeley <a href="https://www.universityofcalifornia.edu/news/ai-promised-free-workers-time-uc-berkeley-haas-researchers-found-opposite">spent eight months inside a 200-person tech company</a> and found that people with AI tools took on more, worked faster and let work leak into lunch and the evening, often without being asked. The pauses went first. Pauses look like waste until you notice that they were the spare capacity.</p>
 
-<h2>What I’d do about it</h2>
+<h2 id="what-id-do-about-it">What I’d do about it</h2>
+<p>The same arithmetic says where the relief is. Take the reviewer at 11 changes a day, with an 8-hour wait. Halve the time each review takes, and the wait doesn’t halve. It drops to 37 minutes, because they’re no longer running at the edge.</p>
 <ul>
   <li><strong>Limit what you start, not what you finish.</strong> The only tap you control is the one on generation. If three things are waiting for your eyes, don’t ask for a fourth.</li>
   <li><strong>Plan to be 70% full.</strong> It feels lazy. Systems that have to stay responsive are run with room to spare, for the reason in the chart above.</li>
-  <li><strong>Make checking cheaper, not faster.</strong> A test, a smaller change or a clear before-and-after raises your real capacity. Reading quicker only pretends to.</li>
+  <li><strong>Make checking cheaper, not faster.</strong> Ask for the evidence with the change: a test that failed before and passes now, a before-and-after, and one sentence on what could break. Reading quicker only pretends to help.</li>
+  <li><strong>Sort by what a mistake costs.</strong> A copy change can go in on a green build. Sign-in, money and data migrations get your freshest hour. Treating them alike wastes attention on the first and starves the second.</li>
+  <li><strong>Send back what’s too big to review.</strong> The author, or the author’s agent, can split a change in minutes. You can’t read 900 lines well in any number of them.</li>
   <li><strong>Give away chores, keep decisions.</strong> If a tool leaves you with more to supervise than it took off your plate, it’s a colleague who creates work.</li>
   <li><strong>Stop when you catch yourself approving.</strong> If you can’t say what the last change did, you didn’t review it. Go for a walk.</li>
 </ul>
 
-<h2>Where I might be wrong</h2>
+<h2 id="where-i-might-be-wrong">Where I might be wrong</h2>
 <p>The model assumes one person and work that arrives at random. Teams share load, and good tools may soon check more of their own work, which would raise capacity for real. The survey is self-reported, and brain fry isn’t the same thing as burnout: its authors say it tends to lift after a break. If review gets cheap the way writing did, this essay expires, and I’ll be glad.</p>
 <p>Until then, the scarce thing isn’t code. It’s someone who is still paying attention at four in the afternoon.</p>
 

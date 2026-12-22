@@ -30,7 +30,7 @@
 </script>
 <link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=16">
+<link rel="stylesheet" href="../../assets/site.css?v=17">
 <script src="../../assets/nav.js?v=2" defer></script>
 <script src="../../assets/motion.js?v=10" defer></script>
 </head>
@@ -43,12 +43,11 @@
     <li class="dd"><a class="dd-link" href="../../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
         <a href="../../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
-        <a href="../../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
-        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
+        <a href="../../engineering/#solar"><b>Solar forecasting, from sensors to a dashboard</b><span>team of three · open source</span></a>
+        <a href="../../engineering/#sql-attacks"><b>Six attacks on an AI’s database access</b><span>open source · code and tests</span></a>
+        <a href="../../engineering/#excel-with-grant"><b>Workbook generator API</b><span>contract · FastAPI, S3, Docker</span></a>
+        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · 62 of 74 unseen documents exact</span></a>
         <a href="../../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
-        <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../../research/" aria-current="true">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -60,11 +59,12 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../../notes/">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
-        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · work · 3 min read</span></a>
+        <a href="../../notes/read-only-is-not-a-safety-plan/"><b>Read-only is not a safety plan</b><span>guide · LLM security · 7 min read</span></a>
+        <a href="../../notes/before-you-trust-an-eval-score/"><b>Before you trust an eval score</b><span>guide · LLM evaluation · 6 min read</span></a>
+        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>guide · statistics · 6 min read</span></a>
+        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · code review · 4 min read</span></a>
+        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · agent permissions · 4 min read</span></a>
         <a href="../../notes/ai-is-taking-the-practice-problems/"><b>AI is taking the practice problems</b><span>essay · learning · 3 min read</span></a>
-        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · judgement · 3 min read</span></a>
-        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
-        <a href="../../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../../notes/">All writing</a>
       </div></li>
     <li><a class="cta" href="../../resume/">Résumé</a></li>
@@ -87,22 +87,24 @@
   </dl>
 </header>
 
+<nav class="toc" aria-label="On this page"><p>on this page</p><ol><li><a href="#why-this-question">Why this question</a></li><li><a href="#how-we-tested-it">How we tested it</a></li><li><a href="#what-we-found">What we found</a></li><li><a href="#what-it-means-for-teaching">What it means for teaching</a></li><li><a href="#limits-stated-plainly">Limits, stated plainly</a></li><li><a href="#what-i-took-into-engineering">What I took into engineering</a></li></ol></nav>
+
 <main id="main" class="prose">
 <div class="short">
   <p class="label">The short version</p>
   <p>Benchmarks say LLMs are excellent at algorithm problems. Well-known problems are all over the internet, so we compared them with problems released after each model’s training cutoff. Average success fell from 99.1% to 50.3%, while the models’ explanations stayed just as fluent. That combination is what makes them risky as tutors, and useful as something else.</p>
 </div>
 
-<h2>Why this question</h2>
+<h2 id="why-this-question">Why this question</h2>
 <p>Students now learn data structures and algorithms with an LLM open in another tab. Published results suggest the models are close to perfect at it. But problems like LeetCode’s Top Interview 150 have been discussed online for years, so a model can recall a solution instead of working one out. For a learner the difference matters: a tutor that recalls fails exactly when the problem is new, and it fails without sounding any less sure.</p>
 
-<h2>How we tested it</h2>
+<h2 id="how-we-tested-it">How we tested it</h2>
 <p><strong>Two problem sets.</strong> 80 problems from Top Interview 150 stood in for the familiar case. For the unfamiliar case we took 100 Weekly Contest problems published between January 4 and May 31, 2025, recorded each one’s release date, and flagged it per model against that model’s stated training cutoff.</p>
 <p><strong>One protocol for every model.</strong> A few-shot, chain-of-thought prompt asked for a complete solution plus a structured rationale: the data structures, the strategy, and the time and space complexity. Each problem had a budget of five attempts. After a failure the model saw the smallest failing case, for example <code>passed 702/989; returns false on s = "gyye", k = 3</code>, and after a second failure LeetCode’s official hints. We recorded attempts to pass, partial correctness, runtime and memory.</p>
 <p><strong>Code quality.</strong> On a stratified sample of 45 contest problems (15 easy, 15 medium, 15 hard), we computed each solution’s maintainability index (MI) and maximum cyclomatic complexity, and applied a teaching-oriented gate of MI ≥ 70 and complexity ≤ 10. Model comparisons used paired Wilcoxon signed-rank tests, McNemar’s test for the gate, and Benjamini–Hochberg correction.</p>
 <p><strong>Explanations.</strong> Two graders independently scored all 180 explanations (45 per model) on six criteria, from clear examples to theoretical justification, each on a 1–5 scale. Agreement was substantial: weighted Cohen’s κ averaged 0.82.</p>
 
-<h2>What we found</h2>
+<h2 id="what-we-found">What we found</h2>
 <figure class="demo wide" id="icse" aria-labelledby="icse-cap">
   <div class="slope" aria-hidden="true" data-series='[{"m":"DeepSeek R1","a":100,"b":70},{"m":"Claude 3.7 Sonnet","a":98.8,"b":50},{"m":"GPT-4o","a":100,"b":47},{"m":"Llama 3.2","a":97.5,"b":34}]'></div>
   <details class="data" open>
@@ -134,7 +136,7 @@
 </div>
 <p><strong>Fluency isn’t evidence.</strong> Explanations attached to failed attempts were still well structured and confident. And when asked to debug, the models rarely fixed a failure in one pass, needing 1.4 to 1.7 prompts on average. GPT-4o, Claude and Llama tended to return a corrected program with little account of what was wrong; DeepSeek named the counterexample and the reasoning behind its change, which is the part a learner needs.</p>
 
-<h2>What it means for teaching</h2>
+<h2 id="what-it-means-for-teaching">What it means for teaching</h2>
 <p>The paper turns the results into four practices, packaged with rubrics, templates and scripts as an Instructor’s Playbook in the replication package:</p>
 <ol>
   <li><strong>Use novel tasks.</strong> Recent or freshly written problems are much harder to answer from memory; famous ones may be recalled rather than solved.</li>
@@ -143,7 +145,7 @@
   <li><strong>Make the LLM a reasoning partner, not an answer engine.</strong> Debug-and-improve assignments start from model output and ask students to find the fault and refactor.</li>
 </ol>
 
-<h2>Limits, stated plainly</h2>
+<h2 id="limits-stated-plainly">Limits, stated plainly</h2>
 <ul>
   <li>These are early-2025 models; newer ones will score differently. What transfers is the method: date-based novelty flags, a fixed attempt budget and quality gates.</li>
   <li>“Released after the stated cutoff” is the best available proxy for “unseen”, and a vendor’s stated cutoff can be imprecise.</li>
@@ -152,8 +154,8 @@
   <li>Maintainability index and cyclomatic complexity are proxies for readability. They don’t measure learning.</li>
 </ul>
 
-<h2>What I took into engineering</h2>
-<p>A score on data the system may already have seen is a claim, not a measurement. I now check where an evaluation’s data came from before I trust its number. That habit later caught a problem in my own work: a template-learning setup that scored 69 of 74 had part of its prompt written with the answers in view, so I threw it out and reported the honest 62 of 74 (<a href="../../#template-induction">the score I threw out</a>).</p>
+<h2 id="what-i-took-into-engineering">What I took into engineering</h2>
+<p>A score on data the system may already have seen is a claim, not a measurement. I now check where an evaluation’s data came from before I trust its number. That habit later caught a problem in my own work: a template-learning setup that scored 69 of 74 had part of its prompt written with the answers in view, so I threw it out and reported the honest 62 of 74 (<a href="../../engineering/#template-induction">the score I threw out</a>).</p>
 
 <nav class="next" aria-label="Next case study">
   <p class="label kicker">next case study</p>

@@ -26,7 +26,7 @@
 </script>
 <link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=16">
+<link rel="stylesheet" href="../../assets/site.css?v=17">
 <script src="../../assets/nav.js?v=2" defer></script>
 <script src="../../assets/motion.js?v=10" defer></script>
 </head>
@@ -39,12 +39,11 @@
     <li class="dd"><a class="dd-link" href="../../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
         <a href="../../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
-        <a href="../../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
-        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
+        <a href="../../engineering/#solar"><b>Solar forecasting, from sensors to a dashboard</b><span>team of three · open source</span></a>
+        <a href="../../engineering/#sql-attacks"><b>Six attacks on an AI’s database access</b><span>open source · code and tests</span></a>
+        <a href="../../engineering/#excel-with-grant"><b>Workbook generator API</b><span>contract · FastAPI, S3, Docker</span></a>
+        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · 62 of 74 unseen documents exact</span></a>
         <a href="../../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
-        <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../../research/" aria-current="true">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -56,11 +55,12 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../../notes/">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
-        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · work · 3 min read</span></a>
+        <a href="../../notes/read-only-is-not-a-safety-plan/"><b>Read-only is not a safety plan</b><span>guide · LLM security · 7 min read</span></a>
+        <a href="../../notes/before-you-trust-an-eval-score/"><b>Before you trust an eval score</b><span>guide · LLM evaluation · 6 min read</span></a>
+        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>guide · statistics · 6 min read</span></a>
+        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · code review · 4 min read</span></a>
+        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · agent permissions · 4 min read</span></a>
         <a href="../../notes/ai-is-taking-the-practice-problems/"><b>AI is taking the practice problems</b><span>essay · learning · 3 min read</span></a>
-        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · judgement · 3 min read</span></a>
-        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
-        <a href="../../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../../notes/">All writing</a>
       </div></li>
     <li><a class="cta" href="../../resume/">Résumé</a></li>
@@ -83,13 +83,15 @@
   </dl>
 </header>
 
+<nav class="toc" aria-label="On this page"><p>on this page</p><ol><li><a href="#the-system">The system</a></li><li><a href="#retraining-every-week-without-a-server">Retraining every week without a server</a></li><li><a href="#the-research-question-it-raised">The research question it raised</a></li><li><a href="#what-the-result-shows-and-what-it-doesnt">What the result shows, and what it doesn’t</a></li><li><a href="#what-carried-over">What carried over</a></li></ol></nav>
+
 <main id="main" class="prose">
 <div class="short">
   <p class="label">The short version</p>
   <p>Sensor nodes reported to a database, a GitHub Actions job retrained a forecasting model every Monday, and a dashboard showed the readings and forecasts and switched loads. The research that followed found that, in simulation, a quantum LSTM halved the error of a classical one and reached its best test loss in one epoch instead of seven, though each simulated quantum epoch took about 86 minutes against under half a second. This page also covers what that result doesn’t show.</p>
 </div>
 
-<h2>The system</h2>
+<h2 id="the-system">The system</h2>
 <p>Four kinds of node on perfboard, each with one job. The weather node measured irradiance, temperature and humidity. The generation node sat on the inverter and measured current and voltage. Both reported over nRF24L01 radios to a master node, an ESP8266 that pushed the readings to a Firebase Realtime Database over Wi-Fi. The load-shedding node had its own Wi-Fi link: it compared what the array generated with what four loads were drawing, and switched off the lowest-priority one when supply fell short.</p>
 <figure class="wide plain">
   <div class="scrollx">
@@ -119,7 +121,7 @@
     <path class="edge" d="M440,160 L476,160" marker-end="url(#a)"/>
     <rect class="box key" x="478" y="129" width="140" height="62" rx="8"/>
     <text class="title" x="492" y="153">Firebase</text>
-    <text class="muted" x="492" y="175">realtime database</text>
+    <text class="muted" x="492" y="175">live database</text>
     <rect class="box key" x="452" y="12" width="316" height="80" rx="8"/>
     <text class="title" x="466" y="36">GitHub Actions · Mondays 00:00 UTC</text>
     <text x="466" y="58">fetch → preprocess → train LSTM</text>
@@ -146,7 +148,7 @@
 </figure>
 <p>A React dashboard read the same database. It showed readings, forecast against actual values, and consumption, and it let a person override the load-shedding node and switch the four loads by hand.</p>
 
-<h2>Retraining every week without a server</h2>
+<h2 id="retraining-every-week-without-a-server">Retraining every week without a server</h2>
 <p>Training ran on a schedule in GitHub Actions rather than on a machine someone had to keep alive. Every Monday at 00:00 UTC, and on demand, one workflow did the whole loop:</p>
 <pre><code>on:
   schedule:
@@ -156,7 +158,7 @@
 <p>That training data was public, not ours: 34 days from two solar plants in India, and four years of household consumption. So the pipeline showed that the weekly loop worked, not how well it would have forecast our own array.</p>
 <p>The trade-off: a scheduled job costs nothing, logs every run and has no server to babysit, but each run retrains from scratch and a failed run waits a week unless someone starts it by hand.</p>
 
-<h2>The research question it raised</h2>
+<h2 id="the-research-question-it-raised">The research question it raised</h2>
 <p>Could an LSTM whose gates are quantum circuits learn solar time series better, or in fewer training epochs, than a classical LSTM of the same shape? In the quantum version (QLSTM), each of the four LSTM gates is a variational quantum circuit: Hadamard and rotation gates encode the input, CNOT gates entangle the qubits, and trainable rotations do the learning, with classical linear layers in and out. Everything else matched the classical model, so any difference comes from the gates.</p>
 <p>Both models were tuned with a grid search and then Optuna. The classical model’s best settings were a window of 8, batch size 32, learning rate 0.001 and 20 epochs, and the quantum model’s best settings closely matched them. The circuits ran on PennyLane’s simulators, not on quantum hardware, and the data were public photovoltaic datasets.</p>
 <div class="table-wrap">
@@ -172,7 +174,7 @@
   </table>
 </div>
 
-<h2>What the result shows, and what it doesn’t</h2>
+<h2 id="what-the-result-shows-and-what-it-doesnt">What the result shows, and what it doesn’t</h2>
 <p>It shows that on these datasets, in simulation, the QLSTM halved the mean absolute error (0.0058 / 0.0116 = 0.5) and reached its best test loss in the first epoch, against seven for the LSTM.</p>
 <p>Fewer epochs is not a speed-up. Each simulated QLSTM epoch took about 5,172 seconds against 0.41 for the LSTM, so the QLSTM’s one epoch took about 1,800 times as long as the LSTM’s seven (5,172 / (7 × 0.41) ≈ 1,802).</p>
 <figure class="demo timerace" aria-labelledby="qrace-cap">
@@ -184,7 +186,7 @@
 </figure>
 <p>It doesn’t show a quantum advantage on real hardware, where noise changes the picture, or that the gap holds across sites, seasons and stronger classical baselines. The paper names these as open work. If I ran the study again, I’d add repeated seeds with confidence intervals and tune more than one classical architecture before calling a winner.</p>
 
-<h2>What carried over</h2>
+<h2 id="what-carried-over">What carried over</h2>
 <p>Two habits from this project are in my work now. Ship a model as a scheduled pipeline with a clear contract: data in, forecast out, every run logged. And state exactly what a result covers, so nobody has to find the limits for you.</p>
 
 <nav class="next" aria-label="Next case study">

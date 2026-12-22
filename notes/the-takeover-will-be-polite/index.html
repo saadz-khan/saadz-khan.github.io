@@ -25,7 +25,7 @@
 </script>
 <link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=16">
+<link rel="stylesheet" href="../../assets/site.css?v=17">
 <script src="../../assets/nav.js?v=2" defer></script>
 </head>
 <body>
@@ -37,12 +37,11 @@
     <li class="dd"><a class="dd-link" href="../../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
         <a href="../../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
-        <a href="../../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
-        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
+        <a href="../../engineering/#solar"><b>Solar forecasting, from sensors to a dashboard</b><span>team of three · open source</span></a>
+        <a href="../../engineering/#sql-attacks"><b>Six attacks on an AI’s database access</b><span>open source · code and tests</span></a>
+        <a href="../../engineering/#excel-with-grant"><b>Workbook generator API</b><span>contract · FastAPI, S3, Docker</span></a>
+        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · 62 of 74 unseen documents exact</span></a>
         <a href="../../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
-        <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../../research/">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -54,11 +53,12 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../../notes/" aria-current="true">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
-        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · work · 3 min read</span></a>
+        <a href="../../notes/read-only-is-not-a-safety-plan/"><b>Read-only is not a safety plan</b><span>guide · LLM security · 7 min read</span></a>
+        <a href="../../notes/before-you-trust-an-eval-score/"><b>Before you trust an eval score</b><span>guide · LLM evaluation · 6 min read</span></a>
+        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>guide · statistics · 6 min read</span></a>
+        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · code review · 4 min read</span></a>
+        <a href="../../notes/the-takeover-will-be-polite/" aria-current="page"><b>The takeover will be polite</b><span>essay · agent permissions · 4 min read</span></a>
         <a href="../../notes/ai-is-taking-the-practice-problems/"><b>AI is taking the practice problems</b><span>essay · learning · 3 min read</span></a>
-        <a href="../../notes/the-takeover-will-be-polite/" aria-current="page"><b>The takeover will be polite</b><span>essay · judgement · 3 min read</span></a>
-        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
-        <a href="../../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../../notes/">All writing</a>
       </div></li>
     <li><a class="cta" href="../../resume/">Résumé</a></li>
@@ -68,36 +68,52 @@
 
 <div class="article">
 <header>
-  <p class="kicker">essay · judgement</p>
+  <p class="kicker">essay · agent permissions</p>
   <h1>The takeover will be polite</h1>
   <p class="dek">It won’t look like the films. It will look like a small grey button that says “Accept”, and it will usually be right.</p>
-  <p class="meta"><span>December 2026</span><span>3 min read</span></p>
+  <p class="meta"><span>Updated December 2026</span><span>4 min read</span></p>
 </header>
+
+<nav class="toc" aria-label="On this page"><p>on this page</p><ol><li><a href="#how-a-decision-moves">How a decision moves</a></li><li><a href="#the-chart-cant-tell-you">The chart can’t tell you</a></li><li><a href="#its-already-happening-in-the-terminal">It’s already happening in the terminal</a></li><li><a href="#a-test-that-can">A test that can</a></li><li><a href="#ask-less-and-mean-it">Ask less, and mean it</a></li><li><a href="#three-questions-before-you-click-always">Three questions before you click “always”</a></li><li><a href="#im-not-against-it">I’m not against it</a></li></ol></nav>
 
 <main id="main" class="prose">
 <p>When people talk about an AI takeover, they picture a moment: a line gets crossed, and someone should have stopped it. I don’t think there will be a moment. I think there will be a setting.</p>
 
-<h2>How a decision moves</h2>
+<h2 id="how-a-decision-moves">How a decision moves</h2>
 <p>First, the software suggests. You read the suggestion, think, and accept it. It was good.</p>
 <p>After a few weeks you accept without much reading, because it’s nearly always good. Then someone points out that you accept 99 in 100, so why make you click? The step is switched to automatic. Everyone agrees it’s sensible, and it probably is.</p>
 <p>Now look for the person who decided that software should make this decision. There isn’t one. There’s a person who built a suggestion, a person who was busy, and a person who read a chart.</p>
 
-<h2>The chart can’t tell you</h2>
+<h2 id="the-chart-cant-tell-you">The chart can’t tell you</h2>
 <p>That approval rate is the part I distrust, because two very different worlds produce it. In one, the suggestions are excellent. In the other, people stopped looking. From the outside, both are 99%.</p>
 <p>Try it with numbers. Say the software is wrong 5 times in 100, and you approve 99 in 100. Even if your one rejection was well aimed, at least 4 of the 5 mistakes went through with your name on them. The approval rate looked like trust in the software. Really, it measured how much you were still there.</p>
 
-<h2>A test that can</h2>
+<h2 id="its-already-happening-in-the-terminal">It’s already happening in the terminal</h2>
+<p>Coding agents ask before they run a command, and we now know what people do with the question. Anthropic says users of its tool <a href="https://www.anthropic.com/engineering/claude-code-auto-mode">accept 93% of the prompts</a>, and calls the result approval fatigue. A developer built a game that shows people agent requests and asks them to approve or refuse. Over 40,000 runs, <a href="https://www.theregister.com/a/5284236">about one in three dangerous requests got through</a>. That was in a game where people knew that danger was coming.</p>
+<p>The request they missed most was <code>npm run analyze</code>, approved nearly 65% of the time. It looks harmless. It runs whatever the project’s configuration says it runs. A name tells you what someone called a thing, not what it does.</p>
+<p>Handing the job to a second model helps, and Anthropic does that too. By its own count, that reviewer still let through 17% of a small set of real overreaches. It doesn’t get tired. It also doesn’t get embarrassed.</p>
+
+<h2 id="a-test-that-can">A test that can</h2>
 <p>Airports have had this problem for decades: screeners watch thousands of harmless bags, and attention fades when nothing ever happens. So the machines sometimes <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8952858/">project a fake weapon into a real bag’s image</a> and record whether the screener catches it.</p>
 <p>I’d like that for approvals. Now and then, slip in a suggestion that’s known to be wrong, tell everyone that this happens, and count the catches. If people catch them, the review is real. If they don’t, you haven’t got human oversight. You’ve got a human-shaped delay, and you should either fix it or be honest and remove it.</p>
 
-<h2>Three questions before you click “always”</h2>
+<h2 id="ask-less-and-mean-it">Ask less, and mean it</h2>
+<p>If you’re building something that asks for permission, the number of questions is a design choice. Each one you ask spends attention that the next one needs.</p>
+<ul>
+  <li><strong>Let it do freely what can be undone.</strong> Editing files in a branch, running tests, reading public pages. Undo beats approval.</li>
+  <li><strong>Make some things impossible, not questionable.</strong> A test agent doesn’t need a prompt before it touches production. It needs a login that can’t.</li>
+  <li><strong>Keep the question for what can’t be undone:</strong> sending, paying, deleting, publishing.</li>
+  <li><strong>Ask about the effect, not the command.</strong> “This will email 214 customers” gets read. “Run <code>notify.sh</code>?” gets approved.</li>
+</ul>
+
+<h2 id="three-questions-before-you-click-always">Three questions before you click “always”</h2>
 <ol>
   <li><strong>Who can say no, and would they know to?</strong> Someone with the right to object but no way to notice is decoration.</li>
   <li><strong>What does undoing it cost?</strong> Let software sort my photos. I’d like a person to be awake when it turns down a loan.</li>
   <li><strong>Who explains it when it’s wrong?</strong> If the answer is “the system decided”, nobody owns it yet. Find that person first.</li>
 </ol>
 
-<h2>I’m not against it</h2>
+<h2 id="im-not-against-it">I’m not against it</h2>
 <p>Plenty of decisions are better made by software. It doesn’t get bored, hungry or keen to leave early. I’d hand over more than most people would.</p>
 <p>I’d just like to remember doing it. If you give a decision away on purpose, you can take it back. If it drifted off one polite click at a time, you may not notice it’s gone until you need it.</p>
 <p>The films got one thing right: there’s a point where a person could have said no. They just made it louder than it will be.</p>

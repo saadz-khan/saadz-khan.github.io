@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How sure is 47 out of 100? · Saad Zafar Khan</title>
-<meta name="description" content="Two models score 50 and 47 on a 100-problem test. Is one better? Intervals for a single score and for a gap, worked on the results of my ICSE-SEET 2026 paper, with a slider for the size of the test.">
+<meta name="description" content="Two models score 50 and 47 on a 100-problem test. Is one better? Intervals, paired tests and sample sizes, worked on the results of my ICSE-SEET 2026 paper, with a slider and code to copy.">
 <link rel="canonical" href="https://saadz-khan.github.io/notes/how-sure-is-47-out-of-100/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://saadz-khan.github.io/notes/how-sure-is-47-out-of-100/">
 <meta property="og:title" content="How sure is 47 out of 100?">
-<meta property="og:description" content="Two models score 50 and 47 on the same 100-problem test. A leaderboard would rank them. The arithmetic says you would need about 2,100 problems to know.">
+<meta property="og:description" content="Two models score 50 and 47 on the same 100 problems. How to tell a real difference from luck, without running 2,000 more.">
 <meta property="og:image" content="https://saadz-khan.github.io/assets/og/how-sure-is-47-out-of-100.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,11 +21,11 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "TechArticle",
  "headline": "How sure is 47 out of 100?",
- "datePublished": "2026-12-12", "author": {"@type": "Person", "name": "Saad Zafar Khan", "url": "https://saadz-khan.github.io/"}}
+ "datePublished": "2026-12-12", "dateModified": "2026-12-22", "author": {"@type": "Person", "name": "Saad Zafar Khan", "url": "https://saadz-khan.github.io/"}}
 </script>
 <link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=16">
+<link rel="stylesheet" href="../../assets/site.css?v=17">
 <script src="../../assets/nav.js?v=2" defer></script>
 <script type="module" src="../../labs/ui.js?v=3"></script>
 </head>
@@ -38,12 +38,11 @@
     <li class="dd"><a class="dd-link" href="../../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
         <a href="../../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
-        <a href="../../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
-        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
+        <a href="../../engineering/#solar"><b>Solar forecasting, from sensors to a dashboard</b><span>team of three · open source</span></a>
+        <a href="../../engineering/#sql-attacks"><b>Six attacks on an AI’s database access</b><span>open source · code and tests</span></a>
+        <a href="../../engineering/#excel-with-grant"><b>Workbook generator API</b><span>contract · FastAPI, S3, Docker</span></a>
+        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · 62 of 74 unseen documents exact</span></a>
         <a href="../../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
-        <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../../research/">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -55,11 +54,12 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../../notes/" aria-current="true">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
-        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · work · 3 min read</span></a>
+        <a href="../../notes/read-only-is-not-a-safety-plan/"><b>Read-only is not a safety plan</b><span>guide · LLM security · 7 min read</span></a>
+        <a href="../../notes/before-you-trust-an-eval-score/"><b>Before you trust an eval score</b><span>guide · LLM evaluation · 6 min read</span></a>
+        <a href="../../notes/how-sure-is-47-out-of-100/" aria-current="page"><b>How sure is 47 out of 100?</b><span>guide · statistics · 6 min read</span></a>
+        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · code review · 4 min read</span></a>
+        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · agent permissions · 4 min read</span></a>
         <a href="../../notes/ai-is-taking-the-practice-problems/"><b>AI is taking the practice problems</b><span>essay · learning · 3 min read</span></a>
-        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · judgement · 3 min read</span></a>
-        <a href="../../notes/how-sure-is-47-out-of-100/" aria-current="page"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
-        <a href="../../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../../notes/">All writing</a>
       </div></li>
     <li><a class="cta" href="../../resume/">Résumé</a></li>
@@ -69,20 +69,22 @@
 
 <div class="article">
 <header>
-  <p class="kicker">technical note · statistics</p>
+  <p class="kicker">guide · statistics</p>
   <h1>How sure is 47 out of 100?</h1>
-  <p class="dek">Two models score 50 and 47 on the same 100-problem test. A leaderboard would rank them. The arithmetic says you would need about 2,100 problems to know.</p>
-  <p class="meta"><span>December 2026</span><span>4 min read</span><span><a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/stats.js">source</a></span></p>
+  <p class="dek">Two models score 50 and 47 on the same 100 problems. A leaderboard would rank them. Here is how to tell a real difference from luck, and how to do it with fewer test cases.</p>
+  <p class="meta"><span>Updated December 2026</span><span>6 min read</span><span><a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/stats.js">source and tests</a></span></p>
 </header>
+
+<nav class="toc" aria-label="On this page"><p>on this page</p><ol><li><a href="#one-score">One score</a></li><li><a href="#two-scores-the-wasteful-way">Two scores, the wasteful way</a></li><li><a href="#two-scores-the-better-way">Two scores, the better way</a></li><li><a href="#how-many-cases-do-you-need">How many cases do you need?</a></li><li><a href="#three-ways-to-fool-yourself-anyway">Three ways to fool yourself anyway</a></li><li><a href="#before-your-next-comparison">Before your next comparison</a></li></ol></nav>
 
 <main id="main" class="prose">
 <div class="short">
   <p class="label">The short version</p>
-  <p>A score out of 100 has an interval roughly 20 points wide. In my paper’s results, that is easily enough to say that every model got much worse on new problems, and not enough to say that Claude 3.7 Sonnet (50%) beat GPT-4o (47%). Before comparing two systems, work out how small a gap your test can see.</p>
+  <p>A score out of 100 can easily be 10 points off in either direction. If two systems ran on the same test cases, don’t compare their totals. Compare them case by case, and look only at the cases where one succeeded and the other failed. On my paper’s data, that turned “can’t tell” into “clearly better” without running a single extra problem.</p>
 </div>
 
-<h2>One score, honestly</h2>
-<p>In <a href="https://doi.org/10.1145/3786580.3786972">our ICSE-SEET 2026 paper</a>, GPT-4o solved 47 of 100 programming problems released after its training cutoff. Give it another 100 problems like those and it would score something else. How different?</p>
+<h2 id="one-score">One score</h2>
+<p>In <a href="https://doi.org/10.1145/3786580.3786972">our ICSE-SEET 2026 paper</a>, GPT-4o solved 47 of 100 programming problems released after its training cutoff. Give it another 100 like those and it would score something else. How different?</p>
 <p>The Wilson interval answers that from two numbers, the score and the size of the test:</p>
 <pre><code>export function wilson(k, n, z = 1.96) {
   const p = k / n, z2 = z * z;
@@ -90,32 +92,68 @@
   const half = (z / (1 + z2 / n)) * Math.sqrt(p * (1 - p) / n + z2 / (4 * n * n));
   return { lo: mid - half, hi: mid + half };
 }</code></pre>
-<p>For 47 of 100 it gives 37.5% to 56.7%. I prefer it to the textbook ±1.96·√(p(1−p)/n) because it behaves at the edges: two of our models solved 80 of 80 familiar problems, where the textbook formula gives an interval of zero width, as if 80 problems had proved perfection.</p>
+<p>For 47 of 100 it gives 37.5% to 56.7%. The textbook formula, ±1.96·√(p(1−p)/n), falls apart at the edges. Two of our models solved 80 of 80 familiar problems, and it gives them an interval of zero width, as if 80 problems had proved perfection. Wilson says 95.4% to 100%. Small test sets are where this matters, and a 2025 paper found that the usual shortcuts <a href="https://arxiv.org/abs/2503.01747">make error bars too small</a> on exactly those.</p>
 
-<h2>Two scores</h2>
-<p>Checking whether two intervals overlap is a common shortcut, and it is too strict: two scores can differ even when their intervals touch. The better question is whether the interval for the <em>gap</em> contains zero. Newcombe’s method builds that interval from the two Wilson intervals. Pick a model below, then change the size of the test.</p>
+<h2 id="two-scores-the-wasteful-way">Two scores, the wasteful way</h2>
+<p>Claude 3.7 Sonnet solved 50. Is it better than GPT-4o? If all you have is the two totals, build an interval for the <em>gap</em> and see whether it contains zero. Try it:</p>
 <figure class="demo wide" data-lab="interval" id="try-interval" aria-labelledby="try-interval-cap">
   <div class="lab-body"><p>At 100 problems GPT-4o (47%) is clearly different from DeepSeek R1 (70%), but not from Claude 3.7 Sonnet (50%) or Llama 3.2 (34%). Separating 50% from 47% takes about 2,132 problems per model.</p></div>
   <figcaption id="try-interval-cap"><span><span class="try">Try it</span>Scores from the paper. The slider asks: if these rates held on a longer test, which gaps would be clear? <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/stats.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/others.test.js">tests</a></span></figcaption>
 </figure>
-<p>At 100 problems, DeepSeek R1 stands apart from all three others. Claude and GPT-4o don’t: a 3-point gap needs about 2,132 problems per model. GPT-4o against Llama, 47 to 34, just misses at 100 and clears at 110.</p>
+<p>At 100 problems, 50 against 47 is a coin toss, and separating them this way would take about 2,132 problems. Even GPT-4o against Llama 3.2, 47 to 34, just misses.</p>
+<p>But this method pretends that each model sat a different exam. They didn’t. They answered the same 100 problems, and we threw that away.</p>
 
-<h2>The finding that didn’t need a bigger test</h2>
-<p>None of this weakens the paper’s main result, because that gap is huge. GPT-4o went from 80 of 80 on well-known problems to 47 of 100 on new ones. Halve both tests and the drop is still far outside chance. Good experiments ask questions that their size can answer, and ours was about the drop, not the ranking.</p>
+<h2 id="two-scores-the-better-way">Two scores, the better way</h2>
+<p>Most problems tell you nothing about which model is better, because both solved them or both failed. The news is in the rest. Here’s what happened, problem by problem:</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">First against second</th><th scope="col" class="num">Scores</th><th scope="col" class="num">Only first</th><th scope="col" class="num">Only second</th><th scope="col" class="num">By luck</th></tr></thead>
+    <tbody>
+      <tr><td>Claude 3.7 Sonnet, GPT-4o</td><td class="num">50, 47</td><td class="num">9</td><td class="num">6</td><td class="num">61%</td></tr>
+      <tr><td>GPT-4o, Llama 3.2</td><td class="num">47, 34</td><td class="num">16</td><td class="num">3</td><td class="num">0.4%</td></tr>
+      <tr><td>Claude 3.7 Sonnet, Llama 3.2</td><td class="num">50, 34</td><td class="num">20</td><td class="num">4</td><td class="num">0.15%</td></tr>
+    </tbody>
+    <caption>Counted from the study’s <a href="https://github.com/saadz-khan/llms-dsa-edu">public spreadsheet</a>. “Only first” counts problems that only the first model solved. “By luck” is McNemar’s exact test: how often two equally good models would split at least this unevenly.</caption>
+  </table>
+</div>
+<p>Take the middle row. If the two models were equally good, those 19 problems would be 19 coin flips, and 16 to 3 almost never happens. So GPT-4o is better than Llama on problems like these. The two totals alone couldn’t say so. The data hadn’t changed. We had stopped throwing it away.</p>
+<p>Claude against GPT-4o is still a draw, and that’s a real answer too.</p>
+<p>The test is a few lines. If neither system is better, each case where they differ is a coin flip:</p>
+<pre><code>export function paired(onlyA, onlyB) {
+  const n = onlyA + onlyB, k = Math.min(onlyA, onlyB);
+  let term = 2 ** -n, sum = term;            // chance of 0 heads
+  for (let i = 1; i &lt;= k; i++) { term *= (n - i + 1) / i; sum += term; }
+  return Math.min(1, 2 * sum);
+}
 
-<h2>Where this simple version stops</h2>
+paired(16, 3);   // 0.004
+paired(9, 6);    // 0.61</code></pre>
+<p>In Python, <code>scipy.stats.binomtest(3, 19).pvalue</code> gives the same number.</p>
+
+<h2 id="how-many-cases-do-you-need">How many cases do you need?</h2>
+<p>Look at how often the two systems differ, not at how big the test is. Claude and GPT-4o split on 15 problems in 100, with a 3-point gap. If those rates held, a paired comparison would turn clear at about 640 problems instead of 2,132.</p>
+<p>That’s the point where you’d have roughly even odds of seeing it. To have an 80% chance, plan for about 1,300. Then ask whether 3 points would change what you do. If it wouldn’t, stop here and choose on price or speed.</p>
+
+<h2 id="three-ways-to-fool-yourself-anyway">Three ways to fool yourself anyway</h2>
 <ul>
-  <li><strong>The models saw the same problems.</strong> Newcombe’s method here treats the samples as independent. With per-problem results, a paired test such as McNemar’s uses the problems where exactly one model succeeded, and can usually separate models with fewer problems.</li>
-  <li><strong>Many comparisons find something by luck.</strong> Four models make six pairs. At 95% each, the chance of at least one false difference is well above 5%, so correct for it.</li>
-  <li><strong>The interval covers chance, not bias.</strong> If the test problems are easier, leaked or unlike real use, more of them only makes you surer of the wrong number.</li>
+  <li><strong>One run each.</strong> Ask a model the same question twice and you can get two answers. A <a href="https://arxiv.org/abs/2512.21326">large study of evaluation noise</a> found that this usually adds more noise to a comparison than the choice of questions. Run each case several times and average. We couldn’t for every problem, and I’d budget for it now.</li>
+  <li><strong>Many comparisons.</strong> Four models make six pairs, and at 5% each you’d expect a false alarm about one time in four. The simple fix is to divide 5% by six and ask for 0.8%. Both clear results above still pass.</li>
+  <li><strong>Problems that come in groups.</strong> Ten questions about one document aren’t ten independent questions. Count documents, or use <a href="https://arxiv.org/abs/2411.00640">clustered errors</a>.</li>
 </ul>
+<p>And no amount of statistics fixes a test with leaked answers or a broken grader. <a href="../before-you-trust-an-eval-score/">Check those first.</a></p>
 
-<h2>Before your next comparison</h2>
-<p>Decide the smallest gap that would change your decision, work out how many test cases can see it, and only then run the models. If you can’t afford that many, say “we can’t tell” and pick on cost or latency instead. It’s a better answer than a coin toss with a decimal point.</p>
+<h2 id="before-your-next-comparison">Before your next comparison</h2>
+<ol>
+  <li>Decide the smallest gap that would change your decision.</li>
+  <li>Run both systems on the same cases, several times each.</li>
+  <li>Save the result of every case, not only the total. You can’t pair totals.</li>
+  <li>Count the cases where they differ, and run the paired test.</li>
+  <li>If it’s a draw, say so.</li>
+</ol>
 
 <nav class="next" aria-label="More">
-  <p class="label kicker">where it comes from</p>
-  <a class="title" href="../../work/beyond-answer-engines/">The study these numbers come from</a>
+  <p class="label kicker">read next</p>
+  <a class="title" href="../read-only-is-not-a-safety-plan/">Read-only is not a safety plan</a>
 </nav>
 </main>
 

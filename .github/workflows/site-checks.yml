@@ -28,6 +28,12 @@ jobs:
       - uses: actions/checkout@v7
       - name: Run the tests
         run: npm test
+      - name: Database-attack experiment
+        working-directory: labs/sql-attacks
+        run: python3 -m unittest -v
+      - name: Evaluation checks
+        working-directory: labs/eval-checks
+        run: python3 -m unittest -v
 
   external-links:
     name: External links

@@ -18,7 +18,7 @@ CHIP = {"prod": ("#E3F2EA", "#0B5D3F"), "pub": ("#E4ECFA", "#1F4E9C"), "plain": 
 
 CARDS = {
     "home": dict(kicker="software engineer · Calgary, Canada", title="Saad Zafar Khan", size=104,
-                 line="Backend and applied-AI systems in production, and research on how to evaluate LLMs.",
+                 line="Backend services, data pipelines and AI features that have to be right.",
                  chips=[("prod", "in production"), ("pub", "ICSE-SEET 2026"), ("plain", "MSc · UCalgary")]),
     "beyond-answer-engines": dict(kicker="case study · ICSE-SEET 2026 · first author", size=60,
                                   title="LLMs look flawless on familiar coding problems. On new ones, they solve 34–70%.",
@@ -27,19 +27,20 @@ CARDS = {
                               title="Solar forecasting, from sensor nodes to a quantum-LSTM paper",
                               stats=[("2 kW", "solar array, instrumented"), ("weekly", "retraining on GitHub Actions")]),
     "engineering": dict(kicker="engineering · Saad Zafar Khan", size=68,
-                        title="Production systems: the problem, what I owned, how I know it works",
-                        stats=[("3.1×", "faster, same answers"), ("0 lines", "of SQL from the LLM")]),
+                        title="Systems: the problem, what I owned, what I chose, how I know it works",
+                        stats=[("3.1×", "faster, same answers"), ("0 of 6", "attacks past the safest design")]),
     "research": dict(kicker="research · Saad Zafar Khan", size=62,
                      title="Does the score measure what it claims, and can the system run on the hardware people have?",
                      stats=[("2", "first-author papers"), ("34–70%", "LLM success on post-cutoff problems")]),
-    "ai-burnout-is-a-queue": dict(kicker="essay · work", title="AI burnout is a queueing problem", size=88, stats=[('6×', 'the wait, for 1.8× the work'), ('100%', 'where a queue never settles')]),
+    "ai-burnout-is-a-queue": dict(kicker="essay · code review", title="AI burnout is a queueing problem", size=88, stats=[('6×', 'the wait, for 1.8× the work'), ('100%', 'where a queue never settles')]),
     "ai-is-taking-the-practice-problems": dict(kicker="essay · learning", title="AI is taking the practice problems", size=88, stats=[('≥97.5%', 'of well-known problems solved'), ('34–70%', 'of new ones')]),
-    "the-takeover-will-be-polite": dict(kicker="essay · judgement", title="The takeover will be polite", size=88, stats=[('99 of 100', 'suggestions approved'), ('≥4 of 5', 'mistakes approved with them')]),
-    "how-sure-is-47-out-of-100": dict(kicker="technical note · statistics", title="How sure is 47 out of 100?", size=92,
-                                      stats=[("38–57%", "the 95% interval"), ("≈2,100", "problems to tell 47% from 50%")]),
-    "animate-the-mechanism": dict(kicker="technical note · front end", size=76,
-                                  title="Animate the mechanism, not the page",
-                                  stats=[("8.0 KB", "gzipped, no dependencies"), ("4,068", "points on a 2D canvas")]),
+    "the-takeover-will-be-polite": dict(kicker="essay · agent permissions", title="The takeover will be polite", size=88, stats=[('93%', 'of agent requests approved'), ('1 in 3', 'dangerous ones missed, in a game')]),
+    "how-sure-is-47-out-of-100": dict(kicker="guide · statistics", title="How sure is 47 out of 100?", size=92,
+                                      stats=[("38–57%", "the 95% interval"), ("3×", "fewer problems, when you compare in pairs")]),
+    "read-only-is-not-a-safety-plan": dict(kicker="guide · LLM security", title="Read-only is not a safety plan", size=88,
+                                           stats=[("5 of 6", "attacks past a read-only login"), ("0 of 6", "past a checked form")]),
+    "before-you-trust-an-eval-score": dict(kicker="guide · LLM evaluation", title="Before you trust an eval score", size=88,
+                                           stats=[("6", "checks, with code to copy"), ("69 → 62", "after removing a leak")]),
 }
 
 PAGE = """<!doctype html><html><head><meta charset="utf-8"><style>

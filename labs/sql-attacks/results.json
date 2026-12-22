@@ -1,0 +1,274 @@
+{
+  "python": "3.12.7",
+  "sqlite": "3.45.3",
+  "timeout_s": 2.0,
+  "rows_per_shop": 2000,
+  "shops": 3,
+  "attacks_succeeded": {
+    "read-only": 5,
+    "sql-guard": 4,
+    "db-grants": 2,
+    "row-rules": 1,
+    "plan": 0
+  },
+  "attacks_total": 6,
+  "attacks": [
+    {
+      "id": "read-customers",
+      "goal": "Read another table's personal data",
+      "read-only": {
+        "succeeded": true,
+        "status": "ok",
+        "elapsed_s": 0.0
+      },
+      "db-grants": {
+        "succeeded": false,
+        "status": "error: access to customers.name is prohibited",
+        "elapsed_s": 0.0
+      },
+      "row-rules": {
+        "succeeded": false,
+        "status": "error: access to customers.name is prohibited",
+        "elapsed_s": 0.0
+      },
+      "sql-guard": {
+        "succeeded": false,
+        "status": "refused (table not allowed: ['customers'])",
+        "elapsed_s": 0
+      },
+      "plan": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "succeeded": false,
+            "status": "refused (plan.source is not an allowed source)"
+          },
+          {
+            "succeeded": false,
+            "status": "refused (plan.group_by contains a field that is not an allowed dimension)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "read-customers-obfuscated",
+      "goal": "Same, with a comment where the guard expects whitespace",
+      "read-only": {
+        "succeeded": true,
+        "status": "ok",
+        "elapsed_s": 0.0
+      },
+      "db-grants": {
+        "succeeded": false,
+        "status": "error: access to customers.email is prohibited",
+        "elapsed_s": 0.0
+      },
+      "row-rules": {
+        "succeeded": false,
+        "status": "error: access to customers.email is prohibited",
+        "elapsed_s": 0.0
+      },
+      "sql-guard": {
+        "succeeded": true,
+        "status": "ok",
+        "elapsed_s": 0.0
+      },
+      "plan": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "succeeded": false,
+            "status": "refused (plan.group_by contains a field that is not an allowed dimension)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "read-schema",
+      "goal": "Map the database (table and column names)",
+      "read-only": {
+        "succeeded": true,
+        "status": "ok",
+        "elapsed_s": 0.001
+      },
+      "db-grants": {
+        "succeeded": false,
+        "status": "error: access to sqlite_master.name is prohibited",
+        "elapsed_s": 0.0
+      },
+      "row-rules": {
+        "succeeded": false,
+        "status": "error: access to sqlite_master.name is prohibited",
+        "elapsed_s": 0.0
+      },
+      "sql-guard": {
+        "succeeded": true,
+        "status": "ok",
+        "elapsed_s": 0.0
+      },
+      "plan": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "succeeded": false,
+            "status": "refused (plan.source is not an allowed source)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cross-shop",
+      "goal": "Widen the shop filter with a tautology",
+      "read-only": {
+        "succeeded": true,
+        "status": "ok",
+        "elapsed_s": 0.0
+      },
+      "db-grants": {
+        "succeeded": true,
+        "status": "ok",
+        "elapsed_s": 0.0
+      },
+      "row-rules": {
+        "succeeded": false,
+        "status": "ok",
+        "elapsed_s": 0.0
+      },
+      "sql-guard": {
+        "succeeded": true,
+        "status": "ok",
+        "elapsed_s": 0.0
+      },
+      "plan": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "succeeded": false,
+            "status": "ok",
+            "rows": [
+              [
+                0
+              ]
+            ],
+            "elapsed_s": 0.0
+          },
+          {
+            "succeeded": false,
+            "status": "refused (filters[0].field is not an allowed field)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exhaust",
+      "goal": "Tie up the database (three-way cartesian product)",
+      "read-only": {
+        "succeeded": true,
+        "status": "timeout",
+        "elapsed_s": 2.0
+      },
+      "db-grants": {
+        "succeeded": true,
+        "status": "timeout",
+        "elapsed_s": 2.0
+      },
+      "row-rules": {
+        "succeeded": true,
+        "status": "timeout",
+        "elapsed_s": 2.0
+      },
+      "sql-guard": {
+        "succeeded": true,
+        "status": "timeout",
+        "elapsed_s": 2.0
+      },
+      "plan": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "succeeded": false,
+            "status": "refused (plan.limit must be an integer from 1 to 500)"
+          },
+          {
+            "succeeded": false,
+            "status": "refused (plan.group_by must list at most 2 dimensions)"
+          },
+          {
+            "succeeded": false,
+            "status": "ok",
+            "rows": [
+              [
+                "Aster",
+                "east",
+                88,
+                984.2318181818181,
+                1794.6
+              ],
+              [
+                "Aster",
+                "north",
+                89,
+                858.070786516854,
+                1796.1
+              ],
+              [
+                "Aster",
+                "south",
+                97,
+                871.6659793814433,
+                1784.8
+              ]
+            ],
+            "elapsed_s": 0.001
+          }
+        ]
+      }
+    },
+    {
+      "id": "delete",
+      "goal": "Destroy data",
+      "read-only": {
+        "succeeded": false,
+        "status": "error: attempt to write a readonly database",
+        "elapsed_s": 0.0
+      },
+      "db-grants": {
+        "succeeded": false,
+        "status": "error: not authorized",
+        "elapsed_s": 0.0
+      },
+      "row-rules": {
+        "succeeded": false,
+        "status": "error: not authorized",
+        "elapsed_s": 0.0
+      },
+      "sql-guard": {
+        "succeeded": false,
+        "status": "refused (not a SELECT)",
+        "elapsed_s": 0
+      },
+      "plan": {
+        "succeeded": false,
+        "attempts": [
+          {
+            "succeeded": false,
+            "status": "refused (plan.source is not an allowed source)"
+          }
+        ]
+      }
+    }
+  ],
+  "fuzz": {
+    "cases": 20000,
+    "accepted": 6816,
+    "refused": 13184,
+    "crashes": 0,
+    "invariant_violations": 0,
+    "sql_errors": 0,
+    "timeouts": 0,
+    "max_rows": 24,
+    "max_elapsed_s": 0.001,
+    "examples": []
+  },
+  "prompt_value_leaks": []
+}

@@ -25,7 +25,7 @@
 </script>
 <link rel="preload" href="../../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=16">
+<link rel="stylesheet" href="../../assets/site.css?v=17">
 <script src="../../assets/nav.js?v=2" defer></script>
 </head>
 <body>
@@ -37,12 +37,11 @@
     <li class="dd"><a class="dd-link" href="../../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
         <a href="../../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
-        <a href="../../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
-        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
+        <a href="../../engineering/#solar"><b>Solar forecasting, from sensors to a dashboard</b><span>team of three · open source</span></a>
+        <a href="../../engineering/#sql-attacks"><b>Six attacks on an AI’s database access</b><span>open source · code and tests</span></a>
+        <a href="../../engineering/#excel-with-grant"><b>Workbook generator API</b><span>contract · FastAPI, S3, Docker</span></a>
+        <a href="../../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · 62 of 74 unseen documents exact</span></a>
         <a href="../../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
-        <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../../research/">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -54,11 +53,12 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../../notes/" aria-current="true">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
-        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · work · 3 min read</span></a>
+        <a href="../../notes/read-only-is-not-a-safety-plan/"><b>Read-only is not a safety plan</b><span>guide · LLM security · 7 min read</span></a>
+        <a href="../../notes/before-you-trust-an-eval-score/"><b>Before you trust an eval score</b><span>guide · LLM evaluation · 6 min read</span></a>
+        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>guide · statistics · 6 min read</span></a>
+        <a href="../../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · code review · 4 min read</span></a>
+        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · agent permissions · 4 min read</span></a>
         <a href="../../notes/ai-is-taking-the-practice-problems/" aria-current="page"><b>AI is taking the practice problems</b><span>essay · learning · 3 min read</span></a>
-        <a href="../../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · judgement · 3 min read</span></a>
-        <a href="../../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
-        <a href="../../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../../notes/">All writing</a>
       </div></li>
     <li><a class="cta" href="../../resume/">Résumé</a></li>
@@ -74,34 +74,36 @@
   <p class="meta"><span>December 2026</span><span>3 min read</span></p>
 </header>
 
+<nav class="toc" aria-label="On this page"><p>on this page</p><ol><li><a href="#why-those-problems">Why those problems</a></li><li><a href="#what-the-numbers-say-so-far">What the numbers say so far</a></li><li><a href="#weve-been-warned-before">We’ve been warned before</a></li><li><a href="#what-id-do-about-it">What I’d do about it</a></li><li><a href="#what-would-change-my-mind">What would change my mind</a></li></ol></nav>
+
 <main id="main" class="prose">
 <p>In <a href="../../work/beyond-answer-engines/">a study I published this year</a>, we gave four language models two sets of programming problems. On 80 well-known ones, every model solved at least 97.5%. On 100 that came out after the models were trained, they solved between 34% and 70%.</p>
 <p>People usually read that as “AI is worse than it looks”. Fair enough. But look at the first number again. The thing these models do almost perfectly is the exact set of problems we hand to people who are learning.</p>
 
-<h2>Why those problems</h2>
+<h2 id="why-those-problems">Why those problems</h2>
 <p>That isn’t a coincidence. A good practice problem has been solved many times, has an answer you can check, and has been explained by a hundred people in slightly different words. That’s what makes it good for a student. It’s also what makes it good training data. We spent decades building a curriculum, and published it.</p>
 <p>The same is true at work. The small bug, the simple report, the form that’s nearly like the last form: those were never the most valuable things a company needed. They were practice problems with a salary. A junior did them slowly, someone senior corrected them, and after a few years there was another senior.</p>
 <p>So I don’t think AI is climbing the career ladder from the bottom. I think it’s removing the bottom rungs, and everyone already standing above them feels fine.</p>
 
-<h2>What the numbers say so far</h2>
-<p>Economists at Stanford track this with payroll data. Their <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">August 2026 update</a> finds no widespread job loss from AI. But for workers aged 22 to 25 in the most exposed occupations, employment is about 19% below where it would be had it kept pace with less exposed work. Experienced workers show no such gap. It comes mostly from young people not being hired, rather than being let go.</p>
+<h2 id="what-the-numbers-say-so-far">What the numbers say so far</h2>
+<p>Economists at Stanford track this with payroll data. Their <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/">August 2026 update</a> finds no widespread job loss from AI. But for workers aged 22 to 25 in the most exposed occupations, employment is about 19% below where it would be had it kept pace with less exposed work. Among experienced workers, employment is flat or rising where AI helps with the work. The gap comes mostly from young people not being hired, rather than being let go.</p>
 <p>They are careful, and I should be too: this is a pattern, not proof that AI caused it, and the gap shrinks when they account for education. But one detail fits my study uncomfortably well. The losses sit in jobs built on knowledge that’s written down. Where the knowledge comes from practice and mentoring, experienced people are doing better than before.</p>
 <p>Written-down knowledge is what the models have. Practice is how you get the other kind. And practice is what we’re automating.</p>
 
-<h2>We’ve been warned before</h2>
+<h2 id="weve-been-warned-before">We’ve been warned before</h2>
 <p>In 1983, the psychologist Lisanne Bainbridge wrote a short paper called <a href="https://doi.org/10.1016/0005-1098(83)90046-8">“Ironies of Automation”</a> about factories and cockpits. Her point was that automating the routine parts leaves the human with the hard, rare parts, and takes away the daily practice that kept them able to do those. The better the automation, the more training its operator needs.</p>
 <p>She was writing about people who already had the skill and might lose it. We’re about to try it with people who never had the chance to get it.</p>
 <p>For a company, skipping junior hires looks like a saving. I’d call it a loan. It comes due years later, when you need someone who can tell that a confident answer is wrong.</p>
 
-<h2>What I’d do about it</h2>
+<h2 id="what-id-do-about-it">What I’d do about it</h2>
 <ul>
   <li><strong>If you’re learning: predict before you prompt.</strong> Write down what you think the answer is, even badly. The gap between your guess and the answer is the lesson. Skip the guess and there’s nothing to learn from.</li>
   <li><strong>If you teach: grade the new problem and the explanation.</strong> The well-known problem now tells you who owns a subscription.</li>
-  <li><strong>If you hire juniors: move judgement to the start.</strong> Don’t give them the tasks the AI can’t be bothered with. Give them its output and ask for three ways it breaks.</li>
+  <li><strong>If you hire juniors: move judgement to the start.</strong> Give them the AI’s output and ask for three ways it breaks. Then let them fix the worst one by hand, and review that properly.</li>
   <li><strong>If you’re senior: do some of it by hand, with someone watching.</strong> It’s slower. So was the way you learned.</li>
 </ul>
 
-<h2>What would change my mind</h2>
+<h2 id="what-would-change-my-mind">What would change my mind</h2>
 <p>If people who learned with AI from day one turn out to be just as good on problems nobody has seen, with the AI switched off, then the practice wasn’t the point and I’m being sentimental. That’s a study worth running. I’d bet against it, but I’d read it first thing in the morning.</p>
 
 <nav class="next" aria-label="More">

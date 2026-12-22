@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Writing · Saad Zafar Khan</title>
-<meta name="description" content="Technical notes by Saad Zafar Khan, software engineer in Calgary: measured write-ups of things he built or checked, with the code to reproduce them.">
+<meta name="description" content="Guides and essays for engineers who build with AI: safe database access, evaluation you can trust, statistics for comparing models, code review and agent permissions.">
 <link rel="canonical" href="https://saadz-khan.github.io/notes/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saadz-khan.github.io/notes/">
 <meta property="og:title" content="Writing · Saad Zafar Khan">
-<meta property="og:description" content="Essays are what I think. Notes are what I measured, with the code to check it.">
+<meta property="og:description" content="Guides and essays for engineers who build with AI, with code and sources.">
 <meta property="og:image" content="https://saadz-khan.github.io/assets/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=16">
+<link rel="stylesheet" href="../assets/site.css?v=17">
 <script src="../assets/nav.js?v=2" defer></script>
 </head>
 <body>
@@ -32,12 +32,11 @@
     <li class="dd"><a class="dd-link" href="../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
         <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
-        <a href="../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
-        <a href="../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
+        <a href="../engineering/#solar"><b>Solar forecasting, from sensors to a dashboard</b><span>team of three · open source</span></a>
+        <a href="../engineering/#sql-attacks"><b>Six attacks on an AI’s database access</b><span>open source · code and tests</span></a>
+        <a href="../engineering/#excel-with-grant"><b>Workbook generator API</b><span>contract · FastAPI, S3, Docker</span></a>
+        <a href="../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · 62 of 74 unseen documents exact</span></a>
         <a href="../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
-        <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../research/">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -49,11 +48,12 @@
       </div></li>
     <li class="dd"><a class="dd-link" href="../notes/" aria-current="page">Writing</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-writing" aria-label="Writing pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-writing">
-        <a href="../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · work · 3 min read</span></a>
+        <a href="../notes/read-only-is-not-a-safety-plan/"><b>Read-only is not a safety plan</b><span>guide · LLM security · 7 min read</span></a>
+        <a href="../notes/before-you-trust-an-eval-score/"><b>Before you trust an eval score</b><span>guide · LLM evaluation · 6 min read</span></a>
+        <a href="../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>guide · statistics · 6 min read</span></a>
+        <a href="../notes/ai-burnout-is-a-queue/"><b>AI burnout is a queueing problem</b><span>essay · code review · 4 min read</span></a>
+        <a href="../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · agent permissions · 4 min read</span></a>
         <a href="../notes/ai-is-taking-the-practice-problems/"><b>AI is taking the practice problems</b><span>essay · learning · 3 min read</span></a>
-        <a href="../notes/the-takeover-will-be-polite/"><b>The takeover will be polite</b><span>essay · judgement · 3 min read</span></a>
-        <a href="../notes/how-sure-is-47-out-of-100/"><b>How sure is 47 out of 100?</b><span>note · statistics · 4 min read</span></a>
-        <a href="../notes/animate-the-mechanism/"><b>Animate the mechanism, not the page</b><span>note · front end · 8 min read</span></a>
         <a class="all" href="../notes/">All writing</a>
       </div></li>
     <li><a class="cta" href="../resume/">Résumé</a></li>
@@ -63,39 +63,46 @@
 <div class="article">
 <header>
   <p class="kicker">writing</p>
-  <h1>Essays and notes</h1>
-  <p class="dek">Essays are what I think. Notes are what I measured, with the code to check it.</p>
+  <h1>Guides and essays</h1>
+  <p class="dek">Guides are things I measured, with the code to check them. Essays are what I think about building software with AI.</p>
 </header>
+<nav class="toc" aria-label="On this page"><p>on this page</p><ol><li><a href="#guides">Guides</a></li><li><a href="#essays">Essays</a></li></ol></nav>
+
 <main id="main" class="prose">
+  <h2 id="guides">Guides</h2>
+  <ul class="list">
+    <li>
+      <p class="meta"><span>December 2026</span><span>LLM security</span><span>7 min read</span></p>
+      <h3><a href="read-only-is-not-a-safety-plan/">Read-only is not a safety plan</a></h3>
+      <p>Six hostile queries against five ways of giving an AI your database. A read-only login let five through. With a checklist and code.</p>
+    </li>
+    <li>
+      <p class="meta"><span>December 2026</span><span>LLM evaluation</span><span>6 min read</span></p>
+      <h3><a href="before-you-trust-an-eval-score/">Before you trust an eval score</a></h3>
+      <p>Six checks for leaked answers, broken graders and noise, and a six-line label to put under every score.</p>
+    </li>
+    <li>
+      <p class="meta"><span>December 2026</span><span>statistics</span><span>6 min read</span></p>
+      <h3><a href="how-sure-is-47-out-of-100/">How sure is 47 out of 100?</a></h3>
+      <p>Two models score 50 and 47. How to tell a real difference from luck, with fewer test cases than you’d think.</p>
+    </li>
+  </ul>
   <h2 id="essays">Essays</h2>
   <ul class="list">
     <li>
-      <p class="meta"><span>December 2026</span><span>work</span><span>3 min read</span></p>
+      <p class="meta"><span>December 2026</span><span>code review</span><span>4 min read</span></p>
       <h3><a href="ai-burnout-is-a-queue/">AI burnout is a queueing problem</a></h3>
-      <p>AI made writing cheap. It did nothing to the price of deciding whether the writing is any good. That gap is where the tiredness comes from.</p>
+      <p>AI made writing code cheap. It did nothing to the price of deciding whether the code is any good.</p>
+    </li>
+    <li>
+      <p class="meta"><span>December 2026</span><span>agent permissions</span><span>4 min read</span></p>
+      <h3><a href="the-takeover-will-be-polite/">The takeover will be polite</a></h3>
+      <p>People approve 93% of what a coding agent asks. What that number hides, and how to ask fewer, better questions.</p>
     </li>
     <li>
       <p class="meta"><span>December 2026</span><span>learning</span><span>3 min read</span></p>
       <h3><a href="ai-is-taking-the-practice-problems/">AI is taking the practice problems</a></h3>
-      <p>Everyone asks which jobs AI will take. I think it’s taking something earlier: the easy, solved, slightly boring work that people become good on.</p>
-    </li>
-    <li>
-      <p class="meta"><span>December 2026</span><span>judgement</span><span>3 min read</span></p>
-      <h3><a href="the-takeover-will-be-polite/">The takeover will be polite</a></h3>
-      <p>It won’t look like the films. It will look like a small grey button that says “Accept”, and it will usually be right.</p>
-    </li>
-  </ul>
-  <h2 id="notes">Technical notes</h2>
-  <ul class="list">
-    <li>
-      <p class="meta"><span>December 2026</span><span>statistics</span><span>4 min read</span></p>
-      <h3><a href="how-sure-is-47-out-of-100/">How sure is 47 out of 100?</a></h3>
-      <p>Two models score 50 and 47 on the same 100-problem test. A leaderboard would rank them. The arithmetic says you would need about 2,100 problems to know.</p>
-    </li>
-    <li>
-      <p class="meta"><span>December 2026</span><span>front end</span><span>8 min read</span></p>
-      <h3><a href="animate-the-mechanism/">Animate the mechanism, not the page</a></h3>
-      <p>How the figures on my homepage play the system each project describes: one small harness, sequences you can cancel, a 4,068-point room on a 2D canvas, and a reduced-motion path designed as carefully as the motion.</p>
+      <p>Everyone asks which jobs AI will take. I think it’s taking something earlier: the easy, solved work that people become good on.</p>
     </li>
   </ul>
 </main>
