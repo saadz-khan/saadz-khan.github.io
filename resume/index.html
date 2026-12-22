@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=14">
+<link rel="stylesheet" href="../assets/site.css?v=16">
 <script src="../assets/nav.js?v=2" defer></script>
 <script type="module" src="../labs/ui.js?v=3"></script>
 </head>
@@ -34,7 +34,9 @@
       <div class="dd-panel" id="dd-engineering">
         <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
         <a href="../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../engineering/#intake"><b>Client intake and a sales CRM</b><span>in production</span></a>
+        <a href="../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
+        <a href="../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
+        <a href="../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
         <a href="../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
         <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../engineering/">All engineering</a>
@@ -94,13 +96,15 @@
       <p>Mitacs Business Strategy Internship at a conveyancing-software company for real-estate law firms; features end to end on a team of about six.</p>
       <ul class="pts">
         <li data-tags="backend ml reliability">Designed and built the production service that pre-fills land-title forms from the mortgage PDFs of 8 Canadian banks, citing a source for every value and leaving unsupported ones for review; about 250 tests, 237 of them mine.</li>
-        <li data-tags="backend reliability">Made extraction 3.1× faster (95 s → 31 s on 17 real document packages) with 3.6× less memory per file, after profiling; output identical on every one. Next release.</li>
+        <li data-tags="backend reliability">Made extraction 3.1× faster (95 s → 31 s on 17 real document packages) with 3.6× less memory per file, after profiling; output identical on every one.</li>
         <li data-tags="backend ml reliability">Built a natural-language analytics API where the LLM never writes SQL or sees a client record; its output is checked as untrusted input, under a daily cost cap; 21 tests, including hostile model output.</li>
-        <li data-tags="backend reliability">Designed the client-intake API that law firms’ clients use without an account: expiring, replaceable links, abuse limits, and identity confirmed before anything is saved; 24 tests.</li>
-        <li data-tags="backend reliability">Extended a government filing integration so that a failed step never undoes a filed form. Next release.</li>
+        <li data-tags="backend reliability">Hardened sign-in and access control, reproducing each issue before fixing it, with 28 regression tests; cleared every known advisory in production dependencies.</li>
+        <li data-tags="backend reliability">Designed and first built a client-intake feature for people without an account (not yet released), with 24 feature tests.</li>
+        <li data-tags="backend reliability">Extended a government filing integration so that a failed step never undoes a filed form.</li>
         <li data-tags="backend reliability">Took a sales CRM from a teammate’s prototype to production; traced a data fault to its root cause and restored 213 of 213 records.</li>
-        <li data-tags="ml">Piloted an LLM that learns document templates: 82.7% exact on 98 held-out documents vs 73.5%; discarded a 91/98 whose prompt had seen the answers; replaced a check that hid 0/16 correct with grading on the finished page (16/16).</li>
-        <li data-tags="people">Demos, training, requirements and support for the law firms; all work through pull-request review on a team of about six, reviewing and merging teammates’ changes.</li>
+        <li data-tags="backend ml">Sole developer of a pilot that drafts document templates from a few finished letters, for work that took the team about two years by hand and that I estimate at three weeks with it; 62 of 74 unseen documents exact (83.8%), after discarding a 69/74 whose prompt had seen the answers.</li>
+        <li data-tags="backend reliability">Packaged the extraction service in Docker, and set its limits and timeouts from measurements.</li>
+        <li data-tags="people">Demos, training, requirements and support for the law firms.</li>
       </ul>
       <p class="go"><a class="more" href="../engineering/">The problems, what I owned and the evidence</a></p>
     </div>

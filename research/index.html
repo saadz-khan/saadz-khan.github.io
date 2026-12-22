@@ -49,9 +49,9 @@
 </script>
 <link rel="preload" href="../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=14">
+<link rel="stylesheet" href="../assets/site.css?v=16">
 <script src="../assets/nav.js?v=2" defer></script>
-<script src="../assets/motion.js?v=8" defer></script>
+<script src="../assets/motion.js?v=10" defer></script>
 <script type="module" src="../labs/ui.js?v=3"></script>
 </head>
 <body>
@@ -64,7 +64,9 @@
       <div class="dd-panel" id="dd-engineering">
         <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
         <a href="../engineering/#analytics"><b>Analytics where the LLM never writes SQL</b><span>in production · the model proposes, code decides</span></a>
-        <a href="../engineering/#intake"><b>Client intake and a sales CRM</b><span>in production</span></a>
+        <a href="../engineering/#security"><b>Security hardening</b><span>released · sign-in and access control</span></a>
+        <a href="../engineering/#sales"><b>Sales CRM and a data repair</b><span>in production · 213 of 213 records</span></a>
+        <a href="../engineering/#template-induction"><b>Templates learned from finished letters</b><span>pilot · an estimated 3 weeks, not 2 years</span></a>
         <a href="../engineering/#demos"><b>Four demos you can break</b><span>public code and tests</span></a>
         <a href="https://innobridge.ca/"><b>innobridge.ca</b><span>the company website I built ↗</span></a>
         <a class="all" href="../engineering/">All engineering</a>
@@ -132,8 +134,8 @@
     <div class="side"><span class="chip pilot">pilot</span><span class="when">Innobridge</span></div>
     <div>
       <h3>Catching an evaluation that read the answer key</h3>
-      <p>The same question in industry. In a pilot where an LLM learns document templates, my best configuration reproduced 91 of 98 held-out documents. Part of its prompt had been written with the answers in view, so I discarded it, reported 81 of 98, and added an automated leak audit.</p>
-      <p>Later, a check passed 15 of 15 while none of 16 real documents was right, because it tested the values and not the page. Grading now looks at the finished document.</p>
+      <p>The same question in industry. In a pilot where an LLM learns document templates, my best configuration reproduced 69 of 74 documents it had never seen. Part of its prompt had been written with the answers in view, so I discarded it, reported 62 of 74, and added an automated leak audit.</p>
+      <p>Later, a check passed 15 of 15 while none of 16 finished documents was right, because it tested the values and not the page. Grading now looks at the finished document.</p>
       <p class="go"><a class="more" href="../engineering/#template-induction">The pilot, and the numbers</a></p>
     </div>
   </article>

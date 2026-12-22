@@ -310,7 +310,7 @@
         const t = mk('text', { class: 'ax', x, y: H - 14, 'text-anchor': anchor, 'font-size': fs });
         t.textContent = txt; svg.append(t);
       };
-      axl('well-known', x0 - 6, 'start');
+      axl(narrow ? 'known' : 'well-known', x0 - 6, 'start');
       axl(narrow ? 'after cutoff' : 'released after cutoff', x1 + 6, 'end');
       /* right-hand labels: nudge apart so none collide */
       const order = data.map((d, i) => ({ i, y: y(d.b) })).sort((a, b) => a.y - b.y);

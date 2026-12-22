@@ -35,7 +35,9 @@ MENUS = [
     ("engineering", "Engineering", "engineering/", "engineering", [
         (None, "engineering/#extraction", "Mortgage-document extraction", "in production · 8 banks"),
         (None, "engineering/#analytics", "Analytics where the LLM never writes SQL", "in production · the model proposes, code decides"),
-        (None, "engineering/#intake", "Client intake and a sales CRM", "in production"),
+        (None, "engineering/#security", "Security hardening", "released · sign-in and access control"),
+        (None, "engineering/#sales", "Sales CRM and a data repair", "in production · 213 of 213 records"),
+        (None, "engineering/#template-induction", "Templates learned from finished letters", "pilot · an estimated 3 weeks, not 2 years"),
         (None, "engineering/#demos", "Four demos you can break", "public code and tests"),
         (None, "https://innobridge.ca/", "innobridge.ca", "the company website I built ↗"),
     ], "All engineering"),
