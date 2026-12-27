@@ -20,6 +20,8 @@ CARDS = {
     "home": dict(kicker="software engineer · Calgary, Canada", title="Saad Zafar Khan", size=104,
                  line="Backend services, data pipelines and AI features that have to be right.",
                  chips=[("prod", "in production"), ("pub", "ICSE-SEET 2026"), ("plain", "MSc · UCalgary")]),
+    "will-i-make-my-bus": dict(kicker="case study · open source", title="Will I make my bus?", size=100,
+                               stats=[("97.5%", "on time when it said 95% sure"), ("60,000/s", "requests, 0 failed, in load tests")]),
     "beyond-answer-engines": dict(kicker="case study · ICSE-SEET 2026 · first author", size=60,
                                   title="LLMs look flawless on familiar coding problems. On new ones, they solve 34–70%.",
                                   stats=[("≥97.5%", "well-known problems solved"), ("34–70%", "after training cutoffs")]),

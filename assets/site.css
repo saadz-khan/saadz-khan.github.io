@@ -79,7 +79,7 @@ a { color: var(--accent); text-decoration: underline; text-decoration-thickness:
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color .16s var(--ease-out); }
 a:hover { text-decoration-color: currentColor; color: var(--accent-strong); }
 a:active { color: var(--text); }
-a:focus-visible, .btn:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+a:focus-visible, .btn:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 .skip { position: absolute; left: -999px; top: var(--s2); }
 .skip:focus { left: var(--s2); background: var(--surface); padding: var(--s2) var(--s3); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -147,7 +147,7 @@ h3 { font-size: var(--t-md); line-height: 1.3; font-weight: 600; margin: 0 0 var
 .demo { margin: var(--s2) 0 0; border: 1px solid var(--hairline); border-radius: 14px; background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
 .demo figcaption { display: flex; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); flex-wrap: wrap; font-family: var(--mono); font-size: 13px; line-height: 1.5; color: var(--muted); padding: var(--s1) var(--s2) var(--s1) var(--s4); border-top: 1px solid var(--hairline); }
 .demo figcaption > span { padding: var(--s2) 0; flex: 1 1 16rem; }
-.demo figcaption em { font-style: normal; opacity: .8; }
+.demo figcaption em { font-style: normal; }
 .replay {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s3);
   font: 500 13px/1 var(--mono); color: var(--muted); background: none; border: 0; border-radius: 8px; cursor: pointer;
@@ -1019,3 +1019,24 @@ button.num .s { margin-top: auto; padding-top: var(--s2); display: flex; justify
   .two dl.facts dd { margin: 0 0 var(--s3); }
 }
 @media print { .home .receipt[hidden] { display: block; } }
+
+/* ---------- 2026-12-26: the bus project ---------- */
+/* two real screens side by side on the home page; they keep the app's own light colours in both themes */
+.phones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); padding: var(--s6);
+  background-image: radial-gradient(var(--grid-dot) 1.2px, transparent 1.3px); background-size: 18px 18px; }
+.phones img { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 18px; background: #F2F5F6; }
+/* when to leave: the answer card, and twenty likely buses */
+.bus-card { display: grid; gap: 2px; padding: var(--s4); border: 1px solid var(--accent); border-radius: 10px; background: var(--prod-bg); color: var(--prod-fg); }
+.bus-card b { font: 600 var(--t-xl)/1.15 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.bus-card.hold { border: 1px dashed var(--hold); background: var(--hold-bg); color: var(--hold); }
+.lab-curve .bus { fill: var(--accent); }
+.lab-curve .bus.gone { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+.lab-curve line.you { stroke: var(--text); stroke-width: 1.5; }
+.lab-curve text.you { fill: var(--text); }
+.feat .go a + a { margin-left: var(--s6); }
+/* scaling chart */
+svg.diagram .off { stroke: var(--hold); stroke-width: 2; stroke-linejoin: round; }
+svg.diagram .on { stroke: var(--accent); stroke-width: 2.5; }
+.film video { display: block; width: 100%; height: auto; background: #0A1217; }
+@media (max-width: 640px) { .phones { gap: var(--s2); padding: var(--s3); } .phones img { border-radius: 10px; } }
+@media print { .film { display: none; } }

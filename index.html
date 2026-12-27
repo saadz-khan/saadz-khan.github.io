@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saad Zafar Khan · Software engineer, backend and applied ML</title>
-<meta name="description" content="Software engineer in Calgary. I build software that shows its work: document extraction for 8 Canadian banks, analytics where the LLM never touches the database, and first-author research on how far LLM scores can be trusted.">
+<meta name="description" content="Software engineer in Calgary. I build software that shows its work: document extraction in production, a bus app tested at 60,000 requests a second, and first-author research on how far LLM scores can be trusted.">
 <link rel="canonical" href="https://saadz-khan.github.io/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
@@ -31,7 +31,7 @@
   "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Calgary"},
   "alumniOf": [{"@type": "CollegeOrUniversity", "name": "National University of Sciences and Technology (NUST)"}],
   "homeLocation": {"@type": "Place", "name": "Calgary, Alberta, Canada"},
-  "knowsAbout": ["Backend engineering", "API design", "Applied machine learning", "LLM evaluation", "Document extraction", "Performance engineering", "Laravel", "Python", "FastAPI", "MySQL", "Docker", "TypeScript", "React"],
+  "knowsAbout": ["Backend engineering", "Distributed systems", "API design", "Applied machine learning", "LLM evaluation", "Document extraction", "Performance engineering", "Laravel", "Python", "FastAPI", "MySQL", "PostgreSQL", "Docker", "Kubernetes", "TypeScript", "Node.js", "React"],
   "sameAs": ["https://github.com/saadz-khan", "https://www.linkedin.com/in/saadkhan-mldev/", "https://scholar.google.com/citations?user=13pPnCgAAAAJ"]
 }
 </script>
@@ -42,8 +42,8 @@
 </script>
 <link rel="preload" href="assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=17">
-<script src="assets/nav.js?v=2" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=18">
+<script src="assets/nav.js?v=3" defer></script>
 <script src="assets/motion.js?v=10" defer></script>
 <script src="assets/receipts.js?v=1" defer></script>
 </head>
@@ -55,6 +55,7 @@
   <nav aria-label="Site"><ul class="menu">
     <li class="dd"><a class="dd-link" href="engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
+        <a href="work/will-i-make-my-bus/"><b>Will I make my bus?</b><span>case study · open source · try it</span></a>
         <a href="engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
         <a href="engineering/#solar"><b>Solar forecasting, from sensors to a dashboard</b><span>team of three · open source</span></a>
         <a href="engineering/#sql-attacks"><b>Six attacks on an AI’s database access</b><span>open source · code and tests</span></a>
@@ -90,7 +91,7 @@
   <div class="pitch">
     <p class="eyebrow">software engineer · backend and applied AI · Calgary</p>
     <h1><span class="who">Saad Zafar Khan</span> <span class="say">I build software that shows its work.</span></h1>
-    <p class="lede">I work on backend services, data pipelines and AI features that have to be right: document extraction running in production, a solar-forecasting system built from the sensors up, and APIs for contract clients. My research asks how far an LLM’s score can be trusted.</p>
+    <p class="lede">I work on backend services, data pipelines and AI features that have to be right: document extraction running in production, a bus app tested at 60,000 requests a second, and APIs for contract clients. My research asks how far an LLM’s score can be trusted.</p>
     <div class="actions">
       <a class="btn" href="resume/Saad_Zafar_Khan_Resume.pdf">Résumé<span class="fmt">PDF</span></a>
       <a href="mailto:szkhan.bee19@gmail.com">Email</a>
@@ -142,13 +143,13 @@
   <h2 id="h-receipts">Four numbers, with their receipts</h2>
   <ul class="proof">
     <li><button class="num" type="button" aria-expanded="false" aria-controls="r-speed"><span class="n">3.1×</span><span class="d">faster document extraction, with the same answers</span><span class="s">released Dec 2026</span></button></li>
+    <li><button class="num" type="button" aria-expanded="false" aria-controls="r-power"><span class="n">1,200,000</span><span class="d">requests answered, and none failed, while I cut the power to a simulated server</span><span class="s">open source</span></button></li>
     <li><button class="num" type="button" aria-expanded="false" aria-controls="r-sql"><span class="n">0 of 6</span><span class="d">hostile queries got past the safest of five AI-to-database designs</span><span class="s">open source</span></button></li>
     <li><button class="num" type="button" aria-expanded="false" aria-controls="r-icse"><span class="n">99→50%</span><span class="d">average LLM success, once the coding problems are new</span><span class="s">ICSE-SEET 2026</span></button></li>
-    <li><button class="num" type="button" aria-expanded="false" aria-controls="r-repair"><span class="n">213/213</span><span class="d">records restored after a data fault</span><span class="s">in production</span></button></li>
   </ul>
   <div class="tray">
     <section class="receipt" id="r-speed" aria-label="How 3.1× was measured"><dl><div><dt>Measured</dt><dd>17 real document packages, before and after, on my development machine: 95.0 s down to 30.6 s. Memory for one file fell from 301 to 83 MB.</dd></div><div><dt>Checked</dt><dd>I compared every extracted value with the previous version’s, on all 17. They were identical.</dd></div><div><dt>What it doesn’t show</dt><dd>Speed on a small server. Limited to two CPUs, the gain is 2.3×.</dd></div></dl><p class="go"><a class="more" href="engineering/#performance">The full before-and-after table</a></p></section>
-    <section class="receipt" id="r-repair" aria-label="How 213/213 was measured"><dl><div><dt>Measured</dt><dd>Every affected record, compared one by one with its own history after the repair.</dd></div><div><dt>Checked</dt><dd>I fixed the root cause as well, so the same fault can’t undo the repair.</dd></div><div><dt>What it doesn’t show</dt><dd>A client-facing incident. These were the company’s own sales records.</dd></div></dl><p class="go"><a class="more" href="engineering/#sales">The CRM and the repair</a></p></section>
+    <section class="receipt" id="r-power" aria-label="How 1,200,000 was measured"><dl><div><dt>Measured</dt><dd>My bus app, asked 20,000 times a second for a minute. One of its two servers lost power after 20 seconds. The slowest answer took 1.0 s.</dd></div><div><dt>Checked</dt><dd>An hour with 22 random failures went the same way: 0 of 3,688,754 failed. The scripts and raw output are public.</dd></div><div><dt>What it doesn’t show</dt><dd>Real servers. These were simulated on one laptop, and the app isn’t online.</dd></div></dl><p class="go"><a class="more" href="work/will-i-make-my-bus/#then-i-broke-it">What I broke, and what it cost</a></p></section>
     <section class="receipt" id="r-sql" aria-label="How 0 of 6 was measured"><dl><div><dt>Measured</dt><dd>Six hostile queries against five designs, on a made-up bookshop database. A read-only connection let five through. Having the model fill in a checked form let none through.</dd></div><div><dt>Checked</dt><dd>20,000 random and mutated requests never broke a safety rule. The code and tests are public.</dd></div><div><dt>What it doesn’t show</dt><dd>Every attack there is. I wrote the six myself, and they ran on SQLite.</dd></div></dl><p class="go"><a class="more" href="notes/read-only-is-not-a-safety-plan/">The attacks, the designs and the code</a></p></section>
     <section class="receipt" id="r-icse" aria-label="How 99→50% was measured"><dl><div><dt>Measured</dt><dd>Four models on 80 well-known interview problems and 100 contest problems released after their training.</dd></div><div><dt>Checked</dt><dd>Peer reviewed. The code and the models’ responses are public.</dd></div><div><dt>What it doesn’t show</dt><dd>That memory alone explains the gap. Newer contest problems may also be harder.</dd></div></dl><p class="go"><a class="more" href="work/beyond-answer-engines/">Method, results and limits</a></p></section>
   </div>
@@ -156,6 +157,25 @@
 
 <section id="work" aria-labelledby="h-work">
   <h2 id="h-work">Selected work</h2>
+
+  <article class="feat rv" id="will-i-make-my-bus">
+    <div class="blurb">
+      <p class="tag"><span class="chip pub">open source</span> My own project</p>
+      <h3>Will I make my bus?</h3>
+      <p>Bus apps usually show one arrival time, with no hint of how far to trust it. Mine learns how wrong Calgary’s live times usually are, then tells you when to leave and what your odds are. When it said it was 95% sure, riders would have been on time for 97.5% of 112,980 real rides.</p>
+      <p>Behind the page: 60,000 requests a second in load tests, automatic scaling, and a queue that survives a server losing power.</p>
+      <p><b>What it can’t say yet.</b> All of that is from one day, a holiday, on simulated servers. A test on ten weekdays starts on 4 January.</p>
+      <p class="meta"><span>TypeScript</span><span>React</span><span>Python</span><span>PostgreSQL</span><span>Kubernetes</span></p>
+      <p class="go"><a class="more" href="work/will-i-make-my-bus/">Case study, with a demo to try</a> <a class="more" href="https://github.com/saadz-khan/will-i-make-my-bus">Code</a></p>
+    </div>
+    <figure class="demo" aria-labelledby="bus-cap">
+      <div class="phones">
+        <img src="assets/img/bus-leave-by.webp" width="560" height="1054" alt="The page in green: leave by 5:32 pm, in 16 minutes, 19 in 20 chance you’re there by 6:21 pm. Twenty dots show likely times for the bus.">
+        <img src="assets/img/bus-not-certain.webp" width="560" height="1054" alt="The same trip with a tighter deadline, in yellow: not certain, go now, 15 in 20 chance you’re there by 5:58 pm.">
+      </div>
+      <figcaption id="bus-cap"><span>The same trip with two deadlines. When it can’t promise, it says so.</span></figcaption>
+    </figure>
+  </article>
 
   <article class="feat rv" id="extraction">
     <div class="blurb">

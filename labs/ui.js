@@ -7,6 +7,7 @@ import { LinkService, LIMITS } from './links.js';
 import { draft, readBack, asPrinted, FORMAT } from './grade.js';
 import { wilson, separated, problemsNeeded } from './stats.js';
 import { busy, wait, weeklyGrowth } from './queue.js';
+import { TRIP, answer, clock as busClock, inTwenty, twenty } from './leave.js';
 
 const h = (tag, props = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -119,7 +120,7 @@ const labs = {
     const DAY = 86_400_000;
     let skew = 0, token = null, old = null;
     const api = new LinkService({ now: () => Date.now() + skew });
-    const log = h('ol', { class: 'lab-log', role: 'log', 'aria-label': 'Server log', tabindex: '0' }), state = h('dl', { class: 'lab-state' });
+    const log = h('ol', { class: 'lab-log', 'aria-live': 'polite', 'aria-label': 'Server log', tabindex: '0' }), state = h('dl', { class: 'lab-state' });
     const short = t => (t ? `${t.slice(0, 6)}…` : '…');
     const line = (who, req, status, note) => {
       log.append(h('li', {}, h('span', { class: 'who' }, who), h('code', {}, req),
@@ -222,6 +223,41 @@ const labs = {
       h('div', { class: 'lab-tries', role: 'group', 'aria-label': 'Compare every model with' }, picks),
       h('label', { class: 'lab-slider', for: 'ci-n' }, h('span', {}, 'If the test had '), out), slider,
       rows, h('p', { class: 'lab-axis', 'aria-hidden': 'true' }, ['0', '25', '50', '75', '100%'].map(t => h('span', {}, t))), sum);
+    update();
+  },
+
+  /* ---------- when to leave for a bus: the app's own sums on a made-up trip ---------- */
+  leave(body) {
+    const ns = 'http://www.w3.org/2000/svg', W = 420, H = 132, FLOOR = 104;
+    const v = (tag, props, text) => { const e = document.createElementNS(ns, tag); for (const [k, x] of Object.entries(props)) e.setAttribute(k, x); if (text) e.textContent = text; return e; };
+    const sureOut = h('output', {}), byOut = h('output', {}), card = h('div', { class: 'bus-card', role: 'status' }), dots = h('div', { class: 'lab-curve' }), key = h('p', { class: 'lab-sum' });
+    const range = (id, min, max, value) => h('input', { type: 'range', id, min, max, step: 1, value, oninput: () => update() });
+    const sure = range('bus-sure', 10, 19, 19), by = range('bus-by', 45, 60, 50), buses = twenty();
+    const px = t => 14 + (W - 28) * (t + 540) / 960;   // from 9 minutes before the predicted time to 7 after
+    const update = () => {
+      const want = Number(sure.value), end = Number(by.value) * 60, a = answer(end, want / 20), at = a.leave + TRIP.walk - TRIP.bus;
+      sureOut.textContent = `${want} in 20`; byOut.textContent = busClock(end);
+      sure.setAttribute('aria-valuetext', sureOut.textContent); by.setAttribute('aria-valuetext', byOut.textContent);
+      card.className = `bus-card ${a.sure ? 'ok' : 'hold'}`;
+      card.replaceChildren(h('span', {}, a.sure ? 'Leave by' : 'Not certain. Leave by'), h('b', {}, busClock(a.leave)),
+        h('span', {}, `${inTwenty(a.odds)} in 20 chance you’re there by ${busClock(end)}`));
+      const svg = v('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }), piles = {};
+      svg.append(v('line', { class: 'g', x1: 0, x2: W, y1: FLOOR, y2: FLOOR }));
+      const x = px(at);
+      let missed = 0;
+      for (const t of buses) { const m = Math.round(t / 60), n = piles[m] = (piles[m] ?? 0) + 1, gone = t < at; missed += gone;
+        svg.append(v('circle', { class: gone ? 'bus gone' : 'bus', cx: gone ? Math.min(px(m * 60), x - 8) : Math.max(px(m * 60), x + 8), cy: FLOOR + 3 - n * 14, r: 5 })); }
+      svg.append(v('line', { class: 'you', x1: x, x2: x, y1: 8, y2: FLOOR }), v('text', { class: 'you', x: x + (x > W - 150 ? -6 : 6), y: 18, 'text-anchor': x > W - 150 ? 'end' : 'start' }, `you’re there ${busClock(TRIP.bus + at)}`));
+      for (const m of [-6, 0, 6]) svg.append(v('text', { x: px(m * 60), y: FLOOR + 20, 'text-anchor': 'middle' }, busClock(TRIP.bus + m * 60)));
+      dots.replaceChildren(svg);
+      key.textContent = `Each dot is one of 20 likely times for this bus. ${missed ? `Hollow: ${plural(missed, 'bus', 'buses')} you’d miss.` : 'You’d catch all 20.'}`;
+    };
+    body.replaceChildren(h('div', { class: 'lab-two' },
+      h('div', {},
+        h('p', { class: 'lab-h' }, `It’s ${busClock(0)}. The stop is an 8-minute walk. The city says the bus comes at ${busClock(TRIP.bus)} and gets in at ${busClock(TRIP.arrive)}.`),
+        h('label', { class: 'lab-slider', for: 'bus-sure' }, h('span', {}, 'How sure do you want to be? '), sureOut), sure,
+        h('label', { class: 'lab-slider', for: 'bus-by' }, h('span', {}, 'Be there by '), byOut), by),
+      h('div', {}, card, dots, key)));
     update();
   },
 

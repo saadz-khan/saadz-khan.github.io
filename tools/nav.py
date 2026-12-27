@@ -17,6 +17,7 @@ PAGES = {
     "engineering/index.html": ("../", "engineering", "engineering"),
     "research/index.html": ("../", "research", "research"),
     "resume/index.html": ("../", "resume", "resume"),
+    "work/will-i-make-my-bus/index.html": ("../../", "engineering", "bus"),
     "work/beyond-answer-engines/index.html": ("../../", "research", "bae"),
     "work/solar-forecasting/index.html": ("../../", "research", "solar"),
     "notes/index.html": ("../", "writing", "notes"),
@@ -32,6 +33,7 @@ PAGES = {
 # A menu item is (key of the page it opens or None, target, title, note).
 MENUS = [
     ("engineering", "Engineering", "engineering/", "engineering", [
+        ("bus", "work/will-i-make-my-bus/", "Will I make my bus?", "case study · open source · try it"),
         (None, "engineering/#extraction", "Mortgage-document extraction", "in production · 8 banks"),
         (None, "engineering/#solar", "Solar forecasting, from sensors to a dashboard", "team of three · open source"),
         (None, "engineering/#sql-attacks", "Six attacks on an AI’s database access", "open source · code and tests"),

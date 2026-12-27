@@ -70,3 +70,13 @@
     });
   });
 })();
+
+/* tables, code and diagrams that scroll sideways on a small screen: let the keyboard reach them */
+(() => {
+  'use strict';
+  const boxes = document.querySelectorAll('.scrollx, .table-wrap, pre, details.data');
+  if (!boxes.length || !('ResizeObserver' in window)) return;
+  const mark = box => { if (box.scrollWidth > box.clientWidth + 1) box.tabIndex = 0; else box.removeAttribute('tabindex'); };
+  const seen = new ResizeObserver(all => all.forEach(e => mark(e.target)));
+  boxes.forEach(b => seen.observe(b));
+})();
