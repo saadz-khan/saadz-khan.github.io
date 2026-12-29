@@ -42,6 +42,7 @@ MENUS = [
     ("research", "Research", "research/", "research", [
         ("bae", "work/beyond-answer-engines/", "LLMs on coding problems newer than their training", "case study · ICSE-SEET 2026"),
         ("solar", "work/solar-forecasting/", "Solar forecasting, from sensors to a paper", "case study · Frontiers in Physics 2024"),
+        (None, "research/#llm-coding", "Claude as a research coder", "two studies with Dr. Kanwal"),
         (None, "research/#publications", "Publications and artifacts", "papers, code, replication package"),
     ], "All research"),
     ("writing", "Writing", "notes/", "notes", [

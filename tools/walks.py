@@ -1,4 +1,4 @@
-"""Draw the three step-by-step walkthroughs on the home page, as inline SVG in the site's own colours.
+"""Draw the step-by-step walkthroughs on the home and research pages, as inline SVG in the site's own colours.
 
 Each has a wide and a tall drawing (phones get the tall one) and four steps. assets/walk.js moves between them;
 without it, the page shows the finished drawing and all four sentences. An element marked data-on="2 3" is visible
@@ -9,6 +9,8 @@ Replaces every block between <!-- walk:name --> and <!-- /walk -->.
 Where the numbers come from: TraceIQ, tools/incident_figure.py. Bus app, its load tests of 25 December 2026.
 Extraction, 17 real document packages before and after (CLAIMS.md); the values drawn in the form are made up.
 """
+import math
+import random
 import re
 from pathlib import Path
 
@@ -137,7 +139,40 @@ PHONES = ('<div class="phones" data-on="1"><picture><source media="(prefers-colo
           '<picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/bus-not-certain-dark.webp">'
           '<img src="assets/img/bus-not-certain-light.webp" width="560" height="1054" alt="The same trip with an earlier deadline, in yellow: not certain, leave by 10:18 am, 15 in 20 chance you’re there by 11:00 am."></picture></div>')
 
+# ---------------------------------------------------------------- topic model
+ALT_T = ("Dots standing for 1,040 abstracts are sorted into ten groups by a statistical model. Claude drafts a label for each group. "
+         "Of 21 checks written before the run, 20 passed. The comparison with a person's own labels is still to come.")
+
+
+def topics(kind, w, h, cw, x0, rows, r):
+    """104 dots, one for every ten abstracts: loose in step 1, in ten groups from step 2. Group sizes are not results."""
+    rnd, golden, out = random.Random(7), math.pi * (3 - math.sqrt(5)), []
+    top, floor = 30, rows[1] + 54
+    for i in range(104):
+        g = i % 10
+        k, cx, cy = i // 10, x0 + cw * (g % 5), rows[g // 5]
+        d, a = r * 1.75 * math.sqrt(k + .35), k * golden + g
+        ax, ay = 16 + rnd.random() * (w - 32), top + rnd.random() * (floor - top)
+        out.append(f'<circle class="d{g % 2}" r="{r}" style="--ax:{ax:.0f}px;--ay:{ay:.0f}px;--bx:{cx + d * math.cos(a):.1f}px;--by:{cy + d * math.sin(a):.1f}px"/>')
+    for g in range(10):
+        cx, cy, bw = x0 + cw * (g % 5), rows[g // 5] + 32, cw * .74
+        out.append(f'<g class="draft" data-on="3 4">{box(cx - bw / 2, cy, bw, 20, r=5)}<path d="M{cx - bw / 2 + 8:g},{cy + 10:g}h{bw * (.5 + .05 * (g * 3 % 5)):g}"/></g>')
+    out.append(text(w / 2, 18, "1,040 abstracts", "ms", "1") + text(w / 2, 18, "ten groups, by word statistics alone", "ms", "2") + text(w / 2, 18, "a drafted label for each", "ms", "3"))
+    out.append(text(w / 2, 18, "20 of 21 checks passed", "good", "4"))
+    y = h - 44
+    pitch = min(24, (w - 24) / 21)
+    sx = (w - pitch * 21) / 2
+    out.append('<g data-on="4">' + "".join(f'<rect class="{"cell" if i < 20 else "cell miss"}" x="{sx + i * pitch:.1f}" y="{y}" width="{pitch - 4:.1f}" height="{pitch - 4:.1f}" rx="3"/>' for i in range(21))
+               + text(w / 2, h - 6, "next: a person’s own labels, made blind", "ms") + "</g>")
+    return svg(kind, (w, h), out, ALT_T, "g-topics")
+
+
 WALKS = {
+    "topics": (4, topics("wide", 540, 300, 104, 62, (74, 172), 4.2) + topics("tall", 320, 332, 62, 36, (82, 188), 3.4), [
+        ("Collect", "1,040 research abstracts, published from 2005 to 2025. Each dot stands for ten."),
+        ("Group", "A topic model sorts them into ten groups from their words alone. Claude has no part in this."),
+        ("Interpret", "Claude reads the evidence for each group, judges its quality, drafts a label and quotes the abstracts. That is work an analyst does by hand."),
+        ("Check", "Planted cases, repeated questions and a search for every quote test the answers. Dr. Kanwal then labels the same groups without seeing Claude’s.")]),
     "bus": (1, PHONES + bus_wide() + bus_tall(), [
         ("Answer", "When to leave, and the odds of being on time. When it can’t promise, it says so."),
         ("Rush hour", "At five o’clock a whole city can ask at once. The load test sent 60,000 requests a second."),

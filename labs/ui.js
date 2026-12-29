@@ -6,6 +6,7 @@ import { validate, compile, run } from './plan.js';
 import { LinkService, LIMITS } from './links.js';
 import { draft, readBack, asPrinted, FORMAT } from './grade.js';
 import { wilson, separated, problemsNeeded } from './stats.js';
+import { CATEGORIES, METRICS, TABLES, check, compare } from './counts.js';
 import { busy, wait, weeklyGrowth } from './queue.js';
 import { LABELS, LETTER, RECORD, changes, count, fill, parts, plain } from './editor.js';
 import { TRIP, answer, clock as busClock, inTwenty, twenty } from './leave.js';
@@ -238,6 +239,40 @@ const labs = {
   },
 
   /* ---------- how many problems before two scores really differ ---------- */
+  /* ---------- a model's table of counts: change a cell and see which check notices ---------- */
+  counts(body) {
+    let table = structuredClone(TABLES[0][1]);
+    const list = h('ol', { class: 'lab-checks' }), versus = h('ol', { class: 'lab-checks' }), sum = h('p', { class: 'lab-sum', role: 'status' });
+    const cells = {};
+    const update = () => {
+      const r = check(table);
+      list.replaceChildren(...r.checks.map(c => h('li', { class: c.ok ? 'ok' : 'no' }, `${c.ok ? '✓' : '✕'} ${c.label}${c.ok ? '' : `: ${c.why}`}`)));
+      const gaps = compare(table), far = gaps.filter(g => g.gap > 1);
+      versus.replaceChildren(...(r.ok
+        ? gaps.map(g => h('li', { class: g.gap > 1 ? 'no' : 'ok' }, `${g.gap > 1 ? '✕' : '✓'} ${g.category}: model ${g.model}, person ${g.person}`))
+        : [h('li', {}, 'Not compared until the table is repaired.')]));
+      sum.textContent = !r.ok ? 'Flagged. The table contradicts itself.'
+        : far.length ? 'The sums pass, but the table is wrong. Only the person’s scores show it.' : 'Accepted. The table adds up and is within one point of the person.';
+    };
+    const input = (row, i) => cells[`${row}${i}`] = h('input', { type: 'number', inputmode: 'numeric', step: 1, 'aria-label': `${row}, ${METRICS[i]}`, oninput: e => {
+      const v = e.currentTarget.value;
+      table[row][i] = v === '' ? null : Number(v);
+      press(picks, null); update();
+    } });
+    const load = t => { table = structuredClone(t); for (const [row, vals] of Object.entries(table)) vals.forEach((v, i) => { cells[`${row}${i}`].value = v ?? ''; }); update(); };
+    const picks = TABLES.map(([name, t]) => button(name, e => { press(picks, e.currentTarget); load(t); }, { 'aria-pressed': 'false' }));
+    body.replaceChildren(
+      h('div', { class: 'lab-tries', role: 'group', 'aria-label': 'What the model returns' }, picks),
+      h('div', { class: 'lab-two' },
+        h('div', {}, h('p', { class: 'lab-h' }, 'What the model returned · edit it'),
+          h('table', { class: 'lab-counts' },
+            h('thead', {}, h('tr', {}, h('td', {}), METRICS.map((m, i) => h('th', { scope: 'col' }, h('abbr', { title: m }, ['pos.', 'neg.', 'neut.', 'net'][i]))))),
+            h('tbody', {}, [...CATEGORIES, 'TOTAL'].map(row => h('tr', {}, h('th', { scope: 'row' }, row === 'TOTAL' ? 'Total' : row), METRICS.map((_, i) => h('td', {}, input(row, i)))))))),
+        h('div', {}, h('p', { class: 'lab-h' }, 'Does it add up?'), list, h('p', { class: 'lab-h' }, 'Does a person agree, within one point?'), versus)),
+      sum);
+    picks[0].click();
+  },
+
   interval(body) {
     const MODELS = [['DeepSeek R1', 70], ['Claude 3.7 Sonnet', 50], ['GPT-4o', 47], ['Llama 3.2', 34]];
     const STEPS = [20, 50, 100, 200, 400, 800, 1600, 3200];
