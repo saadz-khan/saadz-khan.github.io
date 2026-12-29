@@ -7,6 +7,7 @@ import { LinkService, LIMITS } from './links.js';
 import { draft, readBack, asPrinted, FORMAT } from './grade.js';
 import { wilson, separated, problemsNeeded } from './stats.js';
 import { busy, wait, weeklyGrowth } from './queue.js';
+import { LABELS, LETTER, RECORD, changes, count, fill, parts, plain } from './editor.js';
 import { TRIP, answer, clock as busClock, inTwenty, twenty } from './leave.js';
 
 const h = (tag, props = {}, ...kids) => {
@@ -26,6 +27,52 @@ const press = (group, on) => group.forEach(b => b.setAttribute('aria-pressed', S
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 const labs = {
+  /* ---------- a letter editor: linked values, basic formatting, and what changed ---------- */
+  editor(body) {
+    let record = { ...RECORD }, showing = false;
+    const original = fill(LETTER, RECORD);
+    const page = h('div', { class: 'ed-page', contenteditable: 'true', role: 'textbox', 'aria-multiline': 'true', 'aria-label': 'Letter', spellcheck: 'false' });
+    const diff = h('div', { class: 'ed-page', role: 'region', 'aria-label': 'Letter with changes marked', tabindex: '0', hidden: true });
+    const sum = h('p', { class: 'lab-sum', role: 'status' });
+    const chip = p => h('span', { class: 'ed-link', contenteditable: 'false', 'data-key': p.key }, p.text);
+    const load = () => page.replaceChildren(...LETTER.map(line => h('p', {}, parts(line, record).map(p => p.key ? chip(p) : p.text))));
+    const text = () => (page.children.length ? [...page.childNodes].map(n => n.textContent) : [page.textContent]).join('\n').replaceAll('\u00a0', ' ');
+    const update = () => {
+      const list = changes(original, text()), n = count(list);
+      sum.textContent = n ? `${plural(n, 'change')} since the letter was created` : 'No changes yet. Edit the letter, or change a value above it.';
+      if (showing) diff.replaceChildren(...list.map(p => p.kind === 'same' ? p.text : h(p.kind === 'cut' ? 'del' : 'ins', {}, p.text)));
+    };
+    const format = (name, label, glyph) => button(glyph, () => { page.focus(); document.execCommand(name); update(); }, { class: 'lab-btn ed-tool', 'aria-label': label, title: label, onmousedown: e => e.preventDefault() });
+    const tools = [format('bold', 'Bold', h('b', {}, 'B')), format('italic', 'Italic', h('i', {}, 'I')), format('underline', 'Underline', h('u', {}, 'U')), format('undo', 'Undo typing', '↶')];
+    const toggle = button('Show changes', () => {
+      showing = !showing;
+      toggle.setAttribute('aria-pressed', String(showing));
+      tools.forEach(t => { t.disabled = showing; });
+      page.hidden = showing; diff.hidden = !showing;
+      update();
+    }, { 'aria-pressed': 'false' });
+    const fields = Object.entries(LABELS).map(([key, label]) => h('label', { class: 'ed-field' }, h('span', {}, label),
+      h('input', { type: 'text', value: RECORD[key], maxlength: 30, autocomplete: 'off', spellcheck: 'false', oninput: e => {
+        record[key] = e.currentTarget.value || '____';
+        page.querySelectorAll(`[data-key="${key}"]`).forEach(c => { c.textContent = record[key]; });
+        update();
+      } })));
+    const reset = button('Reset', () => {
+      record = { ...RECORD };
+      fields.forEach((f, i) => { f.querySelector('input').value = Object.values(RECORD)[i]; });
+      if (showing) toggle.click();
+      load(); update();
+    });
+    page.addEventListener('input', update);
+    page.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, plain(e.clipboardData.getData('text/plain'))); });
+    page.addEventListener('drop', e => e.preventDefault());
+    body.replaceChildren(
+      h('div', { class: 'ed-fields', role: 'group', 'aria-label': 'Values from the client file' }, fields),
+      h('div', { class: 'ed-bar', role: 'group', 'aria-label': 'Editor tools' }, tools, h('span', { class: 'ed-gap' }), toggle, reset),
+      page, diff, sum);
+    load(); update();
+  },
+
   /* ---------- edit an invoice; every value is cited, flagged or left empty ---------- */
   extract(body) {
     const doc = h('div', { class: 'lab-doc' }), out = h('ul', { class: 'lab-fields' }), sum = h('p', { class: 'lab-sum', role: 'status' });

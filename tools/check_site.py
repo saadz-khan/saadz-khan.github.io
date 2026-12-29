@@ -18,6 +18,7 @@ from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://saadz-khan.github.io"
+OTHER = (SITE + "/TraceIQ/",)   # separate GitHub Pages projects on the same host
 sys.path.insert(0, str(ROOT / "tools"))
 import nav  # noqa: E402
 
@@ -75,7 +76,7 @@ def resolve(page, ref):
     if parts.scheme in ("mailto", "tel", "data", "javascript"):
         return None
     if parts.scheme in ("http", "https"):
-        if not ref.startswith(SITE):
+        if not ref.startswith(SITE) or ref.startswith(OTHER):
             return None
         parts = urlsplit(ref[len(SITE):] or "/")
     path = unquote(parts.path)

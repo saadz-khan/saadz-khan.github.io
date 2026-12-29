@@ -80,3 +80,25 @@
   const seen = new ResizeObserver(all => all.forEach(e => mark(e.target)));
   boxes.forEach(b => seen.observe(b));
 })();
+
+/* Expanders: a link to something inside a closed <details>, or to an entry that has one, opens it. Printing opens them all. */
+(() => {
+  const reveal = moved => {
+    const id = decodeURIComponent(location.hash.slice(1)), to = id && document.getElementById(id);
+    if (!to) return;
+    const own = to.matches('.entry, .proj') ? to.querySelector('details.deep') : null;
+    let closed = own && !own.open ? own : null;
+    const root = document.documentElement;
+    root.classList.add('jump');   // open at full height at once, or the scroll lands short
+    if (closed) closed.open = true;
+    for (let d = to.closest('details'); d; d = d.parentElement.closest('details')) if (!d.open) { d.open = true; closed = d; }
+    if (closed || moved) to.scrollIntoView();
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('jump')));
+  };
+  window.addEventListener('hashchange', reveal);
+  reveal();
+  const all = [...document.querySelectorAll('details.deep, details.row')];
+  let shut = [];
+  window.addEventListener('beforeprint', () => { shut = all.filter(d => !d.open); shut.forEach(d => { d.open = true; }); });
+  window.addEventListener('afterprint', () => shut.forEach(d => { d.open = false; }));
+})();
