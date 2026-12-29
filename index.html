@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saad Zafar Khan · Software engineer, backend and applied AI</title>
-<meta name="description" content="Software engineer in Calgary, backend and applied AI. Production document extraction for law firms, TraceIQ for finding the cause of outages, and a bus app load-tested at 60,000 requests a second.">
+<meta name="description" content="Software engineer in Calgary, backend and applied AI. Step-by-step walkthroughs of real projects: a bus app load-tested at 60,000 requests a second, a tool that finds the cause of an outage, and document software in production.">
 <link rel="canonical" href="https://saadz-khan.github.io/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FBFAF8" media="(prefers-color-scheme: light)">
@@ -42,9 +42,10 @@
 </script>
 <link rel="preload" href="assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=20">
-<script src="assets/nav.js?v=5" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=21">
+<script src="assets/nav.js?v=6" defer></script>
 <script src="assets/motion.js?v=10" defer></script>
+<script src="assets/walk.js?v=1" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#work">Skip to work</a>
@@ -54,10 +55,10 @@
   <ul class="menu">
     <li class="dd"><a class="dd-link" href="engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
-        <a href="engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="work/traceiq/"><b>TraceIQ</b><span>case study · live demo</span></a>
         <a href="work/will-i-make-my-bus/"><b>Will I make my bus?</b><span>case study · open source</span></a>
-        <a href="engineering/#editor"><b>Legal document editor</b><span>released · small version to try</span></a>
+        <a href="work/traceiq/"><b>TraceIQ</b><span>case study · live demo</span></a>
+        <a href="engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
+        <a href="engineering/#demos"><b>Live demos</b><span>five small ones to try</span></a>
         <a class="all" href="engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="research/">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -86,7 +87,7 @@
 <header class="hero">
   <div class="pitch">
     <h1><span class="who">Saad Zafar Khan</span> <span class="say">Software engineer, backend and applied AI</span></h1>
-    <p class="lede">I build document-reading and analytics software for Canadian real-estate law firms, from the first conversation with staff to production.</p>
+    <p class="lede">I build backend systems and AI features, and test how they fail. Recent work: a tool that finds the cause of an outage, a bus app load-tested at 60,000 requests a second, and a document reader that runs in production.</p>
     <div class="actions">
       <a class="btn" href="resume/Saad_Zafar_Khan_Resume.pdf">Résumé<span class="fmt">PDF</span></a>
       <a href="mailto:szkhan.bee19@gmail.com">Email</a>
@@ -95,7 +96,7 @@
     </div>
   </div>
   <dl class="record">
-    <div><dt>Now</dt><dd><b>Innobridge</b>, Software &amp; AI Engineer</dd></div>
+    <div><dt>Now</dt><dd><b>Innobridge</b>, Software &amp; AI Engineer<span class="d"><a href="#experience">Earlier roles and contracts</a></span></dd></div>
     <div><dt>Education</dt><dd><b>MSc Computer Science</b>, University of Calgary, April 2027<span class="d">BEng Electrical Engineering, NUST, 2023</span></dd></div>
     <div><dt>Research</dt><dd>First author, <b>ICSE-SEET 2026</b></dd></div>
     <div><dt>Open to</dt><dd>Full-time roles from April 2027 in Calgary, Vancouver, Toronto or remote in Canada</dd></div>
@@ -108,154 +109,119 @@
     <div><dt>Backend</dt><dd>Python, TypeScript, PHP, FastAPI, Laravel, Node.js, PostgreSQL, MySQL</dd></div>
     <div><dt>Scale and reliability</dt><dd>Docker, Kubernetes, queues, caching, load and failure testing, Prometheus</dd></div>
     <div><dt>Applied AI</dt><dd>LLM features with checked output, retrieval, agents, held-out evaluation</dd></div>
-    <div><dt>With customers</dt><dd>Requirements, demos, training and support for law firm staff</dd></div>
+    <div><dt>With customers</dt><dd>Requirements, demos, training and support, for a product team and for contract clients</dd></div>
   </dl>
 </section>
 
 <section id="work" aria-labelledby="h-work">
-  <h2 id="h-work">Featured projects</h2>
-  <div class="projs">
-
-  <article class="proj" id="extraction">
-    <figure class="pic scene" id="scene" aria-labelledby="scene-cap">
-      <p class="sr">Illustration: an invoice is scanned line by line. Four values move into a payment record, each linked to the line it came from. The fifth field, which the document doesn’t contain, is left marked for a person to check.</p>
-      <div class="stage" aria-hidden="true">
-        <div class="doc">
-          <div class="doc-head"><span>invoice.pdf</span><span>page 1 of 2</span></div>
-          <div class="doc-body">
-            <i class="ln" style="--w:58%"></i>
-            <i class="ln" style="--w:94%"></i>
-            <i class="ln src hit" data-k="total" style="--w:76%"></i>
-            <i class="ln gap" style="--w:38%"></i>
-            <i class="ln" style="--w:88%"></i>
-            <i class="ln src hit" data-k="tax" style="--w:54%"></i>
-            <i class="ln" style="--w:92%"></i>
-            <i class="ln gap" style="--w:70%"></i>
-            <i class="ln src hit" data-k="terms" style="--w:82%"></i>
-            <i class="ln" style="--w:64%"></i>
-            <i class="ln gap" style="--w:90%"></i>
-            <i class="ln" style="--w:46%"></i>
-            <i class="ln src hit" data-k="due" style="--w:72%"></i>
-            <i class="ln" style="--w:86%"></i>
-          </div>
-          <span class="scan"></span>
-        </div>
-        <div class="form">
-          <p class="form-head">Payment record</p>
-          <div class="fld ok" data-k="total"><span class="k">Invoice total</span><span class="v">$4,125.00</span><span class="s">p1 · L3</span></div>
-          <div class="fld ok" data-k="tax"><span class="k">Tax</span><span class="v">$206.25</span><span class="s">p1 · L6</span></div>
-          <div class="fld ok" data-k="terms"><span class="k">Payment terms</span><span class="v">net 30 days</span><span class="s">p1 · L9</span></div>
-          <div class="fld ok" data-k="due"><span class="k">Due date</span><span class="v">2027-01-31</span><span class="s">p1 · L13</span></div>
-          <div class="fld hold" data-k="po" data-hold><span class="k">Purchase order</span><span class="v">not in the file</span><span class="s">no source</span></div>
-        </div>
-        <svg class="threads"></svg>
-      </div>
-      <figcaption id="scene-cap"><span>Values that have a source are linked to it. Made-up invoice.</span><button class="replay" type="button">Replay</button></figcaption>
-    </figure>
-    <p class="tag">Built with customers · <span class="live">in production</span></p>
-    <h3>Mortgage-document extraction</h3>
-    <p>Law firm staff retyped about 20 values per deal from bank PDFs into a land-title form. This Innobridge service fills in the form, shows the page behind each value, and leaves a blank when the documents have no answer.</p>
-    <ul class="nums">
-      <li><b>8 banks</b><span>supported, each with its own document layouts.</span></li>
-      <li><b>3.1×</b><span>faster after profiling, with identical values on 17 real packages.</span></li>
-    </ul>
-    <p class="go"><a class="more" href="engineering/#extraction">Engineering detail</a></p>
-    <details class="deep">
-      <summary>How it came about</summary>
-      <dl class="glance">
-        <dt>The request</dt><dd>A better typing form. Watching staff work showed that the typing itself was the problem, so the proposal became a service that removes it.</dd>
-        <dt>Role</dt><dd>Designed and built the service, its API and the review screen.</dd>
-        <dt>Testing</dt><dd>Main author of a suite of about 250 automated tests.</dd>
-        <dt>Trade-off</dt><dd>A faster version needed more memory than its server had, so it was measured and left out.</dd>
-        <dt>Stack</dt><dd>Python, Docker, Laravel, React</dd>
+  <h2 id="h-work">Featured work</h2>
+  <article class="feat" id="will-i-make-my-bus">
+    <div class="blurb">
+      <p class="tag"><span class="chip pub">open source</span> Own project</p>
+      <h3>Will I make my bus?</h3>
+      <dl class="psr">
+        <dt>Problem</dt><dd>Live bus times are often wrong, and the sign gives no hint of how wrong.</dd>
+        <dt>Solution</dt><dd>A phone page that learns the usual error from Calgary’s live data, then says when to leave and what the odds are. The service behind it is sized for a whole city.</dd>
+        <dt>Result</dt><dd><b>97.5%</b> of 112,980 rides on time when the app was 95% sure. <b>60,000</b> requests a second in load tests, none failed.</dd>
       </dl>
-    </details>
+      <p class="limit">One day of buses, a holiday, on simulated servers. A ten-weekday test starts on 4 January.</p>
+      <p class="go"><a class="more" href="work/will-i-make-my-bus/">Case study and film</a> <a class="more" href="https://github.com/saadz-khan/will-i-make-my-bus">Code</a></p>
+    </div>
+    <!-- walk:bus --><figure class="walk" data-walk data-rest="1"><div class="w-stage" data-step="1"><div class="phones" data-on="1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/bus-leave-by-dark.webp"><img src="assets/img/bus-leave-by-light.webp" width="560" height="1054" alt="The app in green: leave by 10:22 am, 19 in 20 chance you’re there by 11:17 am."></picture><picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/bus-not-certain-dark.webp"><img src="assets/img/bus-not-certain-light.webp" width="560" height="1054" alt="The same trip with an earlier deadline, in yellow: not certain, leave by 10:18 am, 15 in 20 chance you’re there by 11:00 am."></picture></div><svg class="w-wide g-bus" viewBox="0 0 540 300" role="img" aria-label="A crowd of riders sends 60,000 requests a second to a cache, which passes 51 a second to two servers. In a second test one server loses power, and none of 1,200,000 requests fails." data-on="2 3 4"><g class="crowd"><circle cx="22" cy="44" r="3.4"/><circle cx="36" cy="44" r="3.4"/><circle cx="50" cy="44" r="3.4"/><circle cx="64" cy="44" r="3.4"/><circle cx="78" cy="44" r="3.4"/><circle cx="92" cy="44" r="3.4"/><circle cx="106" cy="44" r="3.4"/><circle cx="120" cy="44" r="3.4"/><circle cx="134" cy="44" r="3.4"/><circle cx="22" cy="58" r="3.4"/><circle cx="36" cy="58" r="3.4"/><circle cx="50" cy="58" r="3.4"/><circle cx="64" cy="58" r="3.4"/><circle cx="78" cy="58" r="3.4"/><circle cx="92" cy="58" r="3.4"/><circle cx="106" cy="58" r="3.4"/><circle cx="120" cy="58" r="3.4"/><circle cx="134" cy="58" r="3.4"/><circle cx="22" cy="72" r="3.4"/><circle cx="36" cy="72" r="3.4"/><circle cx="50" cy="72" r="3.4"/><circle cx="64" cy="72" r="3.4"/><circle cx="78" cy="72" r="3.4"/><circle cx="92" cy="72" r="3.4"/><circle cx="106" cy="72" r="3.4"/><circle cx="120" cy="72" r="3.4"/><circle cx="134" cy="72" r="3.4"/><circle cx="22" cy="86" r="3.4"/><circle cx="36" cy="86" r="3.4"/><circle cx="50" cy="86" r="3.4"/><circle cx="64" cy="86" r="3.4"/><circle cx="78" cy="86" r="3.4"/><circle cx="92" cy="86" r="3.4"/><circle cx="106" cy="86" r="3.4"/><circle cx="120" cy="86" r="3.4"/><circle cx="134" cy="86" r="3.4"/><circle cx="22" cy="100" r="3.4"/><circle cx="36" cy="100" r="3.4"/><circle cx="50" cy="100" r="3.4"/><circle cx="64" cy="100" r="3.4"/><circle cx="78" cy="100" r="3.4"/><circle cx="92" cy="100" r="3.4"/><circle cx="106" cy="100" r="3.4"/><circle cx="120" cy="100" r="3.4"/><circle cx="134" cy="100" r="3.4"/><circle cx="22" cy="114" r="3.4"/><circle cx="36" cy="114" r="3.4"/><circle cx="50" cy="114" r="3.4"/><circle cx="64" cy="114" r="3.4"/><circle cx="78" cy="114" r="3.4"/><circle cx="92" cy="114" r="3.4"/><circle cx="106" cy="114" r="3.4"/><circle cx="120" cy="114" r="3.4"/><circle cx="134" cy="114" r="3.4"/><circle cx="22" cy="128" r="3.4"/><circle cx="36" cy="128" r="3.4"/><circle cx="50" cy="128" r="3.4"/><circle cx="64" cy="128" r="3.4"/><circle cx="78" cy="128" r="3.4"/><circle cx="92" cy="128" r="3.4"/><circle cx="106" cy="128" r="3.4"/><circle cx="120" cy="128" r="3.4"/><circle cx="134" cy="128" r="3.4"/><circle cx="22" cy="142" r="3.4"/><circle cx="36" cy="142" r="3.4"/><circle cx="50" cy="142" r="3.4"/><circle cx="64" cy="142" r="3.4"/><circle cx="78" cy="142" r="3.4"/><circle cx="92" cy="142" r="3.4"/><circle cx="106" cy="142" r="3.4"/><circle cx="120" cy="142" r="3.4"/><circle cx="134" cy="142" r="3.4"/><circle cx="22" cy="156" r="3.4"/><circle cx="36" cy="156" r="3.4"/><circle cx="50" cy="156" r="3.4"/><circle cx="64" cy="156" r="3.4"/><circle cx="78" cy="156" r="3.4"/><circle cx="92" cy="156" r="3.4"/><circle cx="106" cy="156" r="3.4"/><circle cx="120" cy="156" r="3.4"/><circle cx="134" cy="156" r="3.4"/><circle cx="22" cy="170" r="3.4"/><circle cx="36" cy="170" r="3.4"/><circle cx="50" cy="170" r="3.4"/><circle cx="64" cy="170" r="3.4"/><circle cx="78" cy="170" r="3.4"/><circle cx="92" cy="170" r="3.4"/><circle cx="106" cy="170" r="3.4"/><circle cx="120" cy="170" r="3.4"/><circle cx="134" cy="170" r="3.4"/><circle cx="22" cy="184" r="3.4"/><circle cx="36" cy="184" r="3.4"/><circle cx="50" cy="184" r="3.4"/><circle cx="64" cy="184" r="3.4"/><circle cx="78" cy="184" r="3.4"/><circle cx="92" cy="184" r="3.4"/><circle cx="106" cy="184" r="3.4"/><circle cx="120" cy="184" r="3.4"/><circle cx="134" cy="184" r="3.4"/><circle cx="22" cy="198" r="3.4"/><circle cx="36" cy="198" r="3.4"/><circle cx="50" cy="198" r="3.4"/><circle cx="64" cy="198" r="3.4"/><circle cx="78" cy="198" r="3.4"/><circle cx="92" cy="198" r="3.4"/><circle cx="106" cy="198" r="3.4"/><circle cx="120" cy="198" r="3.4"/><circle cx="134" cy="198" r="3.4"/><circle cx="22" cy="212" r="3.4"/><circle cx="36" cy="212" r="3.4"/><circle cx="50" cy="212" r="3.4"/><circle cx="64" cy="212" r="3.4"/><circle cx="78" cy="212" r="3.4"/><circle cx="92" cy="212" r="3.4"/><circle cx="106" cy="212" r="3.4"/><circle cx="120" cy="212" r="3.4"/><circle cx="134" cy="212" r="3.4"/></g><text x="78" y="246" class="ms">riders</text><path class="flow bad" data-on="2" d="M144,58 C240,58 300,84 410,84"/><path class="flow bad" data-on="2" d="M144,82 C240,82 300,84 410,84"/><path class="flow bad" data-on="2" d="M144,106 C240,106 300,84 410,84"/><path class="flow bad" data-on="2" d="M144,130 C240,130 300,84 410,84"/><path class="flow bad" data-on="2" d="M144,154 C240,154 300,184 410,184"/><path class="flow bad" data-on="2" d="M144,178 C240,178 300,184 410,184"/><path class="flow bad" data-on="2" d="M144,202 C240,202 300,184 410,184"/><path class="flow good" data-on="3 4" d="M144,58 C176,58 182,130 212,130"/><path class="flow good" data-on="3 4" d="M144,82 C176,82 182,130 212,130"/><path class="flow good" data-on="3 4" d="M144,106 C176,106 182,130 212,130"/><path class="flow good" data-on="3 4" d="M144,130 C176,130 182,130 212,130"/><path class="flow good" data-on="3 4" d="M144,154 C176,154 182,130 212,130"/><path class="flow good" data-on="3 4" d="M144,178 C176,178 182,130 212,130"/><path class="flow good" data-on="3 4" d="M144,202 C176,202 182,130 212,130"/><path class="flow thin" data-on="3 4" d="M338,122 C360,122 370,84 410,84"/><path class="flow thin" data-on="3" d="M338,138 C360,138 370,184 410,184"/><g class="cache" data-on="3 4"><rect x="212" y="98" width="126" height="64" rx="8"/><text x="275" y="126">cache</text><text x="275" y="144" class="tiny">hands out copies</text></g><g class="srv"><rect x="412" y="56" width="112" height="56" rx="8"/><text x="468" y="79">server A</text><text x="468" y="97" class="ms">running</text></g><g class="srv dies"><rect x="412" y="156" width="112" height="56" rx="8"/><text x="468" y="179">server B</text><text x="468" y="197" class="ms" data-on="2 3">running</text><text x="468" y="197" class="ms" data-on="4">no power</text></g><text x="275" y="40" class="big" data-on="2">60,000 / s</text><text x="200" y="72" class="mid" data-on="3">60,000 / s</text><text x="200" y="72" class="mid" data-on="4">20,000 / s</text><text x="366" y="72" class="mid" data-on="3">51 / s</text><text x="270" y="282" class="foot" data-on="2">every request lands on the servers</text><text x="270" y="282" class="foot" data-on="3">1 request in 1,176 reaches a server</text><text x="270" y="282" class="foot win" data-on="4">1,200,000 asked, 0 failed</text></svg><svg class="w-tall g-bus" viewBox="0 0 320 332" role="img" aria-label="A crowd of riders sends 60,000 requests a second to a cache, which passes 51 a second to two servers. In a second test one server loses power, and none of 1,200,000 requests fails." data-on="2 3 4"><g class="crowd"><circle cx="48" cy="14" r="3.4"/><circle cx="62" cy="14" r="3.4"/><circle cx="76" cy="14" r="3.4"/><circle cx="90" cy="14" r="3.4"/><circle cx="104" cy="14" r="3.4"/><circle cx="118" cy="14" r="3.4"/><circle cx="132" cy="14" r="3.4"/><circle cx="146" cy="14" r="3.4"/><circle cx="160" cy="14" r="3.4"/><circle cx="174" cy="14" r="3.4"/><circle cx="188" cy="14" r="3.4"/><circle cx="202" cy="14" r="3.4"/><circle cx="216" cy="14" r="3.4"/><circle cx="230" cy="14" r="3.4"/><circle cx="244" cy="14" r="3.4"/><circle cx="258" cy="14" r="3.4"/><circle cx="272" cy="14" r="3.4"/><circle cx="48" cy="28" r="3.4"/><circle cx="62" cy="28" r="3.4"/><circle cx="76" cy="28" r="3.4"/><circle cx="90" cy="28" r="3.4"/><circle cx="104" cy="28" r="3.4"/><circle cx="118" cy="28" r="3.4"/><circle cx="132" cy="28" r="3.4"/><circle cx="146" cy="28" r="3.4"/><circle cx="160" cy="28" r="3.4"/><circle cx="174" cy="28" r="3.4"/><circle cx="188" cy="28" r="3.4"/><circle cx="202" cy="28" r="3.4"/><circle cx="216" cy="28" r="3.4"/><circle cx="230" cy="28" r="3.4"/><circle cx="244" cy="28" r="3.4"/><circle cx="258" cy="28" r="3.4"/><circle cx="272" cy="28" r="3.4"/><circle cx="48" cy="42" r="3.4"/><circle cx="62" cy="42" r="3.4"/><circle cx="76" cy="42" r="3.4"/><circle cx="90" cy="42" r="3.4"/><circle cx="104" cy="42" r="3.4"/><circle cx="118" cy="42" r="3.4"/><circle cx="132" cy="42" r="3.4"/><circle cx="146" cy="42" r="3.4"/><circle cx="160" cy="42" r="3.4"/><circle cx="174" cy="42" r="3.4"/><circle cx="188" cy="42" r="3.4"/><circle cx="202" cy="42" r="3.4"/><circle cx="216" cy="42" r="3.4"/><circle cx="230" cy="42" r="3.4"/><circle cx="244" cy="42" r="3.4"/><circle cx="258" cy="42" r="3.4"/><circle cx="272" cy="42" r="3.4"/><circle cx="48" cy="56" r="3.4"/><circle cx="62" cy="56" r="3.4"/><circle cx="76" cy="56" r="3.4"/><circle cx="90" cy="56" r="3.4"/><circle cx="104" cy="56" r="3.4"/><circle cx="118" cy="56" r="3.4"/><circle cx="132" cy="56" r="3.4"/><circle cx="146" cy="56" r="3.4"/><circle cx="160" cy="56" r="3.4"/><circle cx="174" cy="56" r="3.4"/><circle cx="188" cy="56" r="3.4"/><circle cx="202" cy="56" r="3.4"/><circle cx="216" cy="56" r="3.4"/><circle cx="230" cy="56" r="3.4"/><circle cx="244" cy="56" r="3.4"/><circle cx="258" cy="56" r="3.4"/><circle cx="272" cy="56" r="3.4"/></g><path class="flow bad" data-on="2" d="M58,66 C58,150 84,150 84,232"/><path class="flow bad" data-on="2" d="M92,66 C92,150 84,150 84,232"/><path class="flow bad" data-on="2" d="M126,66 C126,150 84,150 84,232"/><path class="flow bad" data-on="2" d="M160,66 C160,150 84,150 84,232"/><path class="flow bad" data-on="2" d="M194,66 C194,150 236,150 236,232"/><path class="flow bad" data-on="2" d="M228,66 C228,150 236,150 236,232"/><path class="flow bad" data-on="2" d="M262,66 C262,150 236,150 236,232"/><path class="flow good" data-on="3 4" d="M58,66 C58,96 160,90 160,116"/><path class="flow good" data-on="3 4" d="M92,66 C92,96 160,90 160,116"/><path class="flow good" data-on="3 4" d="M126,66 C126,96 160,90 160,116"/><path class="flow good" data-on="3 4" d="M160,66 C160,96 160,90 160,116"/><path class="flow good" data-on="3 4" d="M194,66 C194,96 160,90 160,116"/><path class="flow good" data-on="3 4" d="M228,66 C228,96 160,90 160,116"/><path class="flow good" data-on="3 4" d="M262,66 C262,96 160,90 160,116"/><path class="flow thin" data-on="3 4" d="M150,176 C150,206 84,204 84,232"/><path class="flow thin" data-on="3" d="M170,176 C170,206 236,204 236,232"/><g class="cache" data-on="3 4"><rect x="96" y="116" width="128" height="60" rx="8"/><text x="160" y="142">cache</text><text x="160" y="160" class="tiny">hands out copies</text></g><g class="srv"><rect x="28" y="234" width="112" height="54" rx="8"/><text x="84" y="257">server A</text><text x="84" y="275" class="ms">running</text></g><g class="srv dies"><rect x="180" y="234" width="112" height="54" rx="8"/><text x="236" y="257">server B</text><text x="236" y="275" class="ms" data-on="2 3">running</text><text x="236" y="275" class="ms" data-on="4">no power</text></g><text x="160" y="168" class="big" data-on="2">60,000 / s</text><text x="268" y="104" class="mid" data-on="3">60,000 / s</text><text x="268" y="104" class="mid" data-on="4">20,000 / s</text><text x="262" y="206" class="mid" data-on="3">51 / s</text><text x="160" y="320" class="foot" data-on="2">every request lands on the servers</text><text x="160" y="320" class="foot" data-on="3">1 request in 1,176 reaches a server</text><text x="160" y="320" class="foot win" data-on="4">1,200,000 asked, 0 failed</text></svg></div><ol class="w-steps"><li class=on><button type="button"><span class="n">1</span>Answer</button><p>When to leave, and the odds of being on time. When it can’t promise, it says so.</p></li><li><button type="button"><span class="n">2</span>Rush hour</button><p>At five o’clock a whole city can ask at once. The load test sent 60,000 requests a second.</p></li><li><button type="button"><span class="n">3</span>One copy</button><p>Bus times are the same for everyone, so each answer is worked out once and copied. 51 requests a second reach the servers.</p></li><li><button type="button"><span class="n">4</span>Power cut</button><p>In a second test, one of two simulated servers lost power. None of 1,200,000 requests failed.</p></li></ol></figure><!-- /walk -->
   </article>
-
-  <article class="proj" id="traceiq">
-    <figure class="pic" aria-labelledby="tq-cap">
-      <!-- incident --><div class="incident"><p class="inc-say"><b>stock-db became slow and none of its dependencies explain it.</b><span>2 minutes after the alert</span></p><svg class="inc inc-wide" viewBox="0 0 540 262" role="img" aria-label="Nine services and the calls between them. stock-db is marked as the cause: its response time went from 7 to 164 milliseconds. price-cache, reviews, recommendations and gateway call it, directly or through each other, and are marked as affected. media, fraud, cart and session-cache are normal."><defs><marker id="tip-wide" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker><marker id="tip-wide-hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="hot" d="M0 0L8 4L0 8z"/></marker></defs><path class="e hot" marker-end="url(#tip-wide-hot)" d="M116,120 L138,120"/><path class="e hot" marker-end="url(#tip-wide-hot)" d="M70,142 C90,192 220,194 298,184"/><path class="e hot" marker-end="url(#tip-wide-hot)" d="M262,98 C282,84 284,70 298,68"/><path class="e hot" marker-end="url(#tip-wide-hot)" d="M262,142 C280,160 284,172 298,174"/><path class="e hot" marker-end="url(#tip-wide-hot)" d="M272,120 L426,120"/><path class="e hot" marker-end="url(#tip-wide-hot)" d="M412,70 C446,74 464,84 470,96"/><path class="e hot" marker-end="url(#tip-wide-hot)" d="M412,174 C446,170 464,158 470,144"/><path class="e" marker-end="url(#tip-wide)" d="M222,98 C238,40 280,16 312,16"/><path class="e" marker-end="url(#tip-wide)" d="M228,142 C246,218 356,212 396,229"/><path class="e" marker-end="url(#tip-wide)" d="M300,192 C262,206 216,204 207,228"/><path class="e" marker-end="url(#tip-wide)" d="M248,244 L272,244"/><path class="e" marker-end="url(#tip-wide)" d="M358,244 L376,244"/><path class="e" marker-end="url(#tip-wide)" d="M462,230 C484,208 488,176 486,144"/><g class="hurt" transform="translate(4 98)"><rect width="112" height="44" rx="8"/><text x="56" y="19">gateway</text><text class="ms" x="56" y="35">126 → 461 ms</text></g><g class="hurt" transform="translate(140 98)"><rect width="132" height="44" rx="8"/><text x="66" y="19">recommendations</text><text class="ms" x="66" y="35">96 → 362 ms</text></g><g class="hurt" transform="translate(300 44)"><rect width="112" height="44" rx="8"/><text x="56" y="19">price-cache</text><text class="ms" x="56" y="35">affected</text></g><g class="hurt" transform="translate(300 156)"><rect width="112" height="44" rx="8"/><text x="56" y="19">reviews</text><text class="ms" x="56" y="35">affected</text></g><g class="cause" transform="translate(428 98)"><rect width="108" height="44" rx="8"/><text x="54" y="19">stock-db</text><text class="ms" x="54" y="35">7 → 164 ms</text></g><g class="calm" transform="translate(314 2)"><rect width="84" height="28" rx="8"/><text x="42" y="18">media</text></g><g class="calm" transform="translate(164 230)"><rect width="84" height="28" rx="8"/><text x="42" y="18">fraud</text></g><g class="calm" transform="translate(274 230)"><rect width="84" height="28" rx="8"/><text x="42" y="18">cart</text></g><g class="calm" transform="translate(378 230)"><rect width="108" height="28" rx="8"/><text x="54" y="18">session-cache</text></g></svg><svg class="inc inc-tall" viewBox="0 0 320 300" role="img" aria-label="Nine services and the calls between them. stock-db is marked as the cause: its response time went from 7 to 164 milliseconds. price-cache, reviews, recommendations and gateway call it, directly or through each other, and are marked as affected. media, fraud, cart and session-cache are normal."><defs><marker id="tip-tall" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker><marker id="tip-tall-hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="hot" d="M0 0L8 4L0 8z"/></marker></defs><path class="e hot" marker-end="url(#tip-tall-hot)" d="M160,46 L160,70"/><path class="e hot" marker-end="url(#tip-tall-hot)" d="M220,30 C280,50 276,120 262,146"/><path class="e hot" marker-end="url(#tip-tall-hot)" d="M110,116 C90,126 78,136 72,146"/><path class="e hot" marker-end="url(#tip-tall-hot)" d="M212,116 C226,126 234,136 240,146"/><path class="e hot" marker-end="url(#tip-tall-hot)" d="M160,116 L160,222"/><path class="e hot" marker-end="url(#tip-tall-hot)" d="M80,192 C90,216 100,230 98,238"/><path class="e hot" marker-end="url(#tip-tall-hot)" d="M240,192 C232,216 224,230 222,238"/><g class="hurt" transform="translate(100 2)"><rect width="120" height="44" rx="8"/><text x="60" y="19">gateway</text><text class="ms" x="60" y="35">126 → 461 ms</text></g><g class="hurt" transform="translate(90 72)"><rect width="140" height="44" rx="8"/><text x="70" y="19">recommendations</text><text class="ms" x="70" y="35">96 → 362 ms</text></g><g class="hurt" transform="translate(6 148)"><rect width="120" height="44" rx="8"/><text x="60" y="19">price-cache</text><text class="ms" x="60" y="35">affected</text></g><g class="hurt" transform="translate(194 148)"><rect width="120" height="44" rx="8"/><text x="60" y="19">reviews</text><text class="ms" x="60" y="35">affected</text></g><g class="cause" transform="translate(100 224)"><rect width="120" height="44" rx="8"/><text x="60" y="19">stock-db</text><text class="ms" x="60" y="35">7 → 164 ms</text></g><text class="note" x="160" y="294">4 normal services not shown</text></svg></div><!-- /incident -->
-      <figcaption id="tq-cap">TraceIQ’s answer for one simulated incident</figcaption>
-    </figure>
-    <p class="tag">Distributed systems and applied AI</p>
-    <h3>TraceIQ</h3>
-    <p>When one service fails, everything that depends on it raises an alarm. TraceIQ names the service that caused the outage and shows the evidence.</p>
-    <ul class="nums">
-      <li><b>94%</b><span>right on the first guess, over 887 recorded failures. A published method scores 36%.</span></li>
-      <li><b>0 of 23,648</b><span>requests failed while the cluster scaled itself up.</span></li>
-    </ul>
-    <p class="go"><a class="more" href="https://saadz-khan.github.io/TraceIQ/">Try the live demo</a> <a class="more" href="work/traceiq/">Case study</a></p>
-    <details class="deep">
-      <summary>How it works</summary>
-      <dl class="glance">
-        <dt>Diagnosis</dt><dd>Compares each service with its own recent past, removes trouble that a dependency explains, and ranks what is left. This is arithmetic, so the same data always gives the same answer.</dd>
-        <dt>AI</dt><dd>Questions are answered from runbooks and past incidents. Each claim must quote its source and pass a second model’s check.</dd>
-        <dt>Reliability</dt><dd>Seven services with a crash-safe queue in PostgreSQL, tested by killing pods under load.</dd>
-        <dt>Limits</dt><dd>Most test failures were injected on purpose. It has not run in a real company outage.</dd>
-        <dt>Stack</dt><dd>Python, FastAPI, PostgreSQL, Kubernetes, .NET, Terraform, OpenTelemetry</dd>
+  <article class="feat" id="extraction">
+    <div class="blurb">
+      <p class="tag"><span class="chip prod">in production</span> Innobridge</p>
+      <h3>Reading mortgage documents</h3>
+      <dl class="psr">
+        <dt>Problem</dt><dd>On every deal, staff retyped about 20 values from bank PDFs into a form. The request was for a better typing form.</dd>
+        <dt>Solution</dt><dd>Watching people work showed that the typing was the problem. The service that replaced it reads the documents, fills in the form and shows the page behind every value.</dd>
+        <dt>Result</dt><dd><b>8 banks</b> supported in production. <b>3.1×</b> faster after profiling, with identical values.</dd>
       </dl>
-    </details>
+      
+      <p class="go"><a class="more" href="engineering/#extraction">Engineering detail</a> <a class="more" href="engineering/#try-extract">Try the idea</a></p>
+    </div>
+    <!-- walk:extraction --><figure class="walk" data-walk data-rest="3"><div class="w-stage" data-step="3"><svg class="w-wide g-extract" viewBox="0 0 540 300" role="img" aria-label="A bank document on the left and a form on the right. Three values are tied to the line they came from. The fourth is not in the documents and is marked for a person. Reading 17 real packages fell from 95.0 to 30.6 seconds, and memory for one file from 301 to 83 megabytes."><g data-on="1 2 3"><rect x="12" y="12" width="190" height="276" rx="8" class="page"/><text x="24" y="36" class="ms l">bank PDF</text><rect class="wl" x="24" y="53" width="102.92" height="6" rx="3"/><rect class="wl" x="24" y="69" width="149.4" height="6" rx="3"/><rect class="wl from" x="24" y="85" width="122.84" height="6" rx="3"/><rect class="wl" x="24" y="101" width="66.4" height="6" rx="3"/><rect class="wl" x="24" y="117" width="139.44" height="6" rx="3"/><rect class="wl" x="24" y="133" width="116.2" height="6" rx="3"/><rect class="wl from" x="24" y="149" width="83" height="6" rx="3"/><rect class="wl" x="24" y="165" width="146.08" height="6" rx="3"/><rect class="wl" x="24" y="181" width="99.6" height="6" rx="3"/><rect class="wl" x="24" y="197" width="132.8" height="6" rx="3"/><rect class="wl from" x="24" y="213" width="109.56" height="6" rx="3"/><rect class="wl" x="24" y="229" width="149.4" height="6" rx="3"/><rect class="wl" x="24" y="245" width="76.36" height="6" rx="3"/><rect class="wl" x="24" y="261" width="129.48" height="6" rx="3"/><path class="thread" data-on="2 3" d="M151.84,88 C225.92,88 225.92,37 297,37"/><g class="field ok"><rect x="300" y="12" width="228" height="50" rx="8"/><text x="312" y="32" class="ms l">Principal</text><text x="312" y="51" class="l faint" data-on="1">typed by hand</text><text x="312" y="51" class="l val" data-on="2 3">$412,500.00</text></g><path class="thread" data-on="2 3" d="M112,152 C206,152 206,112.333 297,112.333"/><g class="field ok"><rect x="300" y="87.3333" width="228" height="50" rx="8"/><text x="312" y="107.333" class="ms l">Interest rate</text><text x="312" y="126.333" class="l faint" data-on="1">typed by hand</text><text x="312" y="126.333" class="l val" data-on="2 3">4.79%</text></g><path class="thread" data-on="2 3" d="M138.56,216 C219.28,216 219.28,187.667 297,187.667"/><g class="field ok"><rect x="300" y="162.667" width="228" height="50" rx="8"/><text x="312" y="182.667" class="ms l">First payment</text><text x="312" y="201.667" class="l faint" data-on="1">typed by hand</text><text x="312" y="201.667" class="l val" data-on="2 3">2027-02-01</text></g><g class="field gap"><rect x="300" y="238" width="228" height="50" rx="8"/><text x="312" y="258" class="ms l">Adjustment date</text><text x="312" y="277" class="l faint" data-on="1">typed by hand</text><text x="312" y="277" class="l faint" data-on="2">searching</text><text x="312" y="277" class="l val" data-on="3">not in the file</text></g></g><g data-on="4"><text x="12" y="34" class="ms l">17 real document packages</text><text x="12" y="69" class="l">Before</text><rect class="bar-old" x="76" y="50" width="378" height="28" rx="4"/><text x="528" y="69" class="r val">95.0 s</text><text x="12" y="109" class="l">After</text><rect class="bar-new" x="76" y="90" width="121.716" height="28" rx="4"/><text x="528" y="109" class="r val">30.6 s</text><text x="12" y="168" class="ms l">Memory for one file</text><text x="12" y="203" class="l">Before</text><rect class="bar-old" x="76" y="184" width="378" height="28" rx="4"/><text x="528" y="203" class="r val">301 MB</text><text x="12" y="243" class="l">After</text><rect class="bar-new" x="76" y="224" width="104.328" height="28" rx="4"/><text x="528" y="243" class="r val">83 MB</text></g></svg><svg class="w-tall g-extract" viewBox="0 0 320 332" role="img" aria-label="A bank document on the left and a form on the right. Three values are tied to the line they came from. The fourth is not in the documents and is marked for a person. Reading 17 real packages fell from 95.0 to 30.6 seconds, and memory for one file from 301 to 83 megabytes."><g data-on="1 2 3"><rect x="12" y="12" width="112" height="308" rx="8" class="page"/><text x="24" y="36" class="ms l">bank PDF</text><rect class="wl" x="24" y="53" width="54.56" height="6" rx="3"/><rect class="wl" x="24" y="71.4615" width="79.2" height="6" rx="3"/><rect class="wl from" x="24" y="89.9231" width="65.12" height="6" rx="3"/><rect class="wl" x="24" y="108.385" width="35.2" height="6" rx="3"/><rect class="wl" x="24" y="126.846" width="73.92" height="6" rx="3"/><rect class="wl" x="24" y="145.308" width="61.6" height="6" rx="3"/><rect class="wl from" x="24" y="163.769" width="44" height="6" rx="3"/><rect class="wl" x="24" y="182.231" width="77.44" height="6" rx="3"/><rect class="wl" x="24" y="200.692" width="52.8" height="6" rx="3"/><rect class="wl" x="24" y="219.154" width="70.4" height="6" rx="3"/><rect class="wl from" x="24" y="237.615" width="58.08" height="6" rx="3"/><rect class="wl" x="24" y="256.077" width="79.2" height="6" rx="3"/><rect class="wl" x="24" y="274.538" width="40.48" height="6" rx="3"/><rect class="wl" x="24" y="293" width="68.64" height="6" rx="3"/><path class="thread" data-on="2 3" d="M94.12,92.9231 C122.06,92.9231 122.06,37 147,37"/><g class="field ok"><rect x="150" y="12" width="158" height="50" rx="8"/><text x="162" y="32" class="ms l">Principal</text><text x="162" y="51" class="l faint" data-on="1">typed by hand</text><text x="162" y="51" class="l val" data-on="2 3">$412,500.00</text></g><path class="thread" data-on="2 3" d="M73,166.769 C111.5,166.769 111.5,123 147,123"/><g class="field ok"><rect x="150" y="98" width="158" height="50" rx="8"/><text x="162" y="118" class="ms l">Interest rate</text><text x="162" y="137" class="l faint" data-on="1">typed by hand</text><text x="162" y="137" class="l val" data-on="2 3">4.79%</text></g><path class="thread" data-on="2 3" d="M87.08,240.615 C118.54,240.615 118.54,209 147,209"/><g class="field ok"><rect x="150" y="184" width="158" height="50" rx="8"/><text x="162" y="204" class="ms l">First payment</text><text x="162" y="223" class="l faint" data-on="1">typed by hand</text><text x="162" y="223" class="l val" data-on="2 3">2027-02-01</text></g><g class="field gap"><rect x="150" y="270" width="158" height="50" rx="8"/><text x="162" y="290" class="ms l">Adjustment date</text><text x="162" y="309" class="l faint" data-on="1">typed by hand</text><text x="162" y="309" class="l faint" data-on="2">searching</text><text x="162" y="309" class="l val" data-on="3">not in the file</text></g></g><g data-on="4"><text x="12" y="34" class="ms l">17 real document packages</text><text x="12" y="69" class="l">Before</text><rect class="bar-old" x="68" y="50" width="166" height="28" rx="4"/><text x="308" y="69" class="r val">95.0 s</text><text x="12" y="109" class="l">After</text><rect class="bar-new" x="68" y="90" width="53.452" height="28" rx="4"/><text x="308" y="109" class="r val">30.6 s</text><text x="12" y="184" class="ms l">Memory for one file</text><text x="12" y="219" class="l">Before</text><rect class="bar-old" x="68" y="200" width="166" height="28" rx="4"/><text x="308" y="219" class="r val">301 MB</text><text x="12" y="259" class="l">After</text><rect class="bar-new" x="68" y="240" width="45.816" height="28" rx="4"/><text x="308" y="259" class="r val">83 MB</text></g></svg></div><ol class="w-steps"><li><button type="button"><span class="n">1</span>By hand</button><p>Staff typed about 20 values per deal from bank PDFs into a land-title form.</p></li><li><button type="button"><span class="n">2</span>Find it</button><p>The service reads the documents and ties each value to the line it came from. The values here are made up.</p></li><li class=on><button type="button"><span class="n">3</span>Or say so</button><p>A value that no document supports stays empty and is marked for a person.</p></li><li><button type="button"><span class="n">4</span>Faster</button><p>Profiling found work that was done more than once. Without it, the same values arrive 3.1 times faster.</p></li></ol></figure><!-- /walk -->
   </article>
-
-  <article class="proj" id="will-i-make-my-bus">
-    <figure class="pic" aria-labelledby="bus-cap">
-      <div class="phones">
-        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/bus-leave-by-dark.webp"><img src="assets/img/bus-leave-by-light.webp" width="560" height="1054" alt="The app in green: leave by 10:22 am, 19 in 20 chance you’re there by 11:17 am."></picture>
-        <picture><source media="(prefers-color-scheme: dark)" srcset="assets/img/bus-not-certain-dark.webp"><img src="assets/img/bus-not-certain-light.webp" width="560" height="1054" alt="The same trip with an earlier deadline, in yellow: not certain, 15 in 20 chance you’re there by 11:00 am."></picture>
-      </div>
-      <figcaption id="bus-cap">One trip with two deadlines, on live Calgary data</figcaption>
-    </figure>
-    <p class="tag">Backend at scale</p>
-    <h3>Will I make my bus?</h3>
-    <p>Live bus times are often wrong. This phone page tells Calgary riders when to leave and how likely they are to be on time.</p>
-    <ul class="nums">
-      <li><b>60,000</b><span>requests a second in load tests. Only 51 reach the servers.</span></li>
-      <li><b>97.5%</b><span>of 112,980 rides on time when the app was 95% sure.</span></li>
-    </ul>
-    <p class="go"><a class="more" href="work/will-i-make-my-bus/">Case study</a> <a class="more" href="https://github.com/saadz-khan/will-i-make-my-bus">Code</a></p>
-    <details class="deep">
-      <summary>How it works</summary>
-      <dl class="glance">
-        <dt>Design</dt><dd>Bus times are the same for everyone, so a cache serves copies and the phone works out the personal part.</dd>
-        <dt>Failure tests</dt><dd>One simulated server lost power in the middle of a load test: 1,200,000 requests, none failed.</dd>
-        <dt>Trade-off</dt><dd>A warning counts as saved only when two servers have it, so saving pauses for about 10 seconds after one dies.</dd>
-        <dt>Limits</dt><dd>Accuracy comes from one day, a holiday. A ten-weekday test starts on 4 January 2027. The app is not hosted.</dd>
-        <dt>Stack</dt><dd>TypeScript, React, Node.js, Python, PostgreSQL, Kubernetes, Prometheus</dd>
+  <article class="feat" id="traceiq">
+    <div class="blurb">
+      <p class="tag"><span class="chip pub">live demo</span> Own project</p>
+      <h3>TraceIQ</h3>
+      <dl class="psr">
+        <dt>Problem</dt><dd>When one service fails, everything that depends on it raises an alarm. Restarting the wrong one costs time.</dd>
+        <dt>Solution</dt><dd>TraceIQ compares every service with its own normal, removes the trouble a dependency explains, and shows the evidence for what is left.</dd>
+        <dt>Result</dt><dd>Right on the first guess for <b>94%</b> of 887 recorded failures, against 36% for a published method. <b>None</b> of 8,078 requests failed while 25 pods were killed.</dd>
       </dl>
-    </details>
+      <p class="limit">Tested on recorded failures, not yet in a company’s own outage.</p>
+      <p class="go"><a class="more" href="https://saadz-khan.github.io/TraceIQ/">Replay a famous outage</a> <a class="more" href="work/traceiq/">Case study</a></p>
+    </div>
+    <!-- walk:traceiq --><figure class="walk" data-walk data-rest="4"><div class="w-stage" data-step="4"><svg class="w-wide g-trace" viewBox="0 0 540 300" role="img" aria-label="Nine services and the calls between them. Five raise an alarm. Four are explained by a slow dependency. stock-db, whose response time went from 7 to 164 milliseconds, is left as the cause."><defs><marker id="wt-wide" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker><marker id="wt-wide-hot" class="hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><g transform="translate(0 14)"><path class="e hot" marker-end="url(#wt-wide-hot)" d="M116,120 L138,120"/><path class="e hot" marker-end="url(#wt-wide-hot)" d="M70,142 C90,192 220,194 298,184"/><path class="e hot" marker-end="url(#wt-wide-hot)" d="M262,98 C282,84 284,70 298,68"/><path class="e hot" marker-end="url(#wt-wide-hot)" d="M262,142 C280,160 284,172 298,174"/><path class="e hot" marker-end="url(#wt-wide-hot)" d="M272,120 L426,120"/><path class="e hot" marker-end="url(#wt-wide-hot)" d="M412,70 C446,74 464,84 470,96"/><path class="e hot" marker-end="url(#wt-wide-hot)" d="M412,174 C446,170 464,158 470,144"/><path class="e" marker-end="url(#wt-wide)" d="M222,98 C238,40 280,16 312,16"/><path class="e" marker-end="url(#wt-wide)" d="M228,142 C246,218 356,212 396,229"/><path class="e" marker-end="url(#wt-wide)" d="M300,192 C262,206 216,204 207,228"/><path class="e" marker-end="url(#wt-wide)" d="M248,244 L272,244"/><path class="e" marker-end="url(#wt-wide)" d="M358,244 L376,244"/><path class="e" marker-end="url(#wt-wide)" d="M462,230 C484,208 488,176 486,144"/><g class="hurt" transform="translate(4 98)"><rect x="0" y="0" width="112" height="44" rx="8"/><text x="56" y="19">gateway</text><text x="56" y="35" class="ms" data-on="1">alarm</text><text x="56" y="35" class="ms" data-on="2">126 → 461 ms</text><text x="56" y="35" class="ms" data-on="3 4">explained</text></g><g class="hurt" transform="translate(140 98)"><rect x="0" y="0" width="132" height="44" rx="8"/><text x="66" y="19">recommendations</text><text x="66" y="35" class="ms" data-on="1">alarm</text><text x="66" y="35" class="ms" data-on="2">96 → 362 ms</text><text x="66" y="35" class="ms" data-on="3 4">explained</text></g><g class="hurt" transform="translate(300 44)"><rect x="0" y="0" width="112" height="44" rx="8"/><text x="56" y="19">price-cache</text><text x="56" y="35" class="ms" data-on="1">alarm</text><text x="56" y="35" class="ms" data-on="2">slower</text><text x="56" y="35" class="ms" data-on="3 4">explained</text></g><g class="hurt" transform="translate(300 156)"><rect x="0" y="0" width="112" height="44" rx="8"/><text x="56" y="19">reviews</text><text x="56" y="35" class="ms" data-on="1">alarm</text><text x="56" y="35" class="ms" data-on="2">slower</text><text x="56" y="35" class="ms" data-on="3 4">explained</text></g><g class="root" transform="translate(428 98)"><rect x="0" y="0" width="108" height="44" rx="8"/><text x="54" y="19">stock-db</text><text x="54" y="35" class="ms" data-on="1">alarm</text><text x="54" y="35" class="ms" data-on="2 4">7 → 164 ms</text><text x="54" y="35" class="ms" data-on="3">not explained</text></g><g class="calm" transform="translate(314 2)"><rect x="0" y="0" width="84" height="28" rx="8"/><text x="42" y="18">media</text></g><g class="calm" transform="translate(164 230)"><rect x="0" y="0" width="84" height="28" rx="8"/><text x="42" y="18">fraud</text></g><g class="calm" transform="translate(274 230)"><rect x="0" y="0" width="84" height="28" rx="8"/><text x="42" y="18">cart</text></g><g class="calm" transform="translate(378 230)"><rect x="0" y="0" width="108" height="28" rx="8"/><text x="54" y="18">session-cache</text></g></g></svg><svg class="w-tall g-trace" viewBox="0 0 320 332" role="img" aria-label="Nine services and the calls between them. Five raise an alarm. Four are explained by a slow dependency. stock-db, whose response time went from 7 to 164 milliseconds, is left as the cause."><defs><marker id="wt-tall" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z"/></marker><marker id="wt-tall-hot" class="hot" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z"/></marker></defs><g transform="translate(0 14)"><path class="e hot" marker-end="url(#wt-tall-hot)" d="M160,46 L160,70"/><path class="e hot" marker-end="url(#wt-tall-hot)" d="M220,30 C280,50 276,120 262,146"/><path class="e hot" marker-end="url(#wt-tall-hot)" d="M110,116 C90,126 78,136 72,146"/><path class="e hot" marker-end="url(#wt-tall-hot)" d="M212,116 C226,126 234,136 240,146"/><path class="e hot" marker-end="url(#wt-tall-hot)" d="M160,116 L160,222"/><path class="e hot" marker-end="url(#wt-tall-hot)" d="M80,192 C90,216 100,230 98,238"/><path class="e hot" marker-end="url(#wt-tall-hot)" d="M240,192 C232,216 224,230 222,238"/><g class="hurt" transform="translate(100 2)"><rect x="0" y="0" width="120" height="44" rx="8"/><text x="60" y="19">gateway</text><text x="60" y="35" class="ms" data-on="1">alarm</text><text x="60" y="35" class="ms" data-on="2">126 → 461 ms</text><text x="60" y="35" class="ms" data-on="3 4">explained</text></g><g class="hurt" transform="translate(90 72)"><rect x="0" y="0" width="140" height="44" rx="8"/><text x="70" y="19">recommendations</text><text x="70" y="35" class="ms" data-on="1">alarm</text><text x="70" y="35" class="ms" data-on="2">96 → 362 ms</text><text x="70" y="35" class="ms" data-on="3 4">explained</text></g><g class="hurt" transform="translate(6 148)"><rect x="0" y="0" width="120" height="44" rx="8"/><text x="60" y="19">price-cache</text><text x="60" y="35" class="ms" data-on="1">alarm</text><text x="60" y="35" class="ms" data-on="2">slower</text><text x="60" y="35" class="ms" data-on="3 4">explained</text></g><g class="hurt" transform="translate(194 148)"><rect x="0" y="0" width="120" height="44" rx="8"/><text x="60" y="19">reviews</text><text x="60" y="35" class="ms" data-on="1">alarm</text><text x="60" y="35" class="ms" data-on="2">slower</text><text x="60" y="35" class="ms" data-on="3 4">explained</text></g><g class="root" transform="translate(100 224)"><rect x="0" y="0" width="120" height="44" rx="8"/><text x="60" y="19">stock-db</text><text x="60" y="35" class="ms" data-on="1">alarm</text><text x="60" y="35" class="ms" data-on="2 4">7 → 164 ms</text><text x="60" y="35" class="ms" data-on="3">not explained</text></g><text x="160" y="296" class="ms">4 normal services not shown</text></g></svg></div><ol class="w-steps"><li><button type="button"><span class="n">1</span>Alarms</button><p>A database slows down. Everything that waits on it raises an alarm too.</p></li><li><button type="button"><span class="n">2</span>Compare</button><p>Each service is measured against its own recent past.</p></li><li><button type="button"><span class="n">3</span>Explain</button><p>Trouble that comes from a slow dependency is taken off a service’s score.</p></li><li class=on><button type="button"><span class="n">4</span>Name it</button><p>One service is left that nothing else explains. TraceIQ gave this answer two minutes after a simulated incident began to alert.</p></li></ol></figure><!-- /walk -->
   </article>
+</section>
 
-  <article class="proj" id="editor">
-    <figure class="pic" aria-labelledby="ed-cap">
-      <div class="ed-still" role="img" aria-label="A letter in an editor. The closing date was changed from June 1 to June 8, 2027. The old date is crossed out and the new one is marked in both places it appears.">
-        <div class="ed-top" aria-hidden="true"><b>B</b><i>I</i><u>U</u><span class="on">Show changes</span></div>
-        <div class="ed-sheet" aria-hidden="true">
-          <p>Dear <span class="ed-link">Maya Example</span>,</p>
-          <p>Your purchase closes on <del>June 1, 2027</del> <ins>June 8, 2027</ins>. Please bring <span class="ed-link">$4,125.00</span> to our office two days before.</p>
-          <p>If anything changes before <del>June 1, 2027</del> <ins>June 8, 2027</ins>, we will call you.</p>
-        </div>
-      </div>
-      <figcaption id="ed-cap">Rebuilt for this site with a made-up letter</figcaption>
-    </figure>
-    <p class="tag">Full-stack product work</p>
-    <h3>Legal document editor</h3>
-    <p>Innobridge’s product could generate a legal letter but not change one. This editor let staff edit, compare, comment on and save a letter without leaving the app.</p>
-    <ul class="nums">
-      <li><b>Released</b><span>to the product in March 2026, until letters moved to another document system.</span></li>
-      <li><b>Main author</b><span>of the editor, with about 90% of its interface code.</span></li>
-    </ul>
-    <p class="go"><a class="more" href="engineering/#try-editor">Try a small version</a></p>
-    <details class="deep">
-      <summary>What it did</summary>
-      <dl class="glance">
-        <dt>Editing</dt><dd>Text styles, lists, tables, colour and alignment, with names, dates and amounts inserted from the case file.</dd>
-        <dt>Review</dt><dd>A marked-up view of every change, and comments beside the text.</dd>
-        <dt>Safety</dt><dd>Document content is cleaned before it is shown or saved.</dd>
-        <dt>Stack</dt><dd>React, TypeScript and Laravel, on the open-source TipTap toolkit</dd>
-      </dl>
-    </details>
-  </article>
-  </div>
+<section id="more" aria-labelledby="h-more">
+  <h2 id="h-more">More work</h2>
+  <ul class="tiles">
+    <li class="tile" id="sql-attacks">
+      <div class="tile-pic" ><div class="bars"><div class="bar leak" style="--v:0.833"><span class="l">Read-only login</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>5 of 6</b></span></div><div class="bar leak" style="--v:0.667"><span class="l">+ SQL filter</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>4 of 6</b></span></div><div class="bar leak" style="--v:0.333"><span class="l">+ table permissions</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>2 of 6</b></span></div><div class="bar leak" style="--v:0.167"><span class="l">+ row rules</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>1 of 6</b></span></div><div class="bar best" style="--v:0"><span class="l">Checked form</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>0 of 6</b></span></div></div></div>
+      <p class="tag"><span class="chip pub">open source</span></p>
+      <h3><a href="notes/read-only-is-not-a-safety-plan/">Six attacks on an AI’s database access</a></h3>
+      <p>A read-only login is the usual safety plan. It let five of six hostile queries through. Having the model fill in a checked form let none through.</p>
+    </li>
+    <li class="tile" id="llm-evaluation">
+      <div class="tile-pic" id="icse"><div class="slope" aria-hidden="true" data-series='[{"m":"DeepSeek R1","a":100,"b":70},{"m":"Claude 3.7 Sonnet","a":98.8,"b":50},{"m":"GPT-4o","a":100,"b":47},{"m":"Llama 3.2","a":97.5,"b":34}]'></div><p class="sr">Solved, well-known against new: DeepSeek R1 100% and 70%, Claude 3.7 Sonnet 98.8% and 50%, GPT-4o 100% and 47%, Llama 3.2 97.5% and 34%.</p></div>
+      <p class="tag"><span class="chip pub">ICSE-SEET 2026</span></p>
+      <h3><a href="work/beyond-answer-engines/">Language models on new coding problems</a></h3>
+      <p>First-author paper. Four models solved nearly all well-known problems, and 34–70% of problems published after their training.</p>
+    </li>
+    <li class="tile" id="thesis">
+      <div class="tile-pic" id="room"><canvas class="cloud" role="img" aria-label="Illustration: a room scanned as points, separated into a table, a chair and a cabinet; the chair then moves on its own."></canvas><p class="cap">Illustration, not results</p></div>
+      <p class="tag"><span class="chip review">under review</span></p>
+      <h3><a href="research/#thesis">Scanned rooms with movable objects</a></h3>
+      <p>MSc thesis. Turns a scan of a room into separate objects that can each be moved, without a graphics card. Drag to turn it.</p>
+    </li>
+    <li class="tile" id="template-induction">
+      <div class="tile-pic" ><div class="cells" role="img" aria-label="74 squares, one per unseen document: 62 exact, 12 not."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i></div><p class="cap"><span class="k yes"></span>exact <span class="k no"></span>not exact</p></div>
+      <p class="tag"><span class="chip pilot">pilot</span></p>
+      <h3><a href="engineering/#template-induction">Templates from finished letters</a></h3>
+      <p>An AI drafts a legal template from a few finished letters, and asks a person what the letters can’t show. 62 of 74 unseen documents came out exact.</p>
+    </li>
+    <li class="tile" id="solar">
+      <div class="tile-pic" ><div class="photos"><img src="assets/img/weather-node.jpg" width="760" height="570" loading="lazy" alt="The weather node: an Arduino Uno on perfboard with a light sensor, a radio module and an antenna."><img src="assets/img/load-node.jpg" width="760" height="570" loading="lazy" alt="The load-shedding node, switched on: relays and current sensors wired to an Arduino Uno and a Wi-Fi board."></div></div>
+      <p class="tag"><span class="chip pub">Frontiers 2024</span></p>
+      <h3><a href="work/solar-forecasting/">Solar forecasting, from sensors to dashboard</a></h3>
+      <p>Radio sensor nodes on a 2 kW solar array, a forecast retrained every Monday without a server, and a live dashboard. Team of three.</p>
+    </li>
+    <li class="tile" id="workbook">
+      <div class="tile-pic" ><div class="book" aria-hidden="true"><p><b>Topic</b> lookups <b>Job</b> analyst <b>Level</b> beginner</p><table><tr><td></td><td>A</td><td>B</td><td>C</td></tr><tr><td>1</td><th>Item</th><th>Region</th><th>Sales</th></tr><tr><td>2</td><td>Desk</td><td>West</td><td>1,240</td></tr><tr><td>3</td><td>Lamp</td><td>East</td><td>385</td></tr><tr><td>4</td><td>Chair</td><td>West</td><td class="q">=XLOOKUP(</td></tr></table></div><p class="cap">Drawing, with made-up rows</p></div>
+      <p class="tag"><span class="chip upcoming">contract</span></p>
+      <h3><a href="engineering/#excel-with-grant">Workbook generator API</a></h3>
+      <p>A FastAPI service for an Excel trainer. It writes a practice workbook for a topic, a job and a level, and returns a download.</p>
+    </li>
+  </ul>
+  <p class="go"><a class="more" href="engineering/">All engineering</a> <a class="more" href="research/">All research</a></p>
+</section>
+
+<section id="solved" aria-labelledby="h-solved">
+  <h2 id="h-solved">Problems solved</h2>
+  <ol class="solved">
+    <li><a class="src" href="work/will-i-make-my-bus/#the-bug-every-check-missed">Will I make my bus?</a><div><b>What went wrong</b>Every check was green, but in the evening the app missed buses that were running.</div><div><b>The cause</b>After six, the city dates tonight’s buses tomorrow. The code believed the date.</div><div><b>The fix</b>The date is repaired, and an alarm now counts missing buses instead of only checking that data arrives.</div></li>
+    <li><a class="src" href="research/#leak-audit">Template pilot</a><div><b>What went wrong</b>The best version of an AI pilot scored 69 of 74.</div><div><b>The cause</b>Part of its prompt had been written with the answers in view.</div><div><b>The fix</b>That score was thrown out and 62 reported. An automated leak check was added.</div></li>
+    <li><a class="src" href="work/traceiq/#keeping-it-running">TraceIQ</a><div><b>What went wrong</b>During a new release, 13 of 224 requests failed.</div><div><b>The cause</b>Copies were shutting down while traffic was still being sent to them.</div><div><b>The fix</b>Each copy now waits before it stops. In the same test, 0 of 230 failed.</div></li>
+    <li><a class="src" href="engineering/#performance">Document reader</a><div><b>What went wrong</b>17 document packages took 95 seconds to read.</div><div><b>The cause</b>Profiling showed most of the time going to work already done once.</div><div><b>The fix</b>30.6 seconds, after checking every value against the old version. A faster design was left out because it needed too much memory.</div></li>
+  </ol>
+</section>
+
+<section id="try" aria-labelledby="h-try">
+  <h2 id="h-try">Live demos</h2>
+  <ul class="tries">
+    <li><a href="engineering/#try-plan"><b>Be the language model</b><span>Try to get SQL past the checks.</span></a></li>
+    <li><a href="engineering/#try-extract"><b>Edit an invoice</b><span>See which values lose their source.</span></a></li>
+    <li><a href="work/will-i-make-my-bus/#the-time-on-the-sign-is-a-guess"><b>Catch a bus</b><span>Move the deadline and watch the odds.</span></a></li>
+    <li><a href="engineering/#try-links"><b>Guess a private link</b><span>Share it, expire it, flood it.</span></a></li>
+    <li><a href="engineering/#try-grade"><b>Fool a grader</b><span>Pass one check and fail the other.</span></a></li>
+    <li><a href="engineering/#try-editor"><b>Edit a legal letter</b><span>Change a date and see every change marked.</span></a></li>
+  </ul>
 </section>
 
 <section id="experience" aria-labelledby="h-xp">
@@ -298,37 +264,6 @@
       <ul class="pts"><li>Vision, language, forecasting and automation projects, each scoped, built and handed over independently.</li></ul>
     </details>
   </div>
-</section>
-
-<section id="more" aria-labelledby="h-more">
-  <h2 id="h-more">More work</h2>
-  <div class="rows brief">
-    <details class="row">
-      <summary><span class="when">In production</span><span class="what"><b>Analytics in plain English</b><span class="d">Staff ask a question and get a chart</span></span></summary>
-      <p>The model only proposes what to look up. Ordinary code decides what may run, and refuses anything else. <a href="engineering/#analytics">Detail</a></p>
-    </details>
-    <details class="row">
-      <summary><span class="when">Pilot</span><span class="what"><b>Templates from finished letters</b><span class="d">62 of 74 unseen documents reproduced exactly</span></span></summary>
-      <p>Drafts a legal template from a few finished letters, asks a person what the letters cannot show, and tests the result. <a href="engineering/#template-induction">Detail</a></p>
-    </details>
-    <details class="row">
-      <summary><span class="when">ICSE-SEET 2026</span><span class="what"><b>Language models on new coding problems</b><span class="d">First-author paper</span></span></summary>
-      <p>Four models solved at least 97.5% of well-known problems and 34–70% of problems published after their training. <a href="work/beyond-answer-engines/">Case study</a></p>
-    </details>
-    <details class="row">
-      <summary><span class="when">Open source</span><span class="what"><b>Six attacks on an AI’s database access</b><span class="d">Five designs compared, with code and tests</span></span></summary>
-      <p>A read-only login let five of six attacks through. Having the model fill in a checked form let none through. <a href="notes/read-only-is-not-a-safety-plan/">Guide</a></p>
-    </details>
-    <details class="row">
-      <summary><span class="when">Frontiers 2024</span><span class="what"><b>Solar forecasting, from sensors to dashboard</b><span class="d">First-author paper, team of three</span></span></summary>
-      <p>A 2 kW solar array with sensor nodes, a model retrained every week without a server, and a live dashboard. <a href="work/solar-forecasting/">Case study</a></p>
-    </details>
-    <details class="row">
-      <summary><span class="when">MSc thesis</span><span class="what"><b>Scanned rooms with movable objects</b><span class="d">3D vision, under review</span></span></summary>
-      <p>Turns a scan of a room into separate objects that can each be moved. The paper is under double-blind review, so details follow after the decision.</p>
-    </details>
-  </div>
-  <p class="go"><a class="more" href="engineering/">All engineering</a> <a class="more" href="research/">All research</a></p>
 </section>
 
 <div class="two">

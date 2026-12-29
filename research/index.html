@@ -49,8 +49,8 @@
 </script>
 <link rel="preload" href="../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20">
-<script src="../assets/nav.js?v=5" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=21">
+<script src="../assets/nav.js?v=6" defer></script>
 <script src="../assets/motion.js?v=10" defer></script>
 <script type="module" src="../labs/ui.js?v=5"></script>
 </head>
@@ -62,10 +62,10 @@
   <ul class="menu">
     <li class="dd"><a class="dd-link" href="../engineering/">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
-        <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../work/traceiq/"><b>TraceIQ</b><span>case study · live demo</span></a>
         <a href="../work/will-i-make-my-bus/"><b>Will I make my bus?</b><span>case study · open source</span></a>
-        <a href="../engineering/#editor"><b>Legal document editor</b><span>released · small version to try</span></a>
+        <a href="../work/traceiq/"><b>TraceIQ</b><span>case study · live demo</span></a>
+        <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
+        <a href="../engineering/#demos"><b>Live demos</b><span>five small ones to try</span></a>
         <a class="all" href="../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../research/" aria-current="page">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -112,11 +112,27 @@
     <div class="side"><span class="chip pub">published</span><span class="when">ICSE-SEET 2026</span></div>
     <div>
       <h3>LLM coding scores on problems newer than the model</h3>
-      <p>First author. We tested GPT-4o, Claude 3.7 Sonnet, Llama 3.2 and DeepSeek R1 on 80 well-known interview problems and on 100 contest problems released after each model’s training cutoff. They solved at least 97.5% of the first set and 34–70% of the second, while their explanations stayed just as fluent.</p>
+      <p>First-author paper that tested GPT-4o, Claude 3.7 Sonnet, Llama 3.2 and DeepSeek R1 on 80 well-known interview problems and on 100 contest problems released after each model’s training cutoff. The models solved at least 97.5% of the first set and 34–70% of the second, while their explanations stayed just as fluent.</p>
       <p>The design measures the size of the gap, not its cause. Familiarity is the likeliest reason, but the newer problems may also be harder, and the case study says so.</p>
       <p class="meta"><span><a href="https://doi.org/10.1145/3786580.3786972">paper</a></span><span><a href="https://doi.org/10.5281/zenodo.17229516">replication package</a></span><span><a href="https://github.com/saadz-khan/llms-dsa-edu">code and data</a></span></p>
       <p class="go"><a class="more" href="../work/beyond-answer-engines/">Case study: method, results, limits</a></p>
     </div>
+    <figure class="demo" id="icse" aria-labelledby="icse-cap">
+      <div class="slope" aria-hidden="true" data-series='[{"m":"DeepSeek R1","a":100,"b":70},{"m":"Claude 3.7 Sonnet","a":98.8,"b":50},{"m":"GPT-4o","a":100,"b":47},{"m":"Llama 3.2","a":97.5,"b":34}]'></div>
+      <details class="data">
+        <summary>Data table</summary>
+        <table>
+          <thead><tr><th>Model</th><th>Well-known (80)</th><th>After cutoff (100)</th></tr></thead>
+          <tbody>
+            <tr><td>DeepSeek R1</td><td>100%</td><td>70%</td></tr>
+            <tr><td>Claude 3.7 Sonnet</td><td>98.8%</td><td>50%</td></tr>
+            <tr><td>GPT-4o</td><td>100%</td><td>47%</td></tr>
+            <tr><td>Llama 3.2</td><td>97.5%</td><td>34%</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <figcaption id="icse-cap"><span>Share of problems solved, per model: well-known interview problems against problems released after each model’s training cutoff.</span><button class="replay" type="button">Replay</button></figcaption>
+    </figure>
     <figure class="demo wide" data-lab="interval" id="try-interval" aria-labelledby="try-interval-cap">
       <div class="lab-body">
         <table class="tbl"><caption class="sr">Problems solved after each model’s training cutoff, out of 100, with 95% Wilson intervals</caption>
@@ -132,10 +148,12 @@
     <div class="side"><span class="chip pilot">pilot</span><span class="when">Innobridge</span></div>
     <div>
       <h3>Catching an evaluation that read the answer key</h3>
-      <p>The same question in industry. In a pilot where an LLM learns document templates, my best configuration reproduced 69 of 74 documents it had never seen. Part of its prompt had been written with the answers in view, so I discarded it, reported 62 of 74, and added an automated leak audit.</p>
+      <p>The same question in industry. In a pilot where an LLM learns document templates, the best setup reproduced 69 of 74 documents. Part of its prompt had been written with the answers in view, so that score was thrown out, 62 of 74 was reported, and an automated leak check was added.</p>
       <p>Later, a check passed 15 of 15 while none of 16 finished documents was right, because it tested the values and not the page. Grading now looks at the finished document.</p>
       <p class="go"><a class="more" href="../engineering/#template-induction">The pilot, and the numbers</a></p>
     </div>
+    <div class="after pairfig"><figure class="demo void" aria-labelledby="leak-a"><div><div class="cells " role="img" aria-label="74 squares: 69 exact, 5 not."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i></div></div><figcaption id="leak-a"><span><s>69 of 74</s> Thrown out. Part of the prompt was written with the answers in view.</span></figcaption></figure>
+    <figure class="demo" aria-labelledby="leak-b"><div><div class="cells " role="img" aria-label="74 squares: 62 exact, 12 not."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i></div></div><figcaption id="leak-b"><span><b>62 of 74</b> Reported. None of these documents had been seen.</span></figcaption></figure></div>
   </article>
 </section>
 
@@ -146,19 +164,30 @@
     <div class="side"><span class="chip review">under review</span><span class="when">MSc thesis</span></div>
     <div>
       <h3>Object-aware 3D scenes from RGB-D video</h3>
-      <p>My thesis reconstructs a room from an RGB-D scan as separate objects that can each be moved on their own, and does it on CPU alone. The paper is under double-blind review, so its title, method and results will go up here after the decision.</p>
+      <p>The thesis reconstructs a room from an RGB-D scan as separate objects that can each be moved on their own, and does it on CPU alone. The paper is under double-blind review, so its title, method and results will go up here after the decision.</p>
       <p class="meta"><span>Python</span><span>PyTorch</span><span>SAM / Grounded-SAM</span></p>
     </div>
+    <figure class="demo" id="room" aria-labelledby="room-cap">
+      <canvas class="cloud" role="img" aria-label="Illustration: a room scanned as points, separated into a table, a chair and a cabinet; the chair then moves on its own."></canvas>
+      <figcaption id="room-cap"><span><em>Illustration, not results.</em> A room as points, split into objects; the chair then moves on its own. Drag to turn it.</span><button class="replay" type="button">Replay</button></figcaption>
+    </figure>
   </article>
 
   <article class="entry" id="qlstm">
     <div class="side"><span class="chip pub">published</span><span class="when">Frontiers in Physics 2024</span></div>
     <div>
       <h3>Quantum vs classical LSTM for solar forecasting</h3>
-      <p>First author, from my final-year project at NUST. We compared a classical LSTM with one whose gates are simulated quantum circuits, on public solar data. The case study covers what the comparison can and can’t support, including the 86 minutes that each simulated quantum epoch took.</p>
+      <p>First-author paper from the final-year project at NUST. It compares a classical LSTM with one whose gates are simulated quantum circuits, on public solar data. The case study covers what the comparison can and can’t support, including the 86 minutes that each simulated quantum epoch took.</p>
       <p class="meta"><span><a href="https://doi.org/10.3389/fphy.2024.1439180">paper</a></span><span><a href="https://github.com/saadz-khan/compea">project code</a></span></p>
       <p class="go"><a class="more" href="../work/solar-forecasting/">Case study: what the result shows, and what it doesn’t</a></p>
     </div>
+    <figure class="demo timerace" aria-labelledby="qrace-cap">
+  <ol class="race named">
+    <li><span class="l">LSTM, all 7 epochs</span><span class="t" aria-hidden="true"><i style="--v:1;--dur:2.87s"></i></span><span class="n" data-s="2.87">2.9 s</span></li>
+    <li><span class="l">QLSTM, its 1 epoch</span><span class="t" aria-hidden="true"><i style="--v:.0019;--dur:10s"></i></span><span class="n unfinished" data-epoch="5172" data-watch="10">0.19%</span></li>
+  </ol>
+  <figcaption id="qrace-cap"><span>Training to each model’s best epoch, at real speed for ten seconds. The simulated QLSTM would need another 86 minutes.</span><button class="replay" type="button">Replay</button></figcaption>
+</figure>
   </article>
 
   <article class="entry" id="federated">
@@ -168,6 +197,7 @@
       <p>A Mitacs Globalink research internship: federated averaging over 10 simulated clients in TensorFlow, and CNN inference on encrypted MNIST images with TenSEAL, adapted from its tutorial. Accuracy was 97.5% encrypted against 97.8% in plaintext.</p>
       <p class="meta"><span><a href="https://github.com/saadz-khan/federated-learning">notebooks</a></span></p>
     </div>
+    <figure class="demo" aria-labelledby="enc-cap"><div class="bars"><div class="bar " style="--v:0.978"><span class="l">Plain images</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>97.8%</b></span></div><div class="bar best" style="--v:0.975"><span class="l">Encrypted images</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>97.5%</b></span></div></div><figcaption id="enc-cap"><span>Handwritten digits read correctly. In the second row the model never sees the image itself.</span></figcaption></figure>
   </article>
 
   <article class="entry" id="nlp">

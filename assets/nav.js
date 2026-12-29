@@ -81,6 +81,28 @@
   boxes.forEach(b => seen.observe(b));
 })();
 
+/* Tabs: several demos, one at a time. Without this script they are listed one after another. */
+document.querySelectorAll('[data-tabs]').forEach(box => {
+  const list = box.querySelector('.tablist'), tabs = [...list.children], panels = tabs.map(t => document.getElementById(t.dataset.panel));
+  const pick = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+  };
+  list.hidden = false; list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Live demos');
+  tabs.forEach((t, i) => {
+    t.setAttribute('role', 'tab'); t.id = `t-${t.dataset.panel}`; t.setAttribute('aria-controls', t.dataset.panel);
+    panels[i].setAttribute('role', 'tabpanel'); panels[i].setAttribute('aria-labelledby', t.id);
+    t.addEventListener('click', () => pick(i));
+    panels[i].addEventListener('pick', () => pick(i));
+  });
+  list.addEventListener('keydown', e => {
+    const at = tabs.indexOf(document.activeElement), n = tabs.length;
+    const to = { ArrowRight: (at + 1) % n, ArrowLeft: (at + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+    if (to !== undefined) { e.preventDefault(); pick(to, true); }
+  });
+  pick(0);
+});
+
 /* Expanders: a link to something inside a closed <details>, or to an entry that has one, opens it. Printing opens them all. */
 (() => {
   const reveal = moved => {
@@ -88,6 +110,7 @@
     if (!to) return;
     const own = to.matches('.entry, .proj') ? to.querySelector('details.deep') : null;
     let closed = own && !own.open ? own : null;
+    const panel = to.closest('.panel'); if (panel && panel.hidden) { panel.dispatchEvent(new CustomEvent('pick', { bubbles: true })); closed = panel; }
     const root = document.documentElement;
     root.classList.add('jump');   // open at full height at once, or the scroll lands short
     if (closed) closed.open = true;

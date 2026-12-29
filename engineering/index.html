@@ -24,8 +24,8 @@
 </script>
 <link rel="preload" href="../assets/fonts/source-serif-4-roman.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=20">
-<script src="../assets/nav.js?v=5" defer></script>
+<link rel="stylesheet" href="../assets/site.css?v=21">
+<script src="../assets/nav.js?v=6" defer></script>
 <script src="../assets/motion.js?v=10" defer></script>
 <script type="module" src="../labs/ui.js?v=5"></script>
 </head>
@@ -37,10 +37,10 @@
   <ul class="menu">
     <li class="dd"><a class="dd-link" href="../engineering/" aria-current="page">Engineering</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-engineering" aria-label="Engineering pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="dd-panel" id="dd-engineering">
-        <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
-        <a href="../work/traceiq/"><b>TraceIQ</b><span>case study · live demo</span></a>
         <a href="../work/will-i-make-my-bus/"><b>Will I make my bus?</b><span>case study · open source</span></a>
-        <a href="../engineering/#editor"><b>Legal document editor</b><span>released · small version to try</span></a>
+        <a href="../work/traceiq/"><b>TraceIQ</b><span>case study · live demo</span></a>
+        <a href="../engineering/#extraction"><b>Mortgage-document extraction</b><span>in production · 8 banks</span></a>
+        <a href="../engineering/#demos"><b>Live demos</b><span>five small ones to try</span></a>
         <a class="all" href="../engineering/">All engineering</a>
       </div></li>
     <li class="dd"><a class="dd-link" href="../research/">Research</a><button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-research" aria-label="Research pages"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -69,7 +69,7 @@
 <header>
   <p class="eyebrow">engineering</p>
   <h1>Engineering</h1>
-  <p class="lede">Production systems, own projects and contract work. Each entry gives the problem and the result; open it for the design, the tests and the limits.</p>
+  <p class="lede">Production systems, own projects and contract work, grouped by the kind of problem. Each has a picture to look at, and the design, tests and limits one click away.</p>
   <p class="sub">Employers’ code is private, so those entries stay with problems and results.</p>
   <div class="actions">
     <a class="btn" href="../resume/Saad_Zafar_Khan_Resume.pdf">Résumé<span class="fmt">PDF</span></a>
@@ -79,51 +79,66 @@
 </header>
 
 <main id="main">
-<section aria-labelledby="h-systems">
-  <h2 id="h-systems">Main systems</h2>
-  <article class="entry" id="extraction">
-    <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
+<nav class="jump-to" aria-label="On this page"><a href="#scale">Backend and scale</a><a href="#checked-ai">AI that can be checked</a><a href="#demos">Live demos</a><a href="#customers">Working with customers</a><a href="#contracts">Contracts and earlier work</a><a href="#open-source">Open source</a></nav>
+
+<section id="scale" aria-labelledby="h-scale">
+  <h2 id="h-scale">Backend and scale</h2>
+  <article class="entry" id="bus">
+    <div class="side"><span class="chip pub">open source</span><span class="when">own project, 2026</span></div>
     <div>
-      <h3>Mortgage-document extraction</h3>
-      <p>Law firm staff retyped about 20 values per deal from bank PDFs into a land-title form. This service reads the documents, fills in the form and shows the page behind each value. A value that no document supports stays blank for a person.</p>
+      <h3>Will I make my bus?</h3>
+      <p>Calgary’s live bus times are predictions, and often wrong. This phone page tells riders when to leave and how likely they are to be on time. The service behind it is sized for a whole city asking at five o’clock.</p>
       <ul class="nums">
-        <li><b>8 banks</b><span>supported, each with its own document layouts</span></li>
-        <li><b>3.1×</b><span>faster after profiling, with identical values on 17 real packages</span></li>
+        <li><b>60,000</b><span>requests a second in load tests, of which 51 reach the servers</span></li>
+        <li><b>97.5%</b><span>of 112,980 rides on time when the app was 95% sure</span></li>
       </ul>
-      <p class="go"><a class="more" href="#try-extract">Try the idea on a made-up invoice</a></p>
+      <p class="go"><a class="more" href="../work/will-i-make-my-bus/">Case study</a> <a class="more" href="https://github.com/saadz-khan/will-i-make-my-bus">Code</a></p>
       <details class="deep">
         <summary>Engineering detail</summary>
         <dl class="glance">
-          <dt>Origin</dt><dd>The request was for a better typing form. Watching conveyancers work showed that the typing itself was the problem, so the proposal became a service that removes it.</dd>
-          <dt>Role</dt><dd>The service end to end, its API and the review screen where staff check each value.</dd>
-          <dt>Design choice</dt><dd>The same documents always give the same answer, and an empty field is shown as empty instead of guessed.</dd>
-          <dt>Testing</dt><dd>Main author of about 250 automated tests.</dd>
-          <dt>Stack</dt><dd>Python, Docker, Laravel, React</dd>
+          <dt>Scope</dt><dd>Data collector, API, phone page, warnings, and the load and failure tests.</dd>
+          <dt>Design choice</dt><dd>Every answer is worked out once and a cache hands out copies. The phone works out the personal part, so the server never learns the address or the deadline.</dd>
+          <dt>Failure tests</dt><dd>One simulated server lost power mid-test: 1,200,000 of 1,200,000 requests were answered. In an hour with 22 induced failures, none of 18,316 saved warnings was lost.</dd>
+          <dt>Scaling</dt><dd>Under overload, Kubernetes went from two copies to six within 25 seconds.</dd>
+          <dt>Trade-off</dt><dd>A warning counts as saved only when two servers have it. When one dies, saving pauses for about 10 seconds.</dd>
+          <dt>Limits</dt><dd>Accuracy comes from one day, a holiday. The servers were simulated on one laptop, and the app is not hosted.</dd>
+          <dt>Stack</dt><dd>TypeScript, React, Node.js, Python, PostgreSQL, nginx, Docker, Kubernetes, Prometheus, Grafana</dd>
         </dl>
-        <h4 class="sub-h" id="performance">Making it three times faster</h4>
-        <p>Profiling showed that most of the time went to work done more than once. After each change, every value from 17 real packages was compared with the previous version’s.</p>
-        <figure class="demo timerace" aria-labelledby="race-cap">
-        <ol class="race" style="--max:11.1">
-          <li><span class="l">After</span><span class="t" aria-hidden="true"><i style="--v:.2703;--dur:3s"></i></span><span class="n" data-s="3.0">3.0 s</span></li>
-          <li><span class="l">Before</span><span class="t" aria-hidden="true"><i style="--v:1;--dur:11.1s"></i></span><span class="n" data-s="11.1">11.1 s</span></li>
-        </ol>
-        <figcaption id="race-cap"><span>The slowest of 17 real document packages, at the speed measured on a development machine.</span><button class="replay" type="button">Replay</button></figcaption>
-      </figure>
-        <div class="table-wrap">
-        <table class="tbl measure">
-          <caption class="sr">Measurements before and after</caption>
-          <thead><tr><th scope="col">17 real document packages</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead>
-          <tbody>
-            <tr><td>All of them, on a development machine</td><td class="num">95.0 s</td><td class="num">30.6 s</td></tr>
-            <tr><td>All of them, limited to two CPUs</td><td class="num">92.2 s</td><td class="num">40.8 s</td></tr>
-            <tr><td>The slowest one (above)</td><td class="num">11.1 s</td><td class="num">3.0 s</td></tr>
-            <tr><td>Peak memory reading one file</td><td class="num">301 MB</td><td class="num">83 MB</td></tr>
-          </tbody>
-        </table>
-      </div>
-        <p>One faster design used more memory than the server had, so it was measured and left out.</p>
       </details>
     </div>
+    <figure class="demo sys">
+  <div class="scrollx">
+  <svg class="diagram" viewBox="0 0 780 352" role="img" aria-labelledby="bus-t bus-d">
+    <title id="bus-t">System diagram</title>
+    <desc id="bus-d">Bus times: every 30 seconds a Python collector reads the city feed and writes one answer file in 512 groups. Two API copies serve it from memory to a cache, and phones read copies from the cache. 60,000 requests a second reach the cache and 51 reach the API. Warnings: a phone asks through the API, PostgreSQL saves the request on two servers, a planner decides who to warn and senders wake the phone.</desc>
+    <defs>
+      <marker id="ba" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0,0 L8,4 L0,8 z"/></marker>
+      <marker id="bk" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="head key" d="M0,0 L8,4 L0,8 z"/></marker>
+    </defs>
+    <text class="muted" x="12" y="22">Bus times: the same for everyone, so they are copied</text>
+    <rect class="box" x="12" y="38" width="128" height="78" rx="8"/><text class="title" x="24" y="62">City feed</text><text class="muted" x="24" y="83">late, cut off</text><text class="muted" x="24" y="101">or wrong</text>
+    <path class="edge" d="M140,77 L166,77" marker-end="url(#ba)"/>
+    <rect class="box" x="168" y="38" width="138" height="78" rx="8"/><text class="title" x="180" y="62">Collector</text><text class="muted" x="180" y="83">checks, repairs,</text><text class="muted" x="180" y="101">512 groups</text>
+    <path class="edge" d="M306,77 L332,77" marker-end="url(#ba)"/>
+    <rect class="box" x="334" y="38" width="116" height="78" rx="8"/><text class="title" x="346" y="62">API</text><text class="muted" x="346" y="83">two copies,</text><text class="muted" x="346" y="101">from memory</text>
+    <path class="edge" d="M450,77 L488,77" marker-end="url(#ba)"/><text x="453" y="68">51/s</text>
+    <rect class="box key" x="490" y="38" width="98" height="78" rx="8"/><text class="title" x="502" y="62">Cache</text><text class="muted" x="502" y="83">keeps 10 s</text>
+    <path class="edge key" d="M588,77 L664,77" marker-end="url(#bk)"/><text x="597" y="68">60,000/s</text>
+    <rect class="box key" x="666" y="38" width="102" height="78" rx="8"/><text class="title" x="678" y="62">Phone</text><text class="muted" x="678" y="83">works out</text><text class="muted" x="678" y="101">your trip</text>
+    <line x1="12" x2="768" y1="158" y2="158" stroke="currentColor" stroke-opacity=".15"/>
+    <text class="muted" x="12" y="192">Warnings: one rider each, so they are queued and must not be lost</text>
+    <rect class="box" x="12" y="208" width="128" height="78" rx="8"/><text class="title" x="24" y="232">Phone</text><text class="muted" x="24" y="253">“tell me if</text><text class="muted" x="24" y="271">this changes”</text>
+    <path class="edge" d="M140,247 L166,247" marker-end="url(#ba)"/>
+    <rect class="box key" x="168" y="208" width="196" height="78" rx="8"/><text class="title" x="180" y="232">PostgreSQL</text><text class="muted" x="180" y="253">“saved” only when both</text><text class="muted" x="180" y="271">servers have it</text>
+    <path class="edge" d="M364,247 L390,247" marker-end="url(#ba)"/>
+    <rect class="box" x="392" y="208" width="142" height="78" rx="8"/><text class="title" x="404" y="232">Planner</text><text class="muted" x="404" y="253">who needs to</text><text class="muted" x="404" y="271">know, once</text>
+    <path class="edge" d="M534,247 L560,247" marker-end="url(#ba)"/>
+    <rect class="box" x="562" y="208" width="206" height="78" rx="8"/><text class="title" x="574" y="232">Senders, 2 to 6</text><text class="muted" x="574" y="253">most urgent first; if one</text><text class="muted" x="574" y="271">dies, another takes over</text>
+    <text class="muted" x="12" y="326">Bus times never wait for the database. If it stops, they keep coming.</text>
+  </svg>
+  </div>
+  <figcaption><span>Most of the traffic, in green, never reaches the part that is hard to scale.</span></figcaption>
+</figure>
   </article>
   <article class="entry" id="traceiq">
     <div class="side"><span class="chip pub">live demo</span><span class="when">own project, 2026</span></div>
@@ -160,61 +175,76 @@
         </dl>
       </details>
     </div>
+    <figure class="demo" aria-labelledby="tq-cap"><img class="shot" src="../assets/img/traceiq-screen.webp" width="1616" height="907" loading="lazy" alt="TraceIQ’s answer for an outage. service-control stopped or keeps restarting: a map of seven services with service-control as the likely cause and gateway affected, a 95% match for a crash, and the log lines and counts behind the first suspect."><figcaption id="tq-cap"><span>The live demo, replaying the Google Cloud outage of June 2025. It is a reconstruction: the order of events follows the public report, and the numbers are made up.</span></figcaption></figure>
   </article>
-  <article class="entry" id="bus">
-    <div class="side"><span class="chip pub">open source</span><span class="when">own project, 2026</span></div>
+  <article class="entry" id="extraction">
+    <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
     <div>
-      <h3>Will I make my bus?</h3>
-      <p>Calgary’s live bus times are predictions, and often wrong. This phone page tells riders when to leave and how likely they are to be on time. The service behind it is sized for a whole city asking at five o’clock.</p>
+      <h3>Mortgage-document extraction</h3>
+      <p>Law firm staff retyped about 20 values per deal from bank PDFs into a land-title form. This service reads the documents, fills in the form and shows the page behind each value. A value that no document supports stays blank for a person.</p>
       <ul class="nums">
-        <li><b>60,000</b><span>requests a second in load tests, of which 51 reach the servers</span></li>
-        <li><b>97.5%</b><span>of 112,980 rides on time when the app was 95% sure</span></li>
+        <li><b>8 banks</b><span>supported, each with its own document layouts</span></li>
+        <li><b>3.1×</b><span>faster after profiling, with identical values on 17 real packages</span></li>
       </ul>
-      <p class="go"><a class="more" href="../work/will-i-make-my-bus/">Case study</a> <a class="more" href="https://github.com/saadz-khan/will-i-make-my-bus">Code</a></p>
+      <p class="go"><a class="more" href="#try-extract">Try the idea on a made-up invoice</a></p>
       <details class="deep">
         <summary>Engineering detail</summary>
         <dl class="glance">
-          <dt>Scope</dt><dd>Data collector, API, phone page, warnings, and the load and failure tests.</dd>
-          <dt>Design choice</dt><dd>Every answer is worked out once and a cache hands out copies. The phone works out the personal part, so the server never learns the address or the deadline.</dd>
-          <dt>Failure tests</dt><dd>One simulated server lost power mid-test: 1,200,000 of 1,200,000 requests were answered. In an hour with 22 induced failures, none of 18,316 saved warnings was lost.</dd>
-          <dt>Scaling</dt><dd>Under overload, Kubernetes went from two copies to six within 25 seconds.</dd>
-          <dt>Trade-off</dt><dd>A warning counts as saved only when two servers have it. When one dies, saving pauses for about 10 seconds.</dd>
-          <dt>Limits</dt><dd>Accuracy comes from one day, a holiday. The servers were simulated on one laptop, and the app is not hosted.</dd>
-          <dt>Stack</dt><dd>TypeScript, React, Node.js, Python, PostgreSQL, nginx, Docker, Kubernetes, Prometheus, Grafana</dd>
+          <dt>Origin</dt><dd>The request was for a better typing form. Watching conveyancers work showed that the typing itself was the problem, so the proposal became a service that removes it.</dd>
+          <dt>Role</dt><dd>The service end to end, its API and the review screen where staff check each value.</dd>
+          <dt>Design choice</dt><dd>The same documents always give the same answer, and an empty field is shown as empty instead of guessed.</dd>
+          <dt>Testing</dt><dd>Main author of about 250 automated tests.</dd>
+          <dt>Stack</dt><dd>Python, Docker, Laravel, React</dd>
         </dl>
+        <h4 class="sub-h">Making it three times faster</h4>
+        <p>Profiling showed that most of the time went to work done more than once. After each change, every value from 17 real packages was compared with the previous version’s.</p>
+        
+        
+        <div class="table-wrap">
+        <table class="tbl measure">
+          <caption class="sr">Measurements before and after</caption>
+          <thead><tr><th scope="col">17 real document packages</th><th scope="col" class="num">Before</th><th scope="col" class="num">After</th></tr></thead>
+          <tbody>
+            <tr><td>All of them, on a development machine</td><td class="num">95.0 s</td><td class="num">30.6 s</td></tr>
+            <tr><td>All of them, limited to two CPUs</td><td class="num">92.2 s</td><td class="num">40.8 s</td></tr>
+            <tr><td>The slowest one (raced above)</td><td class="num">11.1 s</td><td class="num">3.0 s</td></tr>
+            <tr><td>Peak memory reading one file</td><td class="num">301 MB</td><td class="num">83 MB</td></tr>
+          </tbody>
+        </table>
+      </div>
+        <p>One faster design used more memory than the server had, so it was measured and left out.</p>
       </details>
     </div>
-  </article>
-  <article class="entry" id="editor">
-    <div class="side"><span class="chip prod">released</span><span class="when">Innobridge, March – April 2026</span></div>
-    <div>
-      <h3>Legal document editor</h3>
-      <p>The product could generate a legal letter and preview it, but not change it. This editor let staff rework a letter, see what had changed, comment on it and save it as a PDF without leaving the app.</p>
-      <ul class="nums">
-        <li><b>In the product</b><span>from the March 2026 release until letters moved to another document system at the end of April</span></li>
-        <li><b>Main author</b><span>with about 90% of the editor’s interface code</span></li>
-      </ul>
-      <details class="deep">
-        <summary>What it did</summary>
-        <dl class="glance">
-          <dt>Editing</dt><dd>Styles, lists, tables, colour and alignment, on documents the product had already generated.</dd>
-          <dt>Case data</dt><dd>Names, dates and amounts can be inserted from the case file instead of typed.</dd>
-          <dt>Review</dt><dd>A marked-up view of every change, and comments beside the text.</dd>
-          <dt>Hard part</dt><dd>Generated legal letters carry complex formatting. The editor had to open one, allow changes and print it without disturbing the layout.</dd>
-          <dt>Safety</dt><dd>Document content is cleaned before it is shown or saved.</dd>
-          <dt>Stack</dt><dd>React, TypeScript and Laravel, on the open-source TipTap toolkit</dd>
-        </dl>
-      </details>
-    </div>
-    <figure class="demo wide" data-lab="editor" id="try-editor" aria-labelledby="try-editor-cap">
-      <div class="lab-body"><p>With JavaScript on, this small editor lets you change a made-up letter, update a date everywhere it appears, and see every change marked.</p></div>
-      <figcaption id="try-editor-cap"><span><span class="try">Try it</span>Change the closing date, then press Show changes. A small version written from scratch for this site, not Innobridge’s code. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/editor.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/editor.test.js">tests</a></span></figcaption>
-    </figure>
+    <figure class="demo timerace" id="performance" aria-labelledby="race-cap">
+        <ol class="race" style="--max:11.1">
+          <li><span class="l">After</span><span class="t" aria-hidden="true"><i style="--v:.2703;--dur:3s"></i></span><span class="n" data-s="3.0">3.0 s</span></li>
+          <li><span class="l">Before</span><span class="t" aria-hidden="true"><i style="--v:1;--dur:11.1s"></i></span><span class="n" data-s="11.1">11.1 s</span></li>
+        </ol>
+        <figcaption id="race-cap"><span>The slowest of 17 real document packages, at the speed measured on a development machine.</span><button class="replay" type="button">Replay</button></figcaption>
+      </figure>
   </article>
 </section>
 
-<section aria-labelledby="h-more">
-  <h2 id="h-more">More systems</h2>
+<section id="checked-ai" aria-labelledby="h-checked-ai">
+  <h2 id="h-checked-ai">AI that can be checked</h2>
+  <article class="entry" id="sql-attacks">
+    <div class="side"><span class="chip pub">open source</span><span class="when">own experiment, 2026</span></div>
+    <div>
+      <h3>Six attacks on an AI’s database access</h3>
+      <p>Teams often give a language model a read-only login and call it safe. Six hostile queries against five designs show what each layer stops. The read-only login let five through; having the model fill in a checked form let none through.</p>
+      <p class="go"><a class="more" href="../notes/read-only-is-not-a-safety-plan/">Guide</a></p>
+      <details class="deep">
+        <summary>Engineering detail</summary>
+        <dl class="glance">
+          <dt>Testing</dt><dd>8 tests pin the numbers in the table, and 20,000 random requests never broke a safety rule.</dd>
+          <dt>Trade-off</dt><dd>The safest design only answers the kinds of question planned for.</dd>
+          <dt>Limits</dt><dd>The attacks were written for this experiment and ran on SQLite, so row-level rules are imitated.</dd>
+          <dt>Code</dt><dd><a href="https://github.com/saadz-khan/saadz-khan.github.io/tree/main/labs/sql-attacks">labs/sql-attacks</a>, standard-library Python</dd>
+        </dl>
+      </details>
+    </div>
+    <figure class="demo" aria-labelledby="sql-cap"><div class="bars"><div class="bar leak" style="--v:0.833"><span class="l">Read-only login</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>5</b> of 6</span></div><div class="bar leak" style="--v:0.667"><span class="l">…with a SQL filter</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>4</b> of 6</span></div><div class="bar leak" style="--v:0.333"><span class="l">…with table permissions</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>2</b> of 6</span></div><div class="bar leak" style="--v:0.167"><span class="l">…and row-level rules</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>1</b> of 6</span></div><div class="bar best" style="--v:0"><span class="l">Model fills in a form</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>0</b> of 6</span></div></div><figcaption id="sql-cap"><span>Hostile queries that got through each design. Shorter is safer.</span></figcaption></figure>
+  </article>
   <article class="entry" id="analytics">
     <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
     <div>
@@ -242,6 +272,10 @@
         </dl>
       </details>
     </div>
+    <figure class="demo" aria-labelledby="ask-cap"><div class="ask">
+      <div><p class="q">How many deals closed each month this year?</p><svg viewBox="0 0 300 120" role="img" aria-label="A bar chart, one bar per month"><g><rect x="8" y="74" width="16" height="38" rx="2"/><rect x="32" y="68" width="16" height="44" rx="2"/><rect x="56" y="50" width="16" height="62" rx="2"/><rect x="80" y="54" width="16" height="58" rx="2"/><rect x="104" y="32" width="16" height="80" rx="2"/><rect x="128" y="20" width="16" height="92" rx="2"/><rect x="152" y="26" width="16" height="86" rx="2"/><rect x="176" y="38" width="16" height="74" rx="2"/><rect x="200" y="30" width="16" height="82" rx="2"/><rect x="224" y="42" width="16" height="70" rx="2"/><rect x="248" y="60" width="16" height="52" rx="2"/><rect x="272" y="72" width="16" height="40" rx="2"/></g></svg></div>
+      <div class="no"><p class="q">Show me every client’s phone number.</p><p class="a"><b>That isn’t something this can look up.</b> Saved reports are offered instead.</p></div>
+    </div><figcaption id="ask-cap"><span>What a person sees. Drawn for this page, with made-up numbers.</span></figcaption></figure>
   </article>
   <article class="entry" id="template-induction">
     <div class="side"><span class="chip pilot">pilot</span><span class="when">Innobridge</span></div>
@@ -250,13 +284,7 @@
       <p>Every letter the product prints comes from a template. The first set, for British Columbia, took the team about two years by hand. This pilot drafts a template from a few finished letters, asks a person what the letters cannot show, and tests the result. It reproduced 62 of 74 unseen documents exactly.</p>
       <details class="deep">
         <summary>Engineering detail</summary>
-        <figure class="demo span" aria-labelledby="span-cap">
-        <div class="bars">
-          <div class="bar" style="--v:1"><span class="l">By hand, as a team</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>~2 years</b></span></div>
-          <div class="bar best est" style="--v:.029"><span class="l">With the pilot (est.)</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>~3 weeks</b></span></div>
-        </div>
-        <figcaption id="span-cap"><span>Calendar time for a full set of templates. Three weeks is an estimate: the pilot covered single letter types, and it reuses parts built during those two years.</span></figcaption>
-      </figure><dl class="glance">
+        <dl class="glance">
           <dt>Role</dt><dd>Sole developer of the pilot: engine, API, staff screens and evaluation. It builds on the team’s template format and renderer.</dd>
           <dt>Design choice</dt><dd>The model drafts, ordinary code checks and a person decides. Names and details are replaced before the model sees anything.</dd>
           <dt>Evaluation</dt><dd>Scored on documents the model had not seen. A setup that scored 69 of 74 was discarded, because part of its prompt had been written with the answers in view.</dd>
@@ -266,20 +294,61 @@
         </dl>
       </details>
     </div>
+    <div class="after pairfig"><figure class="demo span" aria-labelledby="span-cap">
+        <div class="bars">
+          <div class="bar" style="--v:1"><span class="l">By hand, as a team</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>~2 years</b></span></div>
+          <div class="bar best est" style="--v:.029"><span class="l">With the pilot (est.)</span><span class="t" aria-hidden="true"><i></i></span><span class="n"><b>~3 weeks</b></span></div>
+        </div>
+        <figcaption id="span-cap"><span>Calendar time for a full set of templates. Three weeks is an estimate: the pilot covered single letter types, and it reuses parts built during those two years.</span></figcaption>
+      </figure><figure class="demo" aria-labelledby="cells-cap"><div class="cells" role="img" aria-label="74 squares, one per unseen document: 62 exact, 12 not."><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i><i class=no></i></div><figcaption id="cells-cap"><span>74 documents the model had not seen: 62 came out exact, 12 did not.</span></figcaption></figure></div>
   </article>
-  <article class="entry" id="security">
-    <div class="side"><span class="chip prod">released</span><span class="when">Innobridge</span></div>
+</section>
+
+<section id="demos" aria-labelledby="h-demos">
+  <h2 id="h-demos">Live demos</h2>
+  <div class="tabs" data-tabs>
+    <div class="tablist" hidden><button type="button" data-panel="p-try-plan">Be the language model</button><button type="button" data-panel="p-try-extract">Edit an invoice</button><button type="button" data-panel="p-try-editor">Edit a letter</button><button type="button" data-panel="p-try-links">Guess a link</button><button type="button" data-panel="p-try-grade">Fool a grader</button></div>
+    <div class="panel" id="p-try-plan"><p class="intro">You are the model. Try to get something past the checks and into the database.</p><figure class="demo wide" data-lab="plan" id="try-plan" aria-labelledby="try-plan-cap">
+      <div class="lab-body"><p>With JavaScript on, this demo lets you act as the model: give an honest answer, hide SQL in a value or just chat, and see what is refused and what runs.</p></div>
+      <figcaption id="try-plan-cap"><span><span class="try">Try it</span>A made-up bookshop. 20,000 random answers never put a word of their own into the SQL. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/plan.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/plan.test.js">tests</a></span></figcaption>
+    </figure></div>
+    <div class="panel" id="p-try-extract"><p class="intro">Change a line, and see which values lose their source.</p><figure class="demo wide" data-lab="extract" id="try-extract" aria-labelledby="try-extract-cap">
+      <div class="lab-body"><p>With JavaScript on, this demo lets you edit a made-up invoice and see each value filled with its source line, flagged to check, or left for a person.</p></div>
+      <figcaption id="try-extract-cap"><span><span class="try">Try it</span>Made-up suppliers. 5,000 random edits never produce a value that isn’t on the page. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/extract.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/extract.test.js">tests</a></span></figcaption>
+    </figure></div>
+    <div class="panel" id="p-try-editor"><p class="intro">Change the closing date, then show the changes.</p><figure class="demo wide" data-lab="editor" id="try-editor" aria-labelledby="try-editor-cap">
+      <div class="lab-body"><p>With JavaScript on, this small editor lets you change a made-up letter, update a date everywhere it appears, and see every change marked.</p></div>
+      <figcaption id="try-editor-cap"><span><span class="try">Try it</span>Change the closing date, then press Show changes. A small version written from scratch for this site, not Innobridge’s code. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/editor.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/editor.test.js">tests</a></span></figcaption>
+    </figure></div>
+    <div class="panel" id="p-try-links"><p class="intro">Share a private link, expire it, or try to guess one.</p><figure class="demo wide" data-lab="links" id="try-links" aria-labelledby="try-links-cap">
+      <div class="lab-body"><p>With JavaScript on, this demo lets you share, open, expire and replace a link, guess one, or send 25 requests at once, and read the server log.</p></div>
+      <figcaption id="try-links-cap"><span><span class="try">Try it</span>A made-up shared document, kept in memory. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/links.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/links.test.js">tests</a></span></figcaption>
+    </figure></div>
+    <div class="panel" id="p-try-grade"><p class="intro">A draft can pass one check and still print the wrong page.</p><figure class="demo wide" data-lab="grade" id="try-grade" aria-labelledby="try-grade-cap">
+      <div class="lab-body"><p>A draft that prints an address on one line, where it should be a three-line block, passes a check that reads the value back and fails one that looks at the page.</p></div>
+      <figcaption id="try-grade-cap"><span><span class="try">Try it</span>Made-up values. Fix the draft and watch which score moves. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/grade.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/others.test.js">tests</a></span></figcaption>
+    </figure></div>
+  </div>
+</section>
+
+<section id="customers" aria-labelledby="h-customers">
+  <h2 id="h-customers">Working with customers</h2>
+  <article class="entry" id="law-firms">
+    <div class="side"><span class="when">Innobridge</span></div>
     <div>
-      <h3>Security hardening</h3>
-      <p>Stronger two-factor sign-in and access control, released in December 2026 with 28 regression tests. The details stay private, because law firms rely on the product.</p>
+      <h3>Working with law firms</h3>
+      <p>Gathers requirements, demonstrates features, trains staff and turns their bug reports into fixes.</p>
       <details class="deep">
         <summary>Engineering detail</summary>
         <dl class="glance">
-          <dt>Method</dt><dd>Reproduce the problem on an offline copy with made-up firms, fix it, then show that the same steps fail.</dd>
-          <dt>Dependencies</dt><dd>Every known advisory in the production packages was cleared without a major version jump, and the extraction service gave identical answers before and after.</dd>
+          <dt><span id="filing">Filing</span></dt><dd>Extended a teammate’s integration with a government filing service so that a failed step never undoes something already filed. Released.</dd>
+          <dt><span id="intake">Client intake</span></dt><dd>Design and first build of a way for a firm’s clients to fill in their own details, with 24 feature tests. Not yet released.</dd>
+          <dt><span id="infrastructure">Operations</span></dt><dd>Packages the extraction service and sets its limits from measured peaks. Teammates run the servers and the main CI pipeline.</dd>
+          <dt><span id="website">Company site</span></dt><dd><a href="https://innobridge.ca/">innobridge.ca</a></dd>
         </dl>
       </details>
     </div>
+    <ol class="three-step after"><li><b>The request</b>A better form for typing in mortgage details.</li><li><b>What watching showed</b>Staff were copying about 20 values out of PDFs they already had.</li><li><b>What was built</b>A service that reads the PDFs. Staff check the values instead of typing them.</li></ol>
   </article>
   <article class="entry" id="sales">
     <div class="side"><span class="chip prod">in production</span><span class="when">Innobridge</span></div>
@@ -296,50 +365,65 @@
       </details>
     </div>
   </article>
-  <article class="entry" id="law-firms">
-    <div class="side"><span class="when">Innobridge</span></div>
+  <article class="entry" id="editor">
+    <div class="side"><span class="chip prod">released</span><span class="when">Innobridge, March – April 2026</span></div>
     <div>
-      <h3>Working with law firms</h3>
-      <p>Gathers requirements, demonstrates features, trains staff and turns their bug reports into fixes.</p>
+      <h3>Legal document editor</h3>
+      <p>The product could generate a legal letter and preview it, but not change it. This editor let staff rework a letter, see what had changed, comment on it and save it as a PDF without leaving the app.</p>
+      <ul class="nums">
+        <li><b>In the product</b><span>from the March 2026 release until letters moved to another document system at the end of April</span></li>
+        <li><b>Main author</b><span>with about 90% of the editor’s interface code</span></li>
+      </ul>
+      <p class="go"><a class="more" href="#try-editor">Try a small version</a></p>
+      <details class="deep">
+        <summary>What it did</summary>
+        <dl class="glance">
+          <dt>Editing</dt><dd>Styles, lists, tables, colour and alignment, on documents the product had already generated.</dd>
+          <dt>Case data</dt><dd>Names, dates and amounts can be inserted from the case file instead of typed.</dd>
+          <dt>Review</dt><dd>A marked-up view of every change, and comments beside the text.</dd>
+          <dt>Hard part</dt><dd>Generated legal letters carry complex formatting. The editor had to open one, allow changes and print it without disturbing the layout.</dd>
+          <dt>Safety</dt><dd>Document content is cleaned before it is shown or saved.</dd>
+          <dt>Stack</dt><dd>React, TypeScript and Laravel, on the open-source TipTap toolkit</dd>
+        </dl>
+      </details>
+    </div>
+    
+  </article>
+  <article class="entry" id="security">
+    <div class="side"><span class="chip prod">released</span><span class="when">Innobridge</span></div>
+    <div>
+      <h3>Security hardening</h3>
+      <p>Stronger two-factor sign-in and access control, released in December 2026 with 28 regression tests. The details stay private, because law firms rely on the product.</p>
       <details class="deep">
         <summary>Engineering detail</summary>
         <dl class="glance">
-          <dt><span id="filing">Filing</span></dt><dd>Extended a teammate’s integration with a government filing service so that a failed step never undoes something already filed. Released.</dd>
-          <dt><span id="intake">Client intake</span></dt><dd>Design and first build of a way for a firm’s clients to fill in their own details, with 24 feature tests. Not yet released.</dd>
-          <dt><span id="infrastructure">Operations</span></dt><dd>Packages the extraction service and sets its limits from measured peaks. Teammates run the servers and the main CI pipeline.</dd>
-          <dt><span id="website">Company site</span></dt><dd><a href="https://innobridge.ca/">innobridge.ca</a></dd>
+          <dt>Method</dt><dd>Reproduce the problem on an offline copy with made-up firms, fix it, then show that the same steps fail.</dd>
+          <dt>Dependencies</dt><dd>Every known advisory in the production packages was cleared without a major version jump, and the extraction service gave identical answers before and after.</dd>
         </dl>
       </details>
     </div>
   </article>
-  <article class="entry" id="sql-attacks">
-    <div class="side"><span class="chip pub">open source</span><span class="when">own experiment, 2026</span></div>
+</section>
+
+<section id="contracts" aria-labelledby="h-contracts">
+  <h2 id="h-contracts">Contracts and earlier work</h2>
+  <article class="entry" id="excel-with-grant">
+    <div class="side"><span class="chip upcoming">contract</span><span class="when">Excel With Grant, Aug – Oct 2024</span></div>
     <div>
-      <h3>Six attacks on an AI’s database access</h3>
-      <p>Teams often give a language model a read-only login and call it safe. Six hostile queries against five designs show what each layer stops. The read-only login let five through; having the model fill in a checked form let none through.</p>
-      <p class="go"><a class="more" href="../notes/read-only-is-not-a-safety-plan/">Guide</a></p>
+      <h3>Workbook generator API</h3>
+      <p>An Excel trainer wanted fresh practice files without writing each one by hand. This FastAPI service writes a workbook for a topic, a job and a level, and returns a download.</p>
       <details class="deep">
         <summary>Engineering detail</summary>
-        <div class="table-wrap">
-        <table class="tbl measure">
-          <caption class="sr">Attacks that got through each design, out of six</caption>
-          <thead><tr><th scope="col">Design</th><th scope="col" class="num">Got through</th></tr></thead>
-          <tbody>
-            <tr><td>Read-only login</td><td class="num">5 of 6</td></tr>
-            <tr><td>Read-only, plus a filter that inspects the SQL</td><td class="num">4 of 6</td></tr>
-            <tr><td>Read-only, plus table permissions</td><td class="num">2 of 6</td></tr>
-            <tr><td>Table permissions, plus row-level rules</td><td class="num">1 of 6</td></tr>
-            <tr><td>The model fills in a form; code writes the SQL</td><td class="num">0 of 6</td></tr>
-          </tbody>
-        </table>
-      </div><dl class="glance">
-          <dt>Testing</dt><dd>8 tests pin the numbers in the table, and 20,000 random requests never broke a safety rule.</dd>
-          <dt>Trade-off</dt><dd>The safest design only answers the kinds of question planned for.</dd>
-          <dt>Limits</dt><dd>The attacks were written for this experiment and ran on SQLite, so row-level rules are imitated.</dd>
-          <dt>Code</dt><dd><a href="https://github.com/saadz-khan/saadz-khan.github.io/tree/main/labs/sql-attacks">labs/sql-attacks</a>, standard-library Python</dd>
+        <dl class="glance">
+          <dt>Scope</dt><dd>API, sign-in, generation, storage and container.</dd>
+          <dt>Design choice</dt><dd>Rate limits on the two calls worth abusing: sign-in and generation.</dd>
+          <dt>Next step</dt><dd>Generation runs inside the request. With more users it belongs behind a queue.</dd>
+          <dt>Testing</dt><dd>8 unit and end-to-end tests.</dd>
+          <dt>Stack</dt><dd>Python, FastAPI, SQLAlchemy, S3, Docker, OpenAI</dd>
         </dl>
       </details>
     </div>
+    <figure class="demo" aria-labelledby="book-cap"><div class="book" aria-hidden="true"><p><b>Topic</b> lookups <b>Job</b> analyst <b>Level</b> beginner</p><table><tr><td></td><td>A</td><td>B</td><td>C</td></tr><tr><td>1</td><th>Item</th><th>Region</th><th>Sales</th></tr><tr><td>2</td><td>Desk</td><td>West</td><td>1,240</td></tr><tr><td>3</td><td>Lamp</td><td>East</td><td>385</td></tr><tr><td>4</td><td>Chair</td><td>West</td><td class="q">=XLOOKUP(</td></tr></table></div><figcaption id="book-cap"><span>A topic, a job and a level go in; a practice workbook comes out. Drawn with made-up rows.</span></figcaption></figure>
   </article>
   <article class="entry" id="solar">
     <div class="side"><span class="chip pub">published</span><span class="when">team of three, 2022 – 2023</span></div>
@@ -349,7 +433,16 @@
       <p class="go"><a class="more" href="../work/solar-forecasting/">Case study</a></p>
       <details class="deep">
         <summary>Engineering detail</summary>
-        <figure class="demo" aria-labelledby="solar-cap">
+        <dl class="glance">
+          <dt>Role</dt><dd>Both forecasting pipelines and the dashboard.</dd>
+          <dt>Design choice</dt><dd>Retraining runs on a schedule in GitHub Actions. It costs nothing and logs every run.</dd>
+          <dt>Trade-off</dt><dd>A failed run waits a week unless someone restarts it.</dd>
+          <dt>Limits</dt><dd>The models trained on public solar data, which proves the weekly loop and not a forecast of this array.</dd>
+          <dt>Stack</dt><dd>Python, TensorFlow, Firebase, GitHub Actions, React, Arduino, ESP8266</dd>
+        </dl>
+      </details>
+    </div>
+    <figure class="demo" aria-labelledby="solar-cap">
   <div class="scrollx">
   <svg class="diagram" viewBox="0 0 780 320" role="img" aria-labelledby="sys-t sys-d">
     <title id="sys-t">System diagram</title>
@@ -394,32 +487,8 @@
   </svg>
   </div>
       <figcaption id="solar-cap"><span>Readings flow left to right. The weekly training loop, in green, runs without a server.</span></figcaption>
-    </figure><dl class="glance">
-          <dt>Role</dt><dd>Both forecasting pipelines and the dashboard.</dd>
-          <dt>Design choice</dt><dd>Retraining runs on a schedule in GitHub Actions. It costs nothing and logs every run.</dd>
-          <dt>Trade-off</dt><dd>A failed run waits a week unless someone restarts it.</dd>
-          <dt>Limits</dt><dd>The models trained on public solar data, which proves the weekly loop and not a forecast of this array.</dd>
-          <dt>Stack</dt><dd>Python, TensorFlow, Firebase, GitHub Actions, React, Arduino, ESP8266</dd>
-        </dl>
-      </details>
-    </div>
-  </article>
-  <article class="entry" id="excel-with-grant">
-    <div class="side"><span class="chip upcoming">contract</span><span class="when">Excel With Grant, Aug – Oct 2024</span></div>
-    <div>
-      <h3>Workbook generator API</h3>
-      <p>A FastAPI service that generates Excel practice workbooks on request and returns a download.</p>
-      <details class="deep">
-        <summary>Engineering detail</summary>
-        <dl class="glance">
-          <dt>Scope</dt><dd>API, sign-in, generation, storage and container.</dd>
-          <dt>Design choice</dt><dd>Rate limits on the two calls worth abusing: sign-in and generation.</dd>
-          <dt>Next step</dt><dd>Generation runs inside the request. With more users it belongs behind a queue.</dd>
-          <dt>Testing</dt><dd>8 unit and end-to-end tests.</dd>
-          <dt>Stack</dt><dd>Python, FastAPI, SQLAlchemy, S3, Docker, OpenAI</dd>
-        </dl>
-      </details>
-    </div>
+    </figure>
+    <figure class="demo" aria-labelledby="hw-cap"><div class="photos three"><img src="../assets/img/weather-node.jpg" width="760" height="570" loading="lazy" alt="The weather node: an Arduino Uno on perfboard with a light sensor, a radio module and an antenna."><img src="../assets/img/master-node.jpg" width="760" height="570" loading="lazy" alt="The master node: an ESP8266 board beside a radio module with an antenna."><img src="../assets/img/load-node.jpg" width="760" height="570" loading="lazy" alt="The load-shedding node, switched on: relays and current sensors wired to an Arduino Uno and a Wi-Fi board."></div><figcaption id="hw-cap"><span>The boards: weather, master and load-shedding nodes.</span></figcaption></figure>
   </article>
   <article class="entry" id="earlier">
     <div class="side"><span class="chip upcoming">contract</span><span class="when">2021 – 2024</span></div>
@@ -438,65 +507,16 @@
   </article>
 </section>
 
-<section id="demos" aria-labelledby="h-demos">
-  <h2 id="h-demos">Demos</h2>
-  <p class="intro">Four techniques from the systems above, written from scratch for this site on made-up data. They are not Innobridge’s code.</p>
-  <article class="entry" id="demo-cite">
-    <div class="side"><span class="chip pub">open source</span><span class="when">runs in the browser</span></div>
-    <div>
-      <h3>Cite it or leave it blank</h3>
-      <p>Change an invoice and see which values lose their source.</p>
-      <details class="deep">
-        <summary>Open the demo</summary>
-        <figure class="demo wide" data-lab="extract" id="try-extract" aria-labelledby="try-extract-cap">
-      <div class="lab-body"><p>With JavaScript on, this demo lets you edit a made-up invoice and see each value filled with its source line, flagged to check, or left for a person.</p></div>
-      <figcaption id="try-extract-cap"><span><span class="try">Try it</span>Made-up suppliers. 5,000 random edits never produce a value that isn’t on the page. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/extract.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/extract.test.js">tests</a></span></figcaption>
-    </figure>
-      </details>
-    </div>
-  </article>
-  <article class="entry" id="demo-plan">
-    <div class="side"><span class="chip pub">open source</span><span class="when">runs in the browser</span></div>
-    <div>
-      <h3>Let the model propose, never execute</h3>
-      <p>Play the language model and try to get SQL past the checks.</p>
-      <details class="deep">
-        <summary>Open the demo</summary>
-        <figure class="demo wide" data-lab="plan" id="try-plan" aria-labelledby="try-plan-cap">
-      <div class="lab-body"><p>With JavaScript on, this demo lets you act as the model: give an honest answer, hide SQL in a value or just chat, and see what is refused and what runs.</p></div>
-      <figcaption id="try-plan-cap"><span><span class="try">Try it</span>A made-up bookshop. 20,000 random answers never put a word of their own into the SQL. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/plan.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/plan.test.js">tests</a></span></figcaption>
-    </figure>
-      </details>
-    </div>
-  </article>
-  <article class="entry" id="demo-links">
-    <div class="side"><span class="chip pub">open source</span><span class="when">runs in the browser</span></div>
-    <div>
-      <h3>A link is a key</h3>
-      <p>Share a link, expire it, replace it, or try to guess one.</p>
-      <details class="deep">
-        <summary>Open the demo</summary>
-        <figure class="demo wide" data-lab="links" id="try-links" aria-labelledby="try-links-cap">
-      <div class="lab-body"><p>With JavaScript on, this demo lets you share, open, expire and replace a link, guess one, or send 25 requests at once, and read the server log.</p></div>
-      <figcaption id="try-links-cap"><span><span class="try">Try it</span>A made-up shared document, kept in memory. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/links.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/links.test.js">tests</a></span></figcaption>
-    </figure>
-      </details>
-    </div>
-  </article>
-  <article class="entry" id="demo-grade">
-    <div class="side"><span class="chip pub">open source</span><span class="when">runs in the browser</span></div>
-    <div>
-      <h3>Grade what the reader sees</h3>
-      <p>A draft can pass one check and still print the wrong page.</p>
-      <details class="deep">
-        <summary>Open the demo</summary>
-        <figure class="demo wide" data-lab="grade" id="try-grade" aria-labelledby="try-grade-cap">
-      <div class="lab-body"><p>A draft that prints an address on one line, where it should be a three-line block, passes a check that reads the value back and fails one that looks at the page.</p></div>
-      <figcaption id="try-grade-cap"><span><span class="try">Try it</span>Made-up values. Fix the draft and watch which score moves. <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/grade.js">Source</a> · <a href="https://github.com/saadz-khan/saadz-khan.github.io/blob/main/labs/tests/others.test.js">tests</a></span></figcaption>
-    </figure>
-      </details>
-    </div>
-  </article>
+<section id="open-source" aria-labelledby="h-open">
+  <h2 id="h-open">Open source</h2>
+  <dl class="facts repos">
+    <dt><a href="https://github.com/saadz-khan/will-i-make-my-bus">will-i-make-my-bus</a></dt><dd>The bus app, with its load tests, raw results, runbook and 14 incident notes<span class="d">TypeScript, Python, PostgreSQL, Kubernetes</span></dd>
+    <dt><a href="https://github.com/saadz-khan/saadz-khan.github.io/tree/main/labs">labs</a></dt><dd>The demos on this page and the six database attacks, with tests that run on every push<span class="d">JavaScript, Python</span></dd>
+    <dt><a href="https://github.com/saadz-khan/llms-dsa-edu">llms-dsa-edu</a></dt><dd>Data, model answers and analysis behind the ICSE-SEET 2026 paper<span class="d">Python</span></dd>
+    <dt><a href="https://github.com/saadz-khan/compea">compea</a></dt><dd>The solar project, from sensor firmware to dashboard, with its report<span class="d">Python, TensorFlow, React, Arduino</span></dd>
+    <dt><a href="https://github.com/saadz-khan/gdsam-open3dis-recorder">gdsam-open3dis-recorder</a></dt><dd>Records 2D object masks for 3D scans, and splits the job across machines<span class="d">Python, PyTorch</span></dd>
+    <dt><a href="https://github.com/saadz-khan/federated-learning">federated-learning</a></dt><dd>Federated averaging written from scratch, and inference on encrypted images<span class="d">Python, TensorFlow</span></dd>
+  </dl>
 </section>
 </main>
 

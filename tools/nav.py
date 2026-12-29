@@ -34,10 +34,10 @@ PAGES = {
 # A menu item is (key of the page it opens or None, target, title, note).
 MENUS = [
     ("engineering", "Engineering", "engineering/", "engineering", [
-        (None, "engineering/#extraction", "Mortgage-document extraction", "in production · 8 banks"),
-        ("traceiq", "work/traceiq/", "TraceIQ", "case study · live demo"),
         ("bus", "work/will-i-make-my-bus/", "Will I make my bus?", "case study · open source"),
-        (None, "engineering/#editor", "Legal document editor", "released · small version to try"),
+        ("traceiq", "work/traceiq/", "TraceIQ", "case study · live demo"),
+        (None, "engineering/#extraction", "Mortgage-document extraction", "in production · 8 banks"),
+        (None, "engineering/#demos", "Live demos", "five small ones to try"),
     ], "All engineering"),
     ("research", "Research", "research/", "research", [
         ("bae", "work/beyond-answer-engines/", "LLMs on coding problems newer than their training", "case study · ICSE-SEET 2026"),
